@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import LinkIcon from './LinkIcon.astro';
 import { formatShortDate } from '../utils/site';
 
 interface Props {
@@ -86,7 +87,8 @@ const hasPhoto = Boolean(data.cover && !data.coverDark);
 					rel={isExternal ? 'noopener noreferrer' : undefined}
 					aria-label={isExternal ? `Read on ${data.venue}: ${data.title} (opens external site)` : `Read essay: ${data.title}`}
 				>
-					{isExternal ? `Read on ${data.venue}` : 'Read essay'}
+					<LinkIcon name={isExternal ? 'external' : 'blog'} />
+					<span class="pub-link-label">{isExternal ? `Read on ${data.venue}` : 'Read essay'}</span>
 				</a>
 				{data.codeUrl && (
 					<a
@@ -95,7 +97,8 @@ const hasPhoto = Boolean(data.cover && !data.coverDark);
 						rel="noopener noreferrer"
 						aria-label={`Code repository for ${data.title}`}
 					>
-						Code
+						<LinkIcon name={data.codeUrl.includes('github.com') ? 'github' : 'code'} />
+						<span class="pub-link-label">Code</span>
 					</a>
 				)}
 			</div>
