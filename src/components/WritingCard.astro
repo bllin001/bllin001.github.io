@@ -25,20 +25,20 @@ const hasPhoto = Boolean(data.cover && !data.coverDark);
 					class="ink-art ink-light"
 					src={data.cover}
 					alt={data.coverAlt ?? ''}
-					width={368}
-					height={207}
-					widths={[220, 368, 540]}
-					sizes="(max-width: 46em) 18rem, 11.5rem"
+					width={336}
+					height={210}
+					widths={[220, 336, 520]}
+					sizes="(max-width: 46em) 16rem, 10.5rem"
 					loading={eager ? 'eager' : 'lazy'}
 				/>
 				<Image
 					class="ink-art ink-dark"
 					src={data.coverDark}
 					alt={data.coverAlt ?? ''}
-					width={368}
-					height={207}
-					widths={[220, 368, 540]}
-					sizes="(max-width: 46em) 18rem, 11.5rem"
+					width={336}
+					height={210}
+					widths={[220, 336, 520]}
+					sizes="(max-width: 46em) 16rem, 10.5rem"
 					loading={eager ? 'eager' : 'lazy'}
 				/>
 			</>
@@ -47,10 +47,10 @@ const hasPhoto = Boolean(data.cover && !data.coverDark);
 				class="writing-photo"
 				src={data.cover}
 				alt={data.coverAlt ?? ''}
-				width={368}
-				height={207}
-				widths={[220, 368, 540]}
-				sizes="(max-width: 46em) 18rem, 11.5rem"
+				width={336}
+				height={210}
+				widths={[220, 336, 520]}
+				sizes="(max-width: 46em) 16rem, 10.5rem"
 				loading={eager ? 'eager' : 'lazy'}
 				fetchpriority={eager ? 'high' : undefined}
 			/>
@@ -63,13 +63,7 @@ const hasPhoto = Boolean(data.cover && !data.coverDark);
 	</div>
 
 	<div>
-		<div class="writing-venue">
-			<time datetime={data.date}>{formatShortDate(data.date)}</time>
-			{' · '}{data.venue}
-			{' · '}~{data.readTimeMinutes} min read
-			{' · '}{data.kind}
-		</div>
-		<h2>
+		<div class="pub-title">
 			<a
 				href={href}
 				target={isExternal ? '_blank' : undefined}
@@ -77,8 +71,14 @@ const hasPhoto = Boolean(data.cover && !data.coverDark);
 			>
 				{data.title}
 			</a>
-		</h2>
-		<p>{data.summary}</p>
+		</div>
+		<div class="writing-venue">
+			<time datetime={data.date}>{formatShortDate(data.date)}</time>
+			{' · '}{data.venue.replace('WS-DL', 'WS\u2011DL')}
+			{' · '}~{data.readTimeMinutes} min read
+			{' · '}{data.kind}
+		</div>
+		<p class="writing-excerpt">{data.summary}</p>
 		{(data.codeUrl || isExternal) && (
 			<div class="pub-links">
 				<a

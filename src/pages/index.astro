@@ -4,9 +4,10 @@ import type { ImageMetadata } from 'astro';
 import { getCollection } from 'astro:content';
 import profileImg from '../assets/profile.png';
 import PublicationRow, { type PubMeta } from '../components/PublicationRow.astro';
+import WritingCard from '../components/WritingCard.astro';
 import pubMetaJson from '../data/pub-meta.json';
 import Layout from '../layouts/Layout.astro';
-import { SITE, formatCompactDate } from '../utils/site';
+import { SITE } from '../utils/site';
 
 const pubEntries = await getCollection('publications');
 const publications = pubEntries
@@ -436,84 +437,12 @@ const recentWriting = writingPosts.slice(0, 3);
 			<h2>Recent Writing</h2>
 			<a class="section-more" href="/writing">All posts ({writingPosts.length}) &rarr;</a>
 		</div>
-		<ul class="writing-compact" role="list">
-			{recentWriting.map((entry) => {
-				const { data } = entry;
-				const href = data.externalUrl ?? `/writing/${entry.id}`;
-				const isExternal = Boolean(data.externalUrl);
-				const hasArt = Boolean(data.cover && data.coverDark);
-				return (
-					<li class:list={[!data.cover && 'writing-compact--textonly']}>
-						{data.cover && (
-							<div class:list={['writing-mini', hasArt && 'writing-mini--art']}>
-								{hasArt && data.coverDark ? (
-									<>
-										<Image
-											class="ink-art ink-light"
-											src={data.cover}
-											alt={data.coverAlt ?? ''}
-											width={216}
-											height={122}
-											widths={[160, 216, 320]}
-											sizes="(max-width: 42em) 10rem, 6.75rem"
-											loading="lazy"
-										/>
-										<Image
-											class="ink-art ink-dark"
-											src={data.coverDark}
-											alt={data.coverAlt ?? ''}
-											width={216}
-											height={122}
-											widths={[160, 216, 320]}
-											sizes="(max-width: 42em) 10rem, 6.75rem"
-											loading="lazy"
-										/>
-									</>
-								) : (
-									<Image
-										class="writing-photo"
-										src={data.cover}
-										alt={data.coverAlt ?? ''}
-										width={216}
-										height={122}
-										widths={[160, 216, 320]}
-										sizes="(max-width: 42em) 10rem, 6.75rem"
-										loading="lazy"
-									/>
-								)}
-							</div>
-						)}
-						<div>
-							<a
-								class="writing-title"
-								href={href}
-								target={isExternal ? '_blank' : undefined}
-								rel={isExternal ? 'noopener noreferrer' : undefined}
-							>
-								{data.title}
-							</a>
-							<div class="writing-venue">
-								<time class="meta-year" datetime={data.date}>{formatCompactDate(data.date)}</time>
-								{' '}&middot; {data.venue.replace('WS-DL', 'WS\u2011DL')}
-								{data.codeUrl && (
-									<>
-										{' '}&middot;{' '}
-										<a
-											href={data.codeUrl}
-											target="_blank"
-											rel="noopener noreferrer"
-											aria-label={`Code repository for ${data.title}`}
-										>
-											Code
-										</a>
-									</>
-								)}
-							</div>
-							<p class="writing-excerpt">{data.summary}</p>
-						</div>
-					</li>
-				);
-			})}
+		<ul class="writing-full" role="list">
+			{recentWriting.map((entry) => (
+				<li>
+					<WritingCard entry={entry} />
+				</li>
+			))}
 		</ul>
 	</section>
 

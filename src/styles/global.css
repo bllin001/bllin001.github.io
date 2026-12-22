@@ -105,10 +105,15 @@
 			--plate: light-dark(var(--plate-light), var(--plate-dark));
 		}
 
-		/* Shared horizontal hairline rhythm & homepage two-column spine */
+		/* Shared horizontal hairline rhythm & two-column templates */
 		--row-rule: color-mix(in oklab, var(--rule) 60%, transparent);
 		--date-col: 6.75rem;
 		--date-gap: 1.05rem;
+		--media-col: 10.5rem;
+		--media-gap-row: 0.85rem;
+		--media-gap-col: 1.25rem;
+		--media-aspect: 16 / 10;
+		--media-row-space: 1.35rem;
 
 		&:has(> head > meta[name='color-scheme'][content='dark']) {
 			color-scheme: dark;
@@ -629,19 +634,19 @@
 		padding: 0;
 		list-style: none;
 		display: grid;
-		gap: 1.35rem;
+		gap: var(--media-row-space);
 	}
 
 	.pub-row {
 		display: grid;
-		grid-template-columns: 10.5rem minmax(0, 1fr);
-		gap: 0.85rem 1.25rem;
+		grid-template-columns: var(--media-col) minmax(0, 1fr);
+		gap: var(--media-gap-row) var(--media-gap-col);
 		align-items: start;
 	}
 
 	/* Border only between visible siblings so live filtering never leaves a trailing line */
 	.pub-list > .pub-row:not([hidden]) ~ .pub-row:not([hidden]) {
-		padding-block-start: 1.35rem;
+		padding-block-start: var(--media-row-space);
 		border-block-start: 1px solid var(--row-rule);
 	}
 
@@ -658,7 +663,7 @@
 		display: grid;
 		place-items: center;
 		inline-size: 100%;
-		aspect-ratio: 16 / 10;
+		aspect-ratio: var(--media-aspect);
 		padding: 0.25rem;
 		border: 1px solid var(--rule);
 		border-radius: 3px;
@@ -678,6 +683,17 @@
 		font-size: 0.99rem;
 		line-height: 1.36;
 		color: var(--ink);
+	}
+
+	.pub-title a {
+		color: var(--ink);
+		text-decoration-color: color-mix(in oklab, var(--muted) 50%, transparent);
+	}
+
+	.pub-title a:hover,
+	.pub-title a:focus-visible {
+		color: var(--accent);
+		text-decoration-color: var(--accent);
 	}
 
 	.pub-authors {
@@ -1018,7 +1034,7 @@
 		line-height: 1.5;
 	}
 
-	/* Compact Writing on Home — visibly smaller than 10.5rem publication figures */
+	/* Recent Writing on Home — shares media-row dimensions with Selected Publications */
 	.writing-compact {
 		margin: 0;
 		padding: 0;
@@ -1029,11 +1045,11 @@
 
 	.writing-compact li {
 		display: grid;
-		grid-template-columns: var(--date-col) minmax(0, 1fr);
-		gap: 0.45rem var(--date-gap);
+		grid-template-columns: var(--media-col) minmax(0, 1fr);
+		gap: var(--media-gap-row) var(--media-gap-col);
 		align-items: start;
 		font-size: 0.94rem;
-		padding-block: 0.85rem;
+		padding-block: var(--media-row-space);
 		border-block-end: 1px solid var(--row-rule);
 	}
 
@@ -1052,14 +1068,13 @@
 
 	.writing-mini {
 		inline-size: 100%;
-		aspect-ratio: 16 / 9;
+		aspect-ratio: var(--media-aspect);
 		border: 1px solid var(--rule);
 		border-radius: 3px;
 		background: var(--surface);
 		overflow: hidden;
 		display: grid;
 		place-items: center;
-		margin-block-start: 0.12rem;
 	}
 
 	.writing-mini img {
@@ -1069,23 +1084,31 @@
 		object-fit: cover;
 	}
 
+	.writing-mini img.ink-art,
+	.writing-cover img.ink-art {
+		object-fit: contain;
+		padding: 0.25rem;
+	}
+
 	.writing-title {
-		font-weight: 500;
+		display: inline-block;
+		font-weight: 600;
+		font-size: 0.99rem;
 		color: var(--ink);
-		line-height: 1.32;
+		line-height: 1.36;
 	}
 
 	.writing-venue {
 		color: var(--muted);
-		font-size: 0.84rem;
-		margin-block-start: 0.12rem;
+		font-size: 0.88rem;
+		margin-block-start: 0.14rem;
 	}
 
 	.writing-excerpt {
-		margin: 0.22rem 0 0;
-		font-size: 0.88rem;
+		margin: 0.2rem 0 0;
+		font-size: 0.9rem;
 		color: var(--muted);
-		line-height: 1.45;
+		line-height: 1.44;
 	}
 
 	/* Publications toolbar */
@@ -1193,7 +1216,7 @@
 	/* Writing Page */
 	.writing-full {
 		display: grid;
-		gap: 1.5rem;
+		gap: var(--media-row-space);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -1201,10 +1224,10 @@
 
 	.writing-card {
 		display: grid;
-		grid-template-columns: 11.5rem minmax(0, 1fr);
-		gap: 0.85rem 1.25rem;
+		grid-template-columns: var(--media-col) minmax(0, 1fr);
+		gap: var(--media-gap-row) var(--media-gap-col);
 		align-items: start;
-		padding-block-end: 1.35rem;
+		padding-block-end: var(--media-row-space);
 		border-block-end: 1px solid var(--row-rule);
 	}
 
@@ -1215,7 +1238,7 @@
 
 	.writing-cover {
 		inline-size: 100%;
-		aspect-ratio: 16 / 9;
+		aspect-ratio: var(--media-aspect);
 		border: 1px solid var(--rule);
 		border-radius: 3px;
 		background: var(--surface);
@@ -1319,8 +1342,9 @@
 	}
 
 	.writing-card p {
-		margin: 0.35rem 0 0.25rem;
-		font-size: 0.92rem;
+		margin: 0.2rem 0 0;
+		font-size: 0.9rem;
+		line-height: 1.44;
 		color: var(--muted);
 	}
 
@@ -1603,7 +1627,7 @@
 		}
 
 		.writing-mini {
-			max-inline-size: 10rem;
+			max-inline-size: 22rem;
 		}
 
 		.intro-portrait {
@@ -1619,7 +1643,7 @@
 		}
 
 		.writing-cover {
-			max-inline-size: 26rem;
+			max-inline-size: 22rem;
 		}
 
 		.meta-year {
@@ -1678,7 +1702,7 @@
 		}
 
 		.writing-mini {
-			max-inline-size: 10rem;
+			max-inline-size: 22rem;
 		}
 
 		.intro-portrait {
@@ -1694,7 +1718,7 @@
 		}
 
 		.writing-cover {
-			max-inline-size: 26rem;
+			max-inline-size: 22rem;
 		}
 
 		.meta-year {
