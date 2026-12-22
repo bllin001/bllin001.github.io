@@ -434,16 +434,12 @@
 		border: 1px solid var(--rule);
 	}
 
-	/* Recent vertical hairline timeline (left-aligned dates + print-rule ticks) */
+	/* Recent news rows (horizontal hairline dividers, matching rest of site) */
 	.recent-timeline {
-		--tl-date: 5.9rem;
-		--tl-gutter: 1.9rem;
-		--tl-axis: calc(var(--tl-date) + 0.9rem);
-		--tl-dot-top: 0.72em;
-		--tl-tick-w: 7px;
-		--tl-tick-lead-w: 9px;
+		--tl-date: 6.75rem;
+		--tl-gutter: 1.05rem;
 		--tl-text-start: calc(var(--tl-date) + var(--tl-gutter));
-		--tl-more-gap: 0.65rem;
+		--tl-rule: color-mix(in oklab, var(--rule) 80%, transparent);
 	}
 
 	.recent-list {
@@ -454,62 +450,26 @@
 	}
 
 	.recent-list li {
-		position: relative;
 		display: grid;
 		grid-template-columns: var(--tl-date) minmax(0, 1fr);
 		column-gap: var(--tl-gutter);
-		row-gap: 0.1rem;
+		row-gap: 0.12rem;
 		align-items: baseline;
-		padding-block-end: 0.72rem;
+		padding-block: 0.62rem;
+		border-block-end: 1px solid var(--tl-rule);
+	}
+
+	.recent-timeline > .recent-list > li:first-child {
+		padding-block-start: 0.1rem;
+	}
+
+	.recent-timeline:not(:has(> details.recent-more[open])) > .recent-list > li:last-child,
+	details.recent-more .recent-list > li:last-child {
+		border-block-end: 0;
 	}
 
 	.recent-list li > .meta-year {
 		text-align: start;
-	}
-
-	.recent-list li::before {
-		content: '';
-		position: absolute;
-		inset-inline-start: calc(var(--tl-axis) - 0.5px);
-		inset-block: 0;
-		inline-size: 1px;
-		background: var(--rule);
-		pointer-events: none;
-	}
-
-	.recent-timeline > .recent-list > li:first-child::before {
-		inset-block-start: var(--tl-dot-top);
-	}
-
-	.recent-timeline > .recent-list > li:last-child {
-		padding-block-end: 0.8rem;
-	}
-
-	.recent-timeline:not(:has(> details.recent-more[open])) > .recent-list > li:last-child::before {
-		inset-block-end: auto;
-		block-size: var(--tl-dot-top);
-	}
-
-	.recent-timeline > .recent-list > li:first-child:last-child::before {
-		content: none;
-	}
-
-	.recent-list li::after {
-		content: '';
-		position: absolute;
-		inset-inline-start: calc(var(--tl-axis) - 0.5px);
-		inset-block-start: calc(var(--tl-dot-top) - 0.5px);
-		inline-size: var(--tl-tick-w);
-		block-size: 1px;
-		background: color-mix(in oklab, var(--muted) 68%, var(--rule));
-		pointer-events: none;
-	}
-
-	.recent-timeline > .recent-list > li:first-child::after {
-		inset-block-start: calc(var(--tl-dot-top) - 1px);
-		inline-size: var(--tl-tick-lead-w);
-		block-size: 2px;
-		background: var(--accent);
 	}
 
 	.recent-kind {
@@ -523,26 +483,20 @@
 	}
 
 	details.recent-more summary {
-		position: relative;
 		display: inline-flex;
 		align-items: center;
 		gap: 0.28rem;
 		min-block-size: 24px;
 		margin-inline-start: var(--tl-text-start);
+		margin-block-start: 0.15rem;
 		font-size: 0.88rem;
 		color: var(--muted);
 		cursor: pointer;
 		list-style: none;
 	}
 
-	details.recent-more[open] summary::after {
-		content: '';
-		position: absolute;
-		inset-inline-start: calc(var(--tl-axis) - var(--tl-text-start) - 0.5px);
-		inset-block: 0 calc(var(--tl-more-gap) * -1);
-		inline-size: 1px;
-		background: var(--rule);
-		pointer-events: none;
+	details.recent-more[open] summary {
+		margin-block: 0.45rem 0.2rem;
 	}
 
 	details.recent-more summary::-webkit-details-marker {
@@ -590,27 +544,11 @@
 	}
 
 	details.recent-more .recent-list {
-		margin-block-start: var(--tl-more-gap);
+		margin-block-start: 0;
 	}
 
 	details.recent-more .recent-list > li:last-child {
 		padding-block-end: 0;
-	}
-
-	details.recent-more .recent-list > li:last-child::before {
-		inset-block-end: auto;
-		block-size: var(--tl-dot-top);
-	}
-
-	@media (forced-colors: active) {
-		.recent-list li::before,
-		details.recent-more[open] summary::after,
-		.recent-list li::after {
-			background: CanvasText;
-		}
-		.recent-timeline > .recent-list > li:first-child::after {
-			background: Highlight;
-		}
 	}
 
 	/* Research Focus — quiet 3-column pillar strip with matched editorial ink art */
@@ -1596,15 +1534,12 @@
 		}
 
 		.recent-timeline {
-			--tl-axis: 0.25rem;
-			--tl-text-start: 1.15rem;
-			--tl-dot-top: 0.64em;
+			--tl-text-start: 0;
 		}
 
 		.recent-list li {
 			grid-template-columns: 1fr;
-			padding-inline-start: var(--tl-text-start);
-			padding-block-end: 0.85rem;
+			padding-block: 0.7rem;
 		}
 
 		.focus-list {
@@ -1674,15 +1609,12 @@
 		}
 
 		.recent-timeline {
-			--tl-axis: 0.25rem;
-			--tl-text-start: 1.15rem;
-			--tl-dot-top: 0.64em;
+			--tl-text-start: 0;
 		}
 
 		.recent-list li {
 			grid-template-columns: 1fr;
-			padding-inline-start: var(--tl-text-start);
-			padding-block-end: 0.85rem;
+			padding-block: 0.7rem;
 		}
 
 		.focus-list {
