@@ -27,12 +27,14 @@
 	},
 	"martinez_enhancing_2024": {
 		"featured": true,
+		"newsLabel": "NetLogo RAG prompting",
 		"thumbAlt": "Dual line chart comparing BLEU score, executability, and proportion of correct NetLogo elements across 0-shot, few-shot, and RAG 3-shot prompting."
 	},
 	"llinas_assessing_2023_sbp": {
 		"featured": true,
+		"newsLabel": "media frustration toward Venezuelan migrants",
 		"slides": "https://drive.google.com/file/d/1BPF1KaZ2oBgHoEOlyYMeIqQ_VfIWaKUq/view",
-		"thumbAlt": "Directed statistical path model linking cumulative arriving migrants to media frustration variables for infrastructure, migration, government, and geopolitics."
+		"thumbAlt": "Methodology flowchart linking newspaper searches and 1,360 NVivo-coded articles with Colombian national migration data into exploratory analysis and a statistical path model."
 	},
 	"llinas_exploratory_2026": {
 		"featured": false,
@@ -47,6 +49,6 @@
 	},
 	"llinas_assessing_2023_msvscc": {
 		"featured": false,
-		"thumbAlt": "Methodology flowchart from the author's diagram linking newspaper searches and 1,360 coded articles with Colombian national migration data into exploratory analysis and a path model."
+		"thumbAlt": "Directed statistical path model with residual variances linking cumulative arriving migrants to media frustration variables for infrastructure, migration, government, and geopolitics."
 	}
 }
