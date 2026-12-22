@@ -5,49 +5,4 @@ const year = new Date().getFullYear();
 
 <footer>
 	<span>&copy; {year} {SITE.name} &middot; {SITE.origin}</span>
-	<button type="button" class="footer-theme" data-theme-toggle>
-		<span class="theme-to-dark">Switch to dark theme</span>
-		<span class="theme-to-light">Switch to light theme</span>
-	</button>
 </footer>
-
-<script>
-	const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
-	const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
-	const mql = window.matchMedia('(prefers-color-scheme: dark)');
-
-	function applyScheme(value: string | null) {
-		if (!meta) return;
-		meta.content = value === 'light' || value === 'dark' ? value : 'light dark';
-	}
-
-	function currentRenderedScheme(): 'light' | 'dark' {
-		if (meta?.content === 'light' || meta?.content === 'dark') {
-			return meta.content;
-		}
-		return mql.matches ? 'dark' : 'light';
-	}
-
-	toggle?.addEventListener('click', () => {
-		const systemScheme: 'light' | 'dark' = mql.matches ? 'dark' : 'light';
-		const target: 'light' | 'dark' = currentRenderedScheme() === 'dark' ? 'light' : 'dark';
-		const next = target === systemScheme ? null : target;
-
-		applyScheme(next);
-		try {
-			if (next) {
-				localStorage.setItem('color-scheme', next);
-			} else {
-				localStorage.removeItem('color-scheme');
-			}
-		} catch {}
-	});
-
-	window.addEventListener('storage', (event) => {
-		if (event.key === null) {
-			applyScheme(null);
-		} else if (event.key === 'color-scheme') {
-			applyScheme(event.newValue);
-		}
-	});
-</script>

@@ -190,7 +190,7 @@ const talkBeats: RecentBeat[] = talks.map(({ data }) => ({
 	sortKey: toDaySortKey(data.date),
 	kind: data.kind,
 	prefix: 'Presented ',
-	links: [{ text: data.title, href: data.url ?? data.slides ?? data.video ?? '/publications#talks' }],
+	links: [{ text: data.title, href: data.blog ?? data.url ?? data.slides ?? data.video ?? '/publications#talks' }],
 	suffix: ` at the ${data.event}.`,
 }));
 
@@ -226,21 +226,21 @@ const recentWriting = writingPosts.slice(0, 3);
 				</a>{' '}
 				(VMASC) on generative AI for computational social science and simulation. Originally from Barranquilla, Colombia (B.S., Universidad del Norte).
 			</p>
-			<div class="intro-links">
-				<a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-				<span aria-hidden="true">&middot;</span>
-				<a href="/CV_EN_Brian_Llinas.pdf" target="_blank" rel="noopener noreferrer" aria-label="CV (PDF)">
-					CV (PDF)
-				</a>
+			<ul class="intro-links" role="list">
+				<li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+				<li>
+					<a href="/CV_EN_Brian_Llinas.pdf" target="_blank" rel="noopener noreferrer" aria-label="CV (PDF)">
+						CV (PDF)
+					</a>
+				</li>
 				{SITE.profiles.map((profile) => (
-					<>
-						<span aria-hidden="true">&middot;</span>
+					<li>
 						<a href={profile.href} target="_blank" rel="noopener noreferrer" aria-label={profile.fullLabel}>
 							{profile.label}
 						</a>
-					</>
+					</li>
 				))}
-			</div>
+			</ul>
 		</div>
 
 		<Image
