@@ -191,7 +191,7 @@ const olderRecentBeats = allRecentBeats.slice(5);
 const recentWriting = writingPosts.slice(0, 3);
 ---
 
-<Layout title={`${SITE.name} — ${SITE.role}`} isHome={true}>
+<Layout title={`${SITE.name} — ${SITE.role}`} isHome={true} hasBibDialog={true}>
 	<section class="intro">
 		<div>
 			<p class="affiliation">{SITE.role} &middot; {SITE.institution}</p>
@@ -367,7 +367,7 @@ const recentWriting = writingPosts.slice(0, 3);
 			<a class="section-more" href="/publications">All publications ({publications.length}) &rarr;</a>
 		</div>
 		<p class="section-lead">
-			Flagship peer-reviewed journal articles and conference papers; code, slides, and BibTeX stay inline.
+			Flagship peer-reviewed journal articles and conference papers; code and slides stay inline, and BibTeX opens in a quick-copy dialog.
 		</p>
 		<ol class="pub-list" role="list">
 			{featuredPubs.map((entry, idx) => (

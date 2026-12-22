@@ -213,27 +213,16 @@ const searchBlob = normalizeForSearch(
 				</a>
 			)}
 
-			<details class="bib">
-				<summary aria-label={`BibTeX for ${entry.title}`}><span class="bib-label">BibTeX</span></summary>
-				<div class="bib-box">
-					<pre
-						tabindex="0"
-						role="region"
-						aria-label={`BibTeX citation for ${entry.title}`}
-					><code>{entry.rawBibtex}</code></pre>
-					<div class="bib-actions">
-						<button
-							type="button"
-							class="copy-btn"
-							data-copy-bib={entry.rawBibtex}
-							aria-label={`Copy BibTeX for ${entry.title}`}
-						>
-							Copy BibTeX
-						</button>
-						<span class="copy-status" role="status" aria-live="polite"></span>
-					</div>
-				</div>
-			</details>
+			<button
+				type="button"
+				class="bib-trigger"
+				data-open-bib={entry.rawBibtex}
+				data-bib-title={entry.title}
+				aria-haspopup="dialog"
+				aria-label={`BibTeX for ${entry.title}`}
+			>
+				BibTeX
+			</button>
 		</div>
 	</div>
 </li>

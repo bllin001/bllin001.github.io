@@ -12,9 +12,10 @@ interface Props {
 	title: string;
 	description?: string;
 	isHome?: boolean;
+	hasBibDialog?: boolean;
 }
 
-const { title, description = SITE.description, isHome = false } = Astro.props;
+const { title, description = SITE.description, isHome = false, hasBibDialog = false } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, SITE.url);
 const ogImageUrl = new URL('/og-card.png', SITE.url);
 const personImageUrl = new URL('/profile-photo.jpg', SITE.url);
@@ -90,5 +91,29 @@ const personJsonLd = isHome
 			</main>
 			<Footer />
 		</div>
+		{hasBibDialog && (
+			<dialog id="bib-dialog" class="bib-dialog" closedby="any" aria-labelledby="bib-dialog-title">
+				<div class="bib-dialog-head">
+					<div>
+						<h1 id="bib-dialog-title" class="bib-dialog-title">BibTeX citation</h1>
+						<p class="bib-dialog-paper" data-bib-paper></p>
+					</div>
+					<form method="dialog">
+						<button type="submit" class="bib-dialog-close" aria-label="Close BibTeX dialog">
+							Close
+						</button>
+					</form>
+				</div>
+				<div class="bib-box">
+					<pre tabindex="0" role="region" aria-label="BibTeX citation"><code data-bib-code></code></pre>
+				</div>
+				<div class="bib-actions">
+					<button type="button" class="copy-btn" data-copy-bib="" data-bib-copy autofocus>
+						Copy BibTeX
+					</button>
+					<span class="copy-status" role="status" aria-live="polite" data-bib-status></span>
+				</div>
+			</dialog>
+		)}
 	</body>
 </html>
