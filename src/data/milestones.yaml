@@ -1,3 +1,10 @@
+- id: ms-cs-2026
+  date: "2026-12-01"
+  dateLabel: "Dec 2026"
+  kind: milestone
+  text: "Completed M.S. in Computer Science requirements at Old Dominion University (degree conferral pending)."
+  url: "/cv"
+  linkText: "M.S. in Computer Science"
 - id: rifanalysis-cran-2026
   date: "2026-09-12"
   dateLabel: "Sep 2026"

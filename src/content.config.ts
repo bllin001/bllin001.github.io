@@ -23,7 +23,7 @@ const milestones = defineCollection({
 		dateLabel: z.string(),
 		kind: z.enum(['milestone', 'service', 'award', 'talk', 'software']),
 		text: z.string(),
-		url: z.url().optional(),
+		url: z.union([z.url(), z.string().startsWith('/')]).optional(),
 		linkText: z.string().optional(),
 		links: z
 			.array(
@@ -49,7 +49,7 @@ const talks = defineCollection({
 		slides: z.url().optional(),
 		video: z.url().optional(),
 		blog: z.url().optional(),
-		url: z.url().optional(),
+		url: z.union([z.url(), z.string().startsWith('/')]).optional(),
 		note: z.string().optional(),
 	}),
 });
