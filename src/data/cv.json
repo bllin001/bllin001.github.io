@@ -7,10 +7,10 @@
 			"detail": "Advisor: Dr. Michael Nelson · Web Science and Digital Libraries (WS-DL) Group"
 		},
 		{
-			"period": "2023–2026",
+			"period": "2023–2026 (pending)",
 			"degree": "M.S. in Computer Science",
 			"institution": "Old Dominion University, Norfolk, VA",
-			"detail": "Advisor: Dr. Michael Nelson · WS-DL Group"
+			"detail": "Coursework completed Fall 2026 (conferral pending manual review) · Advisor: Dr. Michael Nelson · WS-DL Group"
 		},
 		{
 			"period": "2018–2022",
@@ -37,6 +37,16 @@
 			"role": "Undergraduate Research Assistant",
 			"org": "SIMAS-UN / VMASC Storymodelers, Universidad del Norte",
 			"detail": "Advisors: Dr. Katherine Palacio, Dr. Jose J. Padilla, & Dr. Erika Frydenlund · Statistical modeling, ARIMA forecasting, beta regression, and path analysis of news-coded migration data."
+		}
+	],
+	"software": [
+		{
+			"period": "Sep 2026",
+			"name": "RIFanalysis (v0.9.3)",
+			"registry": "CRAN · R package · MIT License",
+			"doi": "10.32614/CRAN.package.RIFanalysis",
+			"url": "https://cran.r-project.org/package=RIFanalysis",
+			"detail": "Humberto J. Llinás M. [aut, cre], Humberto J. Llinás S., Javier A. De la Hoz M., Brian J. Llinás M., José J. Padilla. Implements Relative Importance Factor estimation, comparison, and visualization from Llinas et al. (2026), Mathematics 14(6), 966."
 		}
 	],
 	"honors": [

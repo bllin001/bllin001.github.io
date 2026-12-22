@@ -20,10 +20,36 @@ const milestones = defineCollection({
 		id: z.string(),
 		date: z.string(),
 		dateLabel: z.string(),
-		kind: z.enum(['milestone', 'service', 'award', 'talk']),
+		kind: z.enum(['milestone', 'service', 'award', 'talk', 'software']),
 		text: z.string(),
 		url: z.url().optional(),
 		linkText: z.string().optional(),
+		links: z
+			.array(
+				z.object({
+					text: z.string(),
+					url: z.url(),
+				}),
+			)
+			.optional(),
+	}),
+});
+
+const talks = defineCollection({
+	loader: file('src/data/talks.yaml'),
+	schema: z.object({
+		id: z.string(),
+		title: z.string(),
+		event: z.string(),
+		date: z.string(),
+		dateLabel: z.string(),
+		location: z.string().optional(),
+		kind: z.enum(['talk', 'poster', 'demo', 'panel']),
+		slides: z.url().optional(),
+		video: z.url().optional(),
+		blog: z.url().optional(),
+		url: z.url().optional(),
+		note: z.string().optional(),
 	}),
 });
 
@@ -127,6 +153,7 @@ const writing = defineCollection({
 export const collections = {
 	research,
 	milestones,
+	talks,
 	teaching,
 	service,
 	grants,

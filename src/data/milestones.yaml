@@ -1,3 +1,10 @@
+- id: rifanalysis-cran-2026
+  date: "2026-09-12"
+  dateLabel: "Sep 2026"
+  kind: software
+  text: "Published the RIFanalysis R package (v0.9.3) on CRAN implementing our Mathematics (2026) Relative Importance Factor framework."
+  url: "https://cran.r-project.org/package=RIFanalysis"
+  linkText: "RIFanalysis R package (v0.9.3)"
 - id: emse-gra-2025
   date: "2025-08-01"
   dateLabel: "Aug 2025"

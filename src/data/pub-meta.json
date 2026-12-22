@@ -2,6 +2,10 @@
 	"llinas_modeling_2026": {
 		"featured": true,
 		"newsLabel": "discrete power-law rank models",
+		"software": {
+			"label": "CRAN (RIFanalysis)",
+			"href": "https://cran.r-project.org/package=RIFanalysis"
+		},
 		"thumbAlt": "Side-by-side lower-triangular heatmaps comparing Relative Importance Factor index values across the top six author keywords and index keywords in social resilience research."
 	},
 	"llinas_exploring_2026": {
