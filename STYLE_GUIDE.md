@@ -28,9 +28,9 @@ This site follows a calm, single-column (`48rem`), print-inspired academic aesth
 | Content Type | Approved Visual | Never Do |
 | :--- | :--- | :--- |
 | **Peer-reviewed journals, conferences & arXiv** | Tightly cropped **real figure from the paper PDF** (`src/assets/pubs/<bibkey>.png`), displayed with `object-fit: contain` on `--plate` (never inverted in dark mode). Simplified hand-verified SVG diagram only if a paper lacks a legible thumbnail figure. | Decorative AI art, stock imagery, `cover`-cropped plots, inverted chart colors. |
-| **Non-peer-reviewed presentations (MSVSCC) & WIP** | Text-only (no thumbnail). | Invented diagrams or thumbnails for unreleased work. |
-| **Blog posts & outreach (`/writing`)** | Paired transparent **monochrome ink-line + muted cobalt** spot illustrations (`<slug>.png` + `<slug>-dark.png`, 16:9) — or local real photos for event/people posts. Clean typographic cover otherwise. | Expiring external hotlinks (`googleusercontent`, `wixstatic`), full-width homepage hero banners, mixed neon graphics. |
-| **Homepage Writing strip (`/`)** | Text-only rows, subordinate to `Selected Publications`. | Thumbnails competing with paper figures. |
+| **Non-peer-reviewed presentations (MSVSCC)** | Real figure from the author's PDF or `.drawio` source diagram (`src/assets/pubs/<bibkey>.png`), displayed on `--plate` inside the separate `Non-Peer-Reviewed Presentations` section. | Invented AI art for papers, thumbnails with typos. |
+| **Blog posts & outreach (`/writing`)** | Paired transparent **monochrome ink-line + muted cobalt** spot illustrations (`<slug>.png` + `<slug>-dark.png`, 16:9) for full visual uniformity across all 7 posts. Clean typographic cover if none. | Expiring external hotlinks (`googleusercontent`, `wixstatic`), full-width homepage hero banners, mixed neon graphics. |
+| **Homepage `Research Focus` & `Recent Writing`** | `Research Focus`: 3 paired ink-line illustrations (`src/assets/research/<icon>.png` + `-dark.png`). `Recent Writing`: compact `6.75rem` thumbnails (visibly smaller than `10.5rem` publication figures). | Large blog thumbnails competing with peer-reviewed paper figures. |
 
 ### Locked Editorial Ink Illustration Prompt Template
 
@@ -43,7 +43,7 @@ After generating, run the transparent light/dark pair script to produce `<slug>.
 - **Adding a paper:** Add the verified BibTeX entry to `src/data/publications.bib` (published, accepted/citable, or arXiv only — **never** submitted/WIP or double-blind target venues). Optionally add a cropped hero figure to `src/assets/pubs/<key>.png` and wire `newsLabel` (short homepage `Recent` phrase), `code`, `software` (`{ label, href }`), `data`, `repro`, `slides`, `blog`, `featured`, and `thumbAlt` in `src/data/pub-meta.json`.
 - **Adding a non-paper milestone:** Append an entry to `src/data/milestones.yaml` (`kind`: `milestone`, `service`, `award`, `talk`, or `software`; optional `links` array for multi-artifact items).
 - **Adding a talk or poster:** Append an entry to `src/data/talks.yaml` (keeps unrefereed talks separate from `publications.bib`). Talks render under `/publications#talks`, cross-list on `/cv`, and merge automatically into `/` `Recent` (newest 5 visible, remaining history inside `<details>` `"Show older updates (N)"`).
-- **Homepage Research Focus:** Keep the three AI / generative AI pillars (`archive`, `autonomous`, `simulation` hairline icons) in `src/data/research.yaml` high-level and free of submitted/WIP manuscript acronyms.
+- **Homepage Research Focus:** Keep the three AI / generative AI pillars (`archive`, `autonomous`, `simulation` paired ink-line illustrations in `src/assets/research/`) in `src/data/research.yaml` high-level and free of submitted/WIP manuscript acronyms.
 - **Homepage Recent Writing:** Automatically shows the newest 3 posts from `src/content/writing/` (no `featured` flag needed).
 - **Adding an external blog post:** Create `src/content/writing/YYYY-MM-DD-slug.md` with `externalUrl`.
 - **Adding a native Distill-style essay:** Create `src/content/writing/YYYY-MM-DD-slug.md` **without** `externalUrl` and write the Markdown body below the frontmatter. Optional `marginNote` and `bibtex` fields automatically render in `EssayLayout.astro`.
