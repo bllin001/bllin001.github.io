@@ -2,6 +2,7 @@
 	"llinas_modeling_2026": {
 		"featured": true,
 		"newsLabel": "discrete power-law rank models",
+		"code": "https://github.com/ODU-Storymodelers/RIF-Index",
 		"software": {
 			"label": "CRAN (RIFanalysis)",
 			"href": "https://cran.r-project.org/package=RIFanalysis"
