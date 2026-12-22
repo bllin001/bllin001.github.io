@@ -37,6 +37,17 @@ function getThumb(key: string): ImageMetadata | undefined {
 	return thumbModules[`../assets/pubs/${key}.png`]?.default;
 }
 
+const researchArtModules = import.meta.glob<{ default: ImageMetadata }>('../assets/research/*.png', {
+	eager: true,
+});
+function getResearchArt(icon?: string): { light?: ImageMetadata; dark?: ImageMetadata } {
+	if (!icon) return {};
+	return {
+		light: researchArtModules[`../assets/research/${icon}.png`]?.default,
+		dark: researchArtModules[`../assets/research/${icon}-dark.png`]?.default,
+	};
+}
+
 const featuredPubs = publications.filter(
 	(pub) => pubMeta[pub.id]?.featured && (pub.category === 'journal' || pub.category === 'conference'),
 );
@@ -323,40 +334,40 @@ const recentWriting = writingPosts.slice(0, 3);
 			Applying AI and generative AI across three connected areas: digital collections, autonomous decision-making, and computational modeling.
 		</p>
 		<ul class="focus-list" role="list">
-			{researchFocus.map(({ data }) => (
-				<li class="focus-item">
-					<div class="focus-head">
-						{data.icon === 'archive' && (
-							<svg class="focus-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-								<rect x="3" y="4" width="18" height="5" rx="1" />
-								<path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9" />
-								<path d="M10 13h4" />
-							</svg>
+			{researchFocus.map(({ data }) => {
+				const art = getResearchArt(data.icon);
+				return (
+					<li class="focus-item">
+						{art.light && art.dark && (
+							<div class="focus-art">
+								<Image
+									class="ink-art ink-light"
+									src={art.light}
+									alt={data.artAlt ?? ''}
+									width={480}
+									height={270}
+									widths={[240, 360, 480]}
+									sizes="(max-width: 42em) 100vw, 15.2rem"
+									loading="lazy"
+								/>
+								<Image
+									class="ink-art ink-dark"
+									src={art.dark}
+									alt={data.artAlt ?? ''}
+									width={480}
+									height={270}
+									widths={[240, 360, 480]}
+									sizes="(max-width: 42em) 100vw, 15.2rem"
+									loading="lazy"
+								/>
+							</div>
 						)}
-						{data.icon === 'autonomous' && (
-							<svg class="focus-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-								<circle cx="5" cy="18" r="2.25" />
-								<circle cx="19" cy="6" r="2.25" />
-								<path d="M7.2 16.9C11 15 12 9 16.8 7.1" />
-								<path d="M13 6h6v6" />
-							</svg>
-						)}
-						{data.icon === 'simulation' && (
-							<svg class="focus-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-								<circle cx="12" cy="5.5" r="2.25" />
-								<circle cx="5.5" cy="17.5" r="2.25" />
-								<circle cx="18.5" cy="17.5" r="2.25" />
-								<path d="M10.7 7.4L6.8 15.5" />
-								<path d="M13.3 7.4l3.9 8.1" />
-								<path d="M7.8 17.5h8.4" />
-							</svg>
-						)}
-						<strong>{data.title}</strong>
-					</div>
-					<div class="focus-tag">{data.context}</div>
-					<p>{data.summary}</p>
-				</li>
-			))}
+						<strong class="focus-title">{data.title}</strong>
+						<div class="focus-tag">{data.context}</div>
+						<p>{data.summary}</p>
+					</li>
+				);
+			})}
 		</ul>
 	</section>
 
@@ -428,9 +439,48 @@ const recentWriting = writingPosts.slice(0, 3);
 				const { data } = entry;
 				const href = data.externalUrl ?? `/writing/${entry.id}`;
 				const isExternal = Boolean(data.externalUrl);
+				const hasArt = Boolean(data.cover && data.coverDark);
 				return (
-					<li>
-						<time class="meta-year" datetime={data.date}>{formatCompactDate(data.date)}</time>
+					<li class:list={[!data.cover && 'writing-compact--textonly']}>
+						{data.cover && (
+							<div class:list={['writing-mini', hasArt && 'writing-mini--art']}>
+								{hasArt && data.coverDark ? (
+									<>
+										<Image
+											class="ink-art ink-light"
+											src={data.cover}
+											alt={data.coverAlt ?? ''}
+											width={216}
+											height={122}
+											widths={[160, 216, 320]}
+											sizes="(max-width: 42em) 10rem, 6.75rem"
+											loading="lazy"
+										/>
+										<Image
+											class="ink-art ink-dark"
+											src={data.coverDark}
+											alt={data.coverAlt ?? ''}
+											width={216}
+											height={122}
+											widths={[160, 216, 320]}
+											sizes="(max-width: 42em) 10rem, 6.75rem"
+											loading="lazy"
+										/>
+									</>
+								) : (
+									<Image
+										class="writing-photo"
+										src={data.cover}
+										alt={data.coverAlt ?? ''}
+										width={216}
+										height={122}
+										widths={[160, 216, 320]}
+										sizes="(max-width: 42em) 10rem, 6.75rem"
+										loading="lazy"
+									/>
+								)}
+							</div>
+						)}
 						<div>
 							<a
 								class="writing-title"
@@ -440,7 +490,8 @@ const recentWriting = writingPosts.slice(0, 3);
 							>
 								{data.title}
 							</a>
-							<span class="writing-venue">
+							<div class="writing-venue">
+								<time class="meta-year" datetime={data.date}>{formatCompactDate(data.date)}</time>
 								{' '}&middot; {data.venue.replace('WS-DL', 'WS\u2011DL')}
 								{data.codeUrl && (
 									<>
@@ -455,7 +506,7 @@ const recentWriting = writingPosts.slice(0, 3);
 										</a>
 									</>
 								)}
-							</span>
+							</div>
 							<p class="writing-excerpt">{data.summary}</p>
 						</div>
 					</li>

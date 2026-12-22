@@ -42,9 +42,11 @@
 	"llinas_aidriven_2024": {
 		"featured": false,
 		"code": "https://github.com/bllin001/storymodelers-ocr-documents-art-app",
-		"blog": "https://ws-dl.blogspot.com/2024/07/2024-07-31-improving-learning-for-all.html"
+		"blog": "https://ws-dl.blogspot.com/2024/07/2024-07-31-improving-learning-for-all.html",
+		"thumbAlt": "Workflow diagram showing a scanned document processed by the Nougat AI OCR model into extracted readable text."
 	},
 	"llinas_assessing_2023_msvscc": {
-		"featured": false
+		"featured": false,
+		"thumbAlt": "Methodology flowchart from the author's diagram linking newspaper searches and 1,360 coded articles with Colombian national migration data into exploratory analysis and a path model."
 	}
 }

@@ -8,7 +8,8 @@ readTimeMinutes: 23
 summary: "Conference notes and highlights from presenting at SBP-BRiMS 2023 at Carnegie Mellon University in Pittsburgh, PA."
 externalUrl: "https://ws-dl.blogspot.com/2024/01/2024-01-29-16th-international.html"
 paperKey: "llinas_assessing_2023_sbp"
-cover: "../../assets/writing/sbp-brims-cmu.jpg"
-coverAlt: "Gates Hillman Complex at Carnegie Mellon University in Pittsburgh, host venue of SBP-BRiMS 2023"
+cover: "../../assets/writing/sbp-brims-sketch.png"
+coverDark: "../../assets/writing/sbp-brims-sketch-dark.png"
+coverAlt: "Minimal ink architectural sketch of a cantilevered glass campus bridge reminiscent of Carnegie Mellon's Gates Hillman Complex beside a conference notebook and cobalt lanyard"
 featured: false
 ---

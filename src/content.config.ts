@@ -11,6 +11,7 @@ const research = defineCollection({
 		context: z.string(),
 		summary: z.string(),
 		icon: z.enum(['archive', 'autonomous', 'simulation']).optional(),
+		artAlt: z.string().optional(),
 	}),
 });
 
