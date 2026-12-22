@@ -1,6 +1,6 @@
 # Website Style & Content Guide
 
-This site follows a calm, single-column (`48rem`), print-inspired academic aesthetic so peer-reviewed research always takes priority over blog posts or decorative chrome.
+This site follows a calm, single-column (`clamp(48rem, 42rem + 12vw, 56rem)`), print-inspired academic aesthetic so peer-reviewed research always takes priority over blog posts or decorative chrome.
 
 ## 1. Color Palette — 60-30-10 Rule (Cobalt Blue, CVD-Safe)
 
@@ -21,7 +21,7 @@ This site follows a calm, single-column (`48rem`), print-inspired academic aesth
 - **Display / Headings:** `Alegreya Variable` (self-hosted via `@fontsource-variable/alegreya`)
 - **Body / UI:** `Source Sans 3 Variable` (self-hosted via `@fontsource-variable/source-sans-3`)
 - **Monospace (BibTeX):** System monospace stack
-- **Measure & Grid:** Single `48rem` column across all routes; `66ch` max paragraph width; no root `font-size` override so `<meta name="text-scale" content="scale">` respects OS Dynamic Type.
+- **Measure & Grid:** Single `clamp(48rem, 42rem + 12vw, 56rem)` column (`768px`–`896px`) across all routes; `66ch` max paragraph width; `viewport-fit=cover` with safe-area padding; no root `font-size` override so `<meta name="text-scale" content="scale">` respects OS Dynamic Type.
 
 ## 3. Imagery Policy (Strict Separation)
 
