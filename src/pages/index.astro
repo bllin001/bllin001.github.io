@@ -65,9 +65,9 @@ interface RecentBeat {
 	sortKey: number;
 	kind: string;
 	prefix: string;
-	venueItalic?: string;
-	afterVenue?: string;
 	links: RecentLink[];
+	beforeVenue?: string;
+	venueItalic?: string;
 	suffix: string;
 }
 
@@ -87,7 +87,7 @@ const pubBeats: RecentBeat[] = publications.map((p) => {
 			dateLabel,
 			sortKey: toDaySortKey(p.isoDate),
 			kind: p.category,
-			prefix: 'Posted arXiv preprint on ',
+			prefix: 'Posted an arXiv preprint on ',
 			links: [{ text: label, href }],
 			suffix: '.',
 		};
@@ -98,10 +98,10 @@ const pubBeats: RecentBeat[] = publications.map((p) => {
 			dateLabel,
 			sortKey: toDaySortKey(p.isoDate),
 			kind: p.category,
-			prefix: 'Published in ',
-			venueItalic: p.venueShort,
-			afterVenue: ': ',
+			prefix: 'Published our study on ',
 			links: [{ text: label, href }],
+			beforeVenue: ' in ',
+			venueItalic: p.venueShort,
 			suffix: '.',
 		};
 	}
@@ -112,7 +112,10 @@ const pubBeats: RecentBeat[] = publications.map((p) => {
 			dateLabel,
 			sortKey: toDaySortKey(p.isoDate),
 			kind: p.category,
-			prefix: p.id === 'llinas_aidriven_2024' ? 'Presented extended abstract on ' : 'Presented ',
+			prefix:
+				p.id === 'llinas_aidriven_2024'
+					? 'Presented an extended abstract on our '
+					: 'Presented our ',
 			links: [{ text: label, href }],
 			suffix: ` at ${shortVenue}.`,
 		};
@@ -122,14 +125,15 @@ const pubBeats: RecentBeat[] = publications.map((p) => {
 		: p.venueShort.includes('SBP-BRiMS')
 			? `SBP-BRiMS ${p.year}`
 			: p.venueShort;
+	const isWscCoauthor = p.venueShort.includes('WSC');
 	return {
 		isoDate: p.isoDate,
 		dateLabel,
 		sortKey: toDaySortKey(p.isoDate),
 		kind: p.category,
-		prefix: 'Presented ',
+		prefix: isWscCoauthor ? 'Published our paper on ' : 'Presented our study on ',
 		links: [{ text: label, href }],
-		suffix: ` at ${shortVenue}.`,
+		suffix: isWscCoauthor ? ` in the ${shortVenue} proceedings.` : ` at ${shortVenue}.`,
 	};
 });
 
@@ -266,8 +270,6 @@ const recentWriting = writingPosts.slice(0, 3);
 						<time class="meta-year" datetime={beat.isoDate}>{beat.dateLabel}</time>
 						<span>
 							{beat.prefix}
-							{beat.venueItalic && <em>{beat.venueItalic}</em>}
-							{beat.afterVenue}
 							{beat.links.map((link, idx) => {
 								const external = /^https?:\/\//.test(link.href);
 								return (
@@ -283,6 +285,8 @@ const recentWriting = writingPosts.slice(0, 3);
 									</>
 								);
 							})}
+							{beat.beforeVenue}
+							{beat.venueItalic && <em>{beat.venueItalic}</em>}
 							{beat.suffix}{'\u00a0'}<span class="recent-kind">{beat.kind}</span>
 						</span>
 					</li>
@@ -300,8 +304,6 @@ const recentWriting = writingPosts.slice(0, 3);
 								<time class="meta-year" datetime={beat.isoDate}>{beat.dateLabel}</time>
 								<span>
 									{beat.prefix}
-									{beat.venueItalic && <em>{beat.venueItalic}</em>}
-									{beat.afterVenue}
 									{beat.links.map((link, idx) => {
 										const external = /^https?:\/\//.test(link.href);
 										return (
@@ -317,6 +319,8 @@ const recentWriting = writingPosts.slice(0, 3);
 											</>
 										);
 									})}
+									{beat.beforeVenue}
+									{beat.venueItalic && <em>{beat.venueItalic}</em>}
 									{beat.suffix}{'\u00a0'}<span class="recent-kind">{beat.kind}</span>
 								</span>
 							</li>
