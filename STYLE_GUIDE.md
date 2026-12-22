@@ -1,0 +1,47 @@
+# Website Style & Content Guide
+
+This site follows a calm, single-column (`48rem`), print-inspired academic aesthetic so peer-reviewed research always takes priority over blog posts or decorative chrome.
+
+## 1. Color Palette — 60-30-10 Rule (Cobalt Blue, CVD-Safe)
+
+| Role | Light Mode | Dark Mode | Purpose |
+| :--- | :--- | :--- | :--- |
+| **60% Dominant** | `#fdfcfa` (surface `#f6f4ef`) | `#111419` (surface `#171b22`) | Warm cotton paper / deep night ink |
+| **30% Secondary** | `#1f2429` (muted `#57606a`, rule `#e2ded5`) | `#e8eae6` (muted `#9ca5b0`, rule `#2a313b`) | Body text, metadata, hairline rules |
+| **10% Accent** | `#00508c` | `#6eb4f0` | Links, active indicators, BibTeX/focus rules (8.11:1 / 8.30:1 AAA) |
+| **UI Control Borders** | `#767f8a` | `#6d7887` | Input/button outlines (3.96:1 / 4.12:1, WCAG 1.4.11) |
+| **Paper Figure Plate** | `#ffffff` | `#f0eee9` | Non-inverted light plate behind real PDF figures |
+
+- Default follows OS `prefers-color-scheme` via `<meta name="color-scheme" content="light dark">` plus `light-dark()`.
+- Links always keep visible underlines (WCAG 1.4.1 — color alone does not distinguish Cobalt links from body ink for low-vision/CVD readers).
+- Never introduce rainbow gradients, neon glows, flag stripes, or extra accent hues.
+
+## 2. Typography & Layout
+
+- **Display / Headings:** `Alegreya Variable` (self-hosted via `@fontsource-variable/alegreya`)
+- **Body / UI:** `Source Sans 3 Variable` (self-hosted via `@fontsource-variable/source-sans-3`)
+- **Monospace (BibTeX):** System monospace stack
+- **Measure & Grid:** Single `48rem` column across all routes; `66ch` max paragraph width; no root `font-size` override so `<meta name="text-scale" content="scale">` respects OS Dynamic Type.
+
+## 3. Imagery Policy (Strict Separation)
+
+| Content Type | Approved Visual | Never Do |
+| :--- | :--- | :--- |
+| **Peer-reviewed journals, conferences & arXiv** | Tightly cropped **real figure from the paper PDF** (`src/assets/pubs/<bibkey>.png`), displayed with `object-fit: contain` on `--plate` (never inverted in dark mode). Simplified hand-verified SVG diagram only if a paper lacks a legible thumbnail figure. | Decorative AI art, stock imagery, `cover`-cropped plots, inverted chart colors. |
+| **Non-peer-reviewed presentations (MSVSCC) & WIP** | Text-only (no thumbnail). | Invented diagrams or thumbnails for unreleased work. |
+| **Blog posts & outreach (`/writing`)** | Paired transparent **monochrome ink-line + muted cobalt** spot illustrations (`<slug>.png` + `<slug>-dark.png`, 16:9) — or local real photos for event/people posts. Clean typographic cover otherwise. | Expiring external hotlinks (`googleusercontent`, `wixstatic`), full-width homepage hero banners, mixed neon graphics. |
+| **Homepage Writing strip (`/`)** | Text-only rows, subordinate to `Selected Publications`. | Thumbnails competing with paper figures. |
+
+### Locked Editorial Ink Illustration Prompt Template
+
+> Minimalist editorial ink-line spot illustration (16:9 landscape), fine charcoal ink lines (`#1f2429`) with sparse delicate stippling on solid flat warm off-white background (`#f8f7f3`), tiny restrained accents of muted cobalt blue (`#00508c`) only. Open whitespace around a single centered subject. No text, letters, numbers, borders, shadows, gradients, or neon glow.
+
+After generating, run the transparent light/dark pair script to produce `<slug>.png` and `<slug>-dark.png` in `src/assets/writing/`.
+
+## 4. Content Maintenance (Zero Manual HTML)
+
+- **Adding a paper:** Add the verified BibTeX entry to `src/data/publications.bib` (published, accepted/citable, or arXiv only — **never** submitted/WIP or double-blind target venues). Optionally add a cropped hero figure to `src/assets/pubs/<key>.png` and wire `code`, `data`, `repro`, `slides`, `blog`, `featured`, and `thumbAlt` in `src/data/pub-meta.json`.
+- **Adding a non-paper milestone:** Append an entry to `src/data/milestones.yaml`; the homepage `Recent` strip auto-merges publications and milestones sorted by date (newest 3 shown).
+- **Adding an external blog post:** Create `src/content/writing/YYYY-MM-DD-slug.md` with `externalUrl`.
+- **Adding a native Distill-style essay:** Create `src/content/writing/YYYY-MM-DD-slug.md` **without** `externalUrl` and write the Markdown body below the frontmatter. Optional `marginNote` and `bibtex` fields automatically render in `EssayLayout.astro`.
+- **Updating teaching, service, grants, or CV summary:** Edit `src/data/teaching.yaml`, `src/data/service.yaml`, `src/data/grants.yaml`, or `src/data/cv.json`. Replace `public/CV_EN_Brian_Llinas.pdf` only with a web-safe compiled PDF (no phone number, no unpublished target venues).

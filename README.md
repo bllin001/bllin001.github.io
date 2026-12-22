@@ -1,47 +1,32 @@
 # Brian Llinás — Personal Website
 
-Personal academic website built with Astro. Publications and media entries are
-generated from CSV data during the static build.
+Calm, single-column academic website built with **Astro 7** and deployed to GitHub Pages (`https://bllin001.github.io`).
 
-## Project structure
+## Structure
 
 ```text
 /
-├── public/          Static images and documents
+├── public/                 Static assets (favicon, web-safe CV PDF)
 ├── src/
-│   ├── components/ Reusable Astro components
-│   ├── data/       Publications and media CSV files
-│   ├── layouts/    Shared page layout
-│   ├── pages/      File-based routes
-│   ├── styles/     Global styles
-│   └── types/      Shared TypeScript interfaces
-├── astro.config.mjs
-└── package.json
+│   ├── assets/             Optimized portrait, real PDF paper figures, light/dark blog ink spots
+│   ├── components/         Header, Footer, PublicationRow, WritingCard
+│   ├── content/writing/    Markdown entries for external posts & native essays
+│   ├── data/               Sanitized publications.bib, pub-meta.json, *.yaml, cv.json
+│   ├── layouts/            Layout.astro & Distill-style EssayLayout.astro
+│   ├── pages/              /, /publications, /writing, /writing/[slug], /cv (/media -> /writing)
+│   ├── styles/             global.css (60-30-10 Cobalt Blue tokens, @layer, light/dark)
+│   └── utils/              BibTeX parser & site constants
+├── STYLE_GUIDE.md          Design tokens, imagery rules, and content workflow
+└── astro.config.mjs
 ```
 
 ## Commands
 
-Install dependencies:
-
 ```sh
 npm install
-```
-
-Start the development server:
-
-```sh
 npm run dev
-```
-
-Create and preview a production build:
-
-```sh
 npm run build
 npm run preview
 ```
 
-## Content updates
-
-- Edit `src/data/publications.csv` to update publications.
-- Edit `src/data/media.csv` to update media and outreach entries.
-- Place directly served images and documents in `public/`.
+See [STYLE_GUIDE.md](./STYLE_GUIDE.md) before adding publications, blog posts, or layout edits.
