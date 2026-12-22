@@ -1,118 +1,53 @@
 ---
-const currentYear = new Date().getFullYear();
-
-const siteLinks = [
-    { href: "/", label: "About" },
-    { href: "/publications", label: "Publications" },
-    { href: "/media", label: "Media & Outreach" },
-    { href: "/cv", label: "CV" },
-];
-
-const socialLinks = [
-    {
-        href: "https://www.linkedin.com/in/brian-jesus-llinas-marimon/",
-        label: "LinkedIn",
-    },
-    {
-        href: "https://github.com/bllin001",
-        label: "GitHub",
-    },
-];
+import { SITE } from '../utils/site';
+const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer">
-    <div class="site-footer__top">
-        <div>
-            <strong>© 2024–{currentYear} Brian Llinás</strong>
-            <br />
-            <a href="mailto:bllin001@odu.edu">bllin001@odu.edu</a>
-        </div>
-
-        <nav class="site-footer__links" aria-label="Footer navigation">
-            {siteLinks.map((link) => <a href={link.href}>{link.label}</a>)}
-
-            {
-                socialLinks.map((link) => (
-                    <a
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        {link.label}
-                    </a>
-                ))
-            }
-        </nav>
-    </div>
-
-    <div class="site-footer__bottom">
-        <div class="site-footer__bottom-inner">
-            <span>Site maintained by Brian Llinás.</span>
-            <span>
-                Template available on{" "}
-                <a
-                    href="https://github.com/bllin001/bllin001.github.io"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    GitHub
-                </a>.
-            </span>
-        </div>
-    </div>
+<footer>
+	<span>&copy; {year} {SITE.name} &middot; {SITE.origin}</span>
+	<button type="button" class="footer-theme" data-theme-toggle>
+		<span class="theme-to-dark">Switch to dark theme</span>
+		<span class="theme-to-light">Switch to light theme</span>
+	</button>
 </footer>
 
-<style>
-    .site-footer {
-        color: var(--color-surface);
-        background: var(--color-primary);
-    }
+<script>
+	const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+	const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+	const mql = window.matchMedia('(prefers-color-scheme: dark)');
 
-    .site-footer__top {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: flex-start;
-        justify-content: space-between;
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 24px 16px;
-        gap: 24px;
-    }
+	function applyScheme(value: string | null) {
+		if (!meta) return;
+		meta.content = value === 'light' || value === 'dark' ? value : 'light dark';
+	}
 
-    .site-footer__links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 16px;
-    }
+	function currentRenderedScheme(): 'light' | 'dark' {
+		if (meta?.content === 'light' || meta?.content === 'dark') {
+			return meta.content;
+		}
+		return mql.matches ? 'dark' : 'light';
+	}
 
-    .site-footer__links a {
-        color: var(--color-surface);
-        font-weight: 500;
-        text-decoration: none;
-    }
+	toggle?.addEventListener('click', () => {
+		const systemScheme: 'light' | 'dark' = mql.matches ? 'dark' : 'light';
+		const target: 'light' | 'dark' = currentRenderedScheme() === 'dark' ? 'light' : 'dark';
+		const next = target === systemScheme ? null : target;
 
-    .site-footer__links a:hover {
-        text-decoration: underline;
-    }
+		applyScheme(next);
+		try {
+			if (next) {
+				localStorage.setItem('color-scheme', next);
+			} else {
+				localStorage.removeItem('color-scheme');
+			}
+		} catch {}
+	});
 
-    .site-footer__bottom {
-        background: var(--color-primary-dark);
-    }
-
-    .site-footer__bottom-inner {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 12px 16px;
-        color: var(--color-footer-text);
-        font-size: 0.85em;
-        gap: 12px;
-    }
-
-    .site-footer__bottom a {
-        color: var(--color-footer-text);
-        text-decoration: underline;
-    }
-</style>
+	window.addEventListener('storage', (event) => {
+		if (event.key === null) {
+			applyScheme(null);
+		} else if (event.key === 'color-scheme') {
+			applyScheme(event.newValue);
+		}
+	});
+</script>

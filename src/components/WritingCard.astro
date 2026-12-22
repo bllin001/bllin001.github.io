@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { formatShortDate } from '../utils/site';
+
+interface Props {
+	entry: CollectionEntry<'writing'>;
+	eager?: boolean;
+}
+
+const { entry, eager = false } = Astro.props;
+const { data } = entry;
+const href = data.externalUrl ?? `/writing/${entry.id}`;
+const isExternal = Boolean(data.externalUrl);
+const hasArt = Boolean(data.cover && data.coverDark);
+const hasPhoto = Boolean(data.cover && !data.coverDark);
+---
+
+<article class="writing-card">
+	<div class:list={['writing-cover', hasArt && 'writing-cover--art']}>
+		{hasArt && data.cover && data.coverDark ? (
+			<>
+				<Image
+					class="ink-art ink-light"
+					src={data.cover}
+					alt={data.coverAlt ?? ''}
+					width={368}
+					height={207}
+					widths={[220, 368, 540]}
+					sizes="(max-width: 46em) 18rem, 11.5rem"
+					loading={eager ? 'eager' : 'lazy'}
+				/>
+				<Image
+					class="ink-art ink-dark"
+					src={data.coverDark}
+					alt={data.coverAlt ?? ''}
+					width={368}
+					height={207}
+					widths={[220, 368, 540]}
+					sizes="(max-width: 46em) 18rem, 11.5rem"
+					loading={eager ? 'eager' : 'lazy'}
+				/>
+			</>
+		) : hasPhoto && data.cover ? (
+			<Image
+				class="writing-photo"
+				src={data.cover}
+				alt={data.coverAlt ?? ''}
+				width={368}
+				height={207}
+				widths={[220, 368, 540]}
+				sizes="(max-width: 46em) 18rem, 11.5rem"
+				loading={eager ? 'eager' : 'lazy'}
+				fetchpriority={eager ? 'high' : undefined}
+			/>
+		) : (
+			<div class="cover-typo">
+				{data.coverTypo ?? data.venue}
+				{data.coverTypoSub && <span>{data.coverTypoSub}</span>}
+			</div>
+		)}
+	</div>
+
+	<div>
+		<div class="writing-venue">
+			<time datetime={data.date}>{formatShortDate(data.date)}</time>
+			{' · '}{data.venue}
+			{' · '}~{data.readTimeMinutes} min read
+			{' · '}{data.kind}
+		</div>
+		<h2>
+			<a
+				href={href}
+				target={isExternal ? '_blank' : undefined}
+				rel={isExternal ? 'noopener noreferrer' : undefined}
+			>
+				{data.title}
+			</a>
+		</h2>
+		<p>{data.summary}</p>
+		{(data.codeUrl || isExternal) && (
+			<div class="pub-links">
+				<a
+					href={href}
+					target={isExternal ? '_blank' : undefined}
+					rel={isExternal ? 'noopener noreferrer' : undefined}
+					aria-label={isExternal ? `Read on ${data.venue}: ${data.title} (opens external site)` : `Read essay: ${data.title}`}
+				>
+					{isExternal ? `Read on ${data.venue}` : 'Read essay'}
+				</a>
+				{data.codeUrl && (
+					<a
+						href={data.codeUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label={`Code repository for ${data.title}`}
+					>
+						Code
+					</a>
+				)}
+			</div>
+		)}
+	</div>
+</article>

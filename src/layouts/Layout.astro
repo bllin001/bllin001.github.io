@@ -1,39 +1,54 @@
 ---
-import Footer from "../components/Footer.astro";
-import Header from "../components/Header.astro";
-import "../styles/global.css";
+import '@fontsource-variable/alegreya';
+import '@fontsource-variable/alegreya/wght-italic.css';
+import '@fontsource-variable/source-sans-3';
+import '@fontsource-variable/source-sans-3/wght-italic.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import '../styles/global.css';
+import { SITE } from '../utils/site';
 
 interface Props {
-    title: string;
-    description?: string;
+	title: string;
+	description?: string;
+	isHome?: boolean;
 }
 
-const { title, description = "Personal website of Brian Llinás" } = Astro.props;
+const { title, description = SITE.description, isHome = false } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, SITE.url);
 ---
 
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width" />
-        <meta name="generator" content={Astro.generator} />
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="text-scale" content="scale" />
+		<meta name="color-scheme" content="light dark" />
+		<script is:inline>
+			try {
+				const saved = localStorage.getItem('color-scheme');
+				if (saved === 'light' || saved === 'dark') {
+					document.querySelector('meta[name="color-scheme"]').content = saved;
+				}
+			} catch {}
+		</script>
+		<meta name="generator" content={Astro.generator} />
+		<link rel="canonical" href={canonicalUrl} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+	</head>
 
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="icon" href="/favicon.ico" />
-
-        <title>{title}</title>
-        <meta name="description" content={description} />
-    </head>
-
-    <body>
-        <a class="skip-link" href="#main-content">Skip to main content</a>
-
-        <Header />
-
-        <main id="main-content" tabindex="-1">
-            <slot />
-        </main>
-
-        <Footer />
-    </body>
+	<body>
+		<a class="skip-link" href="#main-content">Skip to main content</a>
+		<div class="page">
+			<Header isHome={isHome} />
+			<main id="main-content" tabindex="-1">
+				<slot />
+			</main>
+			<Footer />
+		</div>
+	</body>
 </html>

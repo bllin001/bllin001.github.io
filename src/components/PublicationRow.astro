@@ -1,0 +1,224 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import {
+	CATEGORY_BADGES,
+	isOwnerName,
+	normalizeForSearch,
+	type ParsedBibEntry,
+} from '../utils/bibtex';
+
+export interface PubMeta {
+	featured?: boolean;
+	thumbAlt?: string;
+	code?: string;
+	data?: string;
+	repro?: string;
+	slides?: string;
+	blog?: string;
+	note?: string;
+}
+
+interface Props {
+	entry: ParsedBibEntry;
+	meta?: PubMeta;
+	thumb?: ImageMetadata;
+	showThumb?: boolean;
+	showBadge?: boolean;
+	eager?: boolean;
+	priority?: boolean;
+}
+
+const {
+	entry,
+	meta = {},
+	thumb,
+	showThumb = false,
+	showBadge = false,
+	eager = false,
+	priority = false,
+} = Astro.props;
+
+const hasThumb = Boolean(showThumb && thumb);
+const doiUrl = entry.doi ? `https://doi.org/${entry.doi}` : '';
+const arxivUrl = entry.eprint ? `https://arxiv.org/abs/${entry.eprint}` : '';
+
+function formatVenueLine(): string {
+	if (entry.category === 'journal') {
+		const issue = entry.number ? `(${entry.number})` : '';
+		const pages = entry.pages ? `, ${entry.pages}` : '';
+		return `${entry.volume}${issue}${pages}, ${entry.year}`;
+	}
+	if (entry.category === 'conference') {
+		const pub = entry.publisher ? `, ${entry.publisher}` : '';
+		const pages = entry.pages ? `, pp. ${entry.pages}` : '';
+		return `${pub}${pages}, ${entry.year}`;
+	}
+	if (entry.category === 'preprint') {
+		return entry.monthLabel ? `, ${entry.monthLabel} ${entry.year}` : `, ${entry.year}`;
+	}
+	const pub = entry.publisher ? `, ${entry.publisher}` : '';
+	return `${pub}, ${entry.year}`;
+}
+
+const searchBlob = normalizeForSearch(
+	[
+		entry.title,
+		entry.authorsFormatted,
+		entry.venue,
+		entry.venueShort,
+		entry.publisher,
+		entry.year,
+		entry.monthLabel,
+		CATEGORY_BADGES[entry.category],
+		entry.doi,
+		entry.eprint,
+	]
+		.filter(Boolean)
+		.join(' '),
+);
+---
+
+<li
+	class:list={['pub-row', !hasThumb && 'pub-row--textonly']}
+	data-pub-item
+	data-search={searchBlob}
+>
+	{hasThumb && thumb && (
+		<div class="pub-thumb">
+			<Image
+				src={thumb}
+				alt={meta.thumbAlt ?? `Figure from ${entry.title}`}
+				width={336}
+				height={210}
+				widths={[220, 336, 520]}
+				sizes="(max-width: 46em) 16rem, 10.5rem"
+				loading={eager ? 'eager' : 'lazy'}
+				fetchpriority={priority ? 'high' : undefined}
+			/>
+		</div>
+	)}
+
+	<div>
+		<div class="pub-title">{entry.title}</div>
+
+		<div class="pub-authors">
+			{entry.authors.map((author, idx) => (
+				<>
+					{idx > 0 && ', '}
+					{isOwnerName(author) ? <strong>{author}</strong> : author}
+				</>
+			))}
+		</div>
+
+		<div class="pub-venue">
+			{entry.category === 'journal' ? (
+				<>
+					<em>{entry.venueShort}</em> {formatVenueLine()}
+				</>
+			) : (
+				<>
+					<em>{entry.venueShort}</em>{formatVenueLine()}
+				</>
+			)}
+			{showBadge && <span class="venue-kind">{CATEGORY_BADGES[entry.category]}</span>}
+		</div>
+
+		{meta.note && <p class="pub-note">{meta.note}</p>}
+
+		<div class="pub-links">
+			{doiUrl && (
+				<a
+					href={doiUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={`DOI for ${entry.title}`}
+				>
+					DOI
+				</a>
+			)}
+			{!doiUrl && arxivUrl && (
+				<a
+					href={arxivUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={`arXiv preprint for ${entry.title}`}
+				>
+					arXiv
+				</a>
+			)}
+			{meta.code && (
+				<a
+					href={meta.code}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={`Code repository for ${entry.title}`}
+				>
+					Code
+				</a>
+			)}
+			{meta.data && (
+				<a
+					href={meta.data}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={`Dataset for ${entry.title}`}
+				>
+					Data
+				</a>
+			)}
+			{meta.repro && (
+				<a
+					href={meta.repro}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={`Repro (replication package) for ${entry.title}`}
+				>
+					Repro
+				</a>
+			)}
+			{meta.slides && (
+				<a
+					href={meta.slides}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={`Presentation slides for ${entry.title}`}
+				>
+					Slides
+				</a>
+			)}
+			{meta.blog && (
+				<a
+					href={meta.blog}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={`Companion blog post for ${entry.title}`}
+				>
+					Blog post
+				</a>
+			)}
+
+			<details class="bib">
+				<summary aria-label={`BibTeX for ${entry.title}`}><span class="bib-label">BibTeX</span></summary>
+				<div class="bib-box">
+					<pre
+						tabindex="0"
+						role="region"
+						aria-label={`BibTeX citation for ${entry.title}`}
+					><code>{entry.rawBibtex}</code></pre>
+					<div class="bib-actions">
+						<button
+							type="button"
+							class="copy-btn"
+							data-copy-bib={entry.rawBibtex}
+							aria-label={`Copy BibTeX for ${entry.title}`}
+						>
+							Copy BibTeX
+						</button>
+						<span class="copy-status" role="status" aria-live="polite"></span>
+					</div>
+				</div>
+			</details>
+		</div>
+	</div>
+</li>
