@@ -1284,6 +1284,24 @@
 		align-items: center;
 	}
 
+	.footer-credit {
+		font-size: 0.84rem;
+		color: var(--muted);
+	}
+
+	.footer-credit a {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 24px;
+		color: var(--muted);
+		text-decoration-color: var(--rule);
+	}
+
+	.footer-credit a:hover {
+		color: var(--accent);
+		text-decoration-color: var(--accent);
+	}
+
 	.theme-toggle {
 		display: inline-flex;
 		align-items: center;
