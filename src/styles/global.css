@@ -434,21 +434,88 @@
 		border: 1px solid var(--rule);
 	}
 
-	/* Recent strip */
+	/* Recent vertical hairline timeline */
+	.recent-timeline {
+		--tl-date: 5.25rem;
+		--tl-gutter: 1.85rem;
+		--tl-axis: calc(var(--tl-date) + var(--tl-gutter) / 2);
+		--tl-dot-top: 0.72em;
+		--tl-dot-size: 7px;
+		--tl-dot-lead: 8px;
+		--tl-text-start: calc(var(--tl-date) + var(--tl-gutter));
+		--tl-more-gap: 0.65rem;
+	}
+
 	.recent-list {
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		display: grid;
-		gap: 0.45rem;
 		font-size: 0.93rem;
 	}
 
 	.recent-list li {
+		position: relative;
 		display: grid;
-		grid-template-columns: 6.75rem minmax(0, 1fr);
-		gap: 0.2rem 0.9rem;
+		grid-template-columns: var(--tl-date) minmax(0, 1fr);
+		column-gap: var(--tl-gutter);
+		row-gap: 0.1rem;
 		align-items: baseline;
+		padding-block-end: 0.72rem;
+	}
+
+	.recent-list li > .meta-year {
+		text-align: end;
+		white-space: nowrap;
+	}
+
+	.recent-list li::before {
+		content: '';
+		position: absolute;
+		inset-inline-start: calc(var(--tl-axis) - 0.5px);
+		inset-block: 0;
+		inline-size: 1px;
+		background: var(--rule);
+		pointer-events: none;
+	}
+
+	.recent-timeline > .recent-list > li:first-child::before {
+		inset-block-start: var(--tl-dot-top);
+	}
+
+	.recent-timeline > .recent-list > li:last-child {
+		padding-block-end: 0.8rem;
+	}
+
+	.recent-timeline:not(:has(> details.recent-more[open])) > .recent-list > li:last-child::before {
+		inset-block-start: var(--tl-dot-top);
+		background: linear-gradient(to bottom, var(--rule) 0%, transparent 100%);
+	}
+
+	.recent-timeline:not(:has(> details.recent-more)) > .recent-list > li:last-child::before {
+		content: none;
+	}
+
+	.recent-list li::after {
+		content: '';
+		position: absolute;
+		inset-inline-start: calc(var(--tl-axis) - var(--tl-dot-size) / 2);
+		inset-block-start: calc(var(--tl-dot-top) - var(--tl-dot-size) / 2);
+		inline-size: var(--tl-dot-size);
+		block-size: var(--tl-dot-size);
+		border-radius: 50%;
+		border: 1.5px solid color-mix(in oklab, var(--muted) 72%, var(--rule));
+		background: var(--bg);
+		box-shadow: 0 0 0 3px var(--bg);
+		pointer-events: none;
+	}
+
+	.recent-timeline > .recent-list > li:first-child::after {
+		inset-inline-start: calc(var(--tl-axis) - var(--tl-dot-lead) / 2);
+		inset-block-start: calc(var(--tl-dot-top) - var(--tl-dot-lead) / 2);
+		inline-size: var(--tl-dot-lead);
+		block-size: var(--tl-dot-lead);
+		border-color: var(--accent);
+		background: var(--accent);
 	}
 
 	.recent-kind {
@@ -458,18 +525,30 @@
 	}
 
 	details.recent-more {
-		margin-block-start: 0.65rem;
+		margin-block-start: 0;
 	}
 
 	details.recent-more summary {
+		position: relative;
 		display: inline-flex;
 		align-items: center;
 		gap: 0.28rem;
 		min-block-size: 24px;
+		margin-inline-start: var(--tl-text-start);
 		font-size: 0.88rem;
 		color: var(--muted);
 		cursor: pointer;
 		list-style: none;
+	}
+
+	details.recent-more[open] summary::after {
+		content: '';
+		position: absolute;
+		inset-inline-start: calc(var(--tl-axis) - var(--tl-text-start) - 0.5px);
+		inset-block: 0 calc(var(--tl-more-gap) * -1);
+		inline-size: 1px;
+		background: var(--rule);
+		pointer-events: none;
 	}
 
 	details.recent-more summary::-webkit-details-marker {
@@ -517,7 +596,34 @@
 	}
 
 	details.recent-more .recent-list {
-		margin-block-start: 0.55rem;
+		margin-block-start: var(--tl-more-gap);
+	}
+
+	details.recent-more .recent-list > li:last-child {
+		padding-block-end: 0;
+	}
+
+	details.recent-more .recent-list > li:last-child::before {
+		inset-block-end: auto;
+		block-size: var(--tl-dot-top);
+	}
+
+	@media (forced-colors: active) {
+		.recent-list li::before,
+		details.recent-more[open] summary::after {
+			background: CanvasText;
+		}
+		.recent-timeline:not(:has(> details.recent-more[open])) > .recent-list > li:last-child::before {
+			background: CanvasText;
+		}
+		.recent-list li::after {
+			background: Canvas;
+			border-color: CanvasText;
+		}
+		.recent-timeline > .recent-list > li:first-child::after {
+			background: Highlight;
+			border-color: Highlight;
+		}
 	}
 
 	/* Research Focus — quiet 3-column pillar strip with matched editorial ink art */
@@ -1368,7 +1474,6 @@
 		}
 
 		.intro,
-		.recent-list li,
 		.focus-list,
 		.pub-row,
 		.service-row,
@@ -1377,6 +1482,22 @@
 		.essay-wrap,
 		.cv-entry {
 			grid-template-columns: 1fr;
+		}
+
+		.recent-timeline {
+			--tl-axis: 0.35rem;
+			--tl-text-start: 1.35rem;
+			--tl-dot-top: 0.64em;
+		}
+
+		.recent-list li {
+			grid-template-columns: 1fr;
+			padding-inline-start: var(--tl-text-start);
+			padding-block-end: 0.85rem;
+		}
+
+		.recent-list li > .meta-year {
+			text-align: start;
 		}
 
 		.focus-list {
@@ -1435,7 +1556,6 @@
 		}
 
 		.intro,
-		.recent-list li,
 		.focus-list,
 		.pub-row,
 		.service-row,
@@ -1444,6 +1564,22 @@
 		.essay-wrap,
 		.cv-entry {
 			grid-template-columns: 1fr;
+		}
+
+		.recent-timeline {
+			--tl-axis: 0.35rem;
+			--tl-text-start: 1.35rem;
+			--tl-dot-top: 0.64em;
+		}
+
+		.recent-list li {
+			grid-template-columns: 1fr;
+			padding-inline-start: var(--tl-text-start);
+			padding-block-end: 0.85rem;
+		}
+
+		.recent-list li > .meta-year {
+			text-align: start;
 		}
 
 		.focus-list {
