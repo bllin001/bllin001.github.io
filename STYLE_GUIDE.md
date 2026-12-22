@@ -40,8 +40,10 @@ After generating, run the transparent light/dark pair script to produce `<slug>.
 
 ## 4. Content Maintenance (Zero Manual HTML)
 
-- **Adding a paper:** Add the verified BibTeX entry to `src/data/publications.bib` (published, accepted/citable, or arXiv only — **never** submitted/WIP or double-blind target venues). Optionally add a cropped hero figure to `src/assets/pubs/<key>.png` and wire `code`, `data`, `repro`, `slides`, `blog`, `featured`, and `thumbAlt` in `src/data/pub-meta.json`.
-- **Adding a non-paper milestone:** Append an entry to `src/data/milestones.yaml`; the homepage `Recent` strip auto-merges publications and milestones sorted by date (newest 3 shown).
+- **Adding a paper:** Add the verified BibTeX entry to `src/data/publications.bib` (published, accepted/citable, or arXiv only — **never** submitted/WIP or double-blind target venues). Optionally add a cropped hero figure to `src/assets/pubs/<key>.png` and wire `newsLabel` (short homepage `Recent` phrase), `code`, `data`, `repro`, `slides`, `blog`, `featured`, and `thumbAlt` in `src/data/pub-meta.json`.
+- **Adding a non-paper milestone:** Append an entry to `src/data/milestones.yaml`; the homepage `Recent` strip auto-merges publications (grouping consecutive same-year, same-journal articles) and milestones sorted by date (newest 5 shown).
+- **Homepage Research Focus:** Keep the three AI / generative AI pillars (`archive`, `autonomous`, `simulation` hairline icons) in `src/data/research.yaml` high-level and free of submitted/WIP manuscript acronyms.
+- **Homepage Recent Writing:** Automatically shows the newest 3 posts from `src/content/writing/` (no `featured` flag needed).
 - **Adding an external blog post:** Create `src/content/writing/YYYY-MM-DD-slug.md` with `externalUrl`.
 - **Adding a native Distill-style essay:** Create `src/content/writing/YYYY-MM-DD-slug.md` **without** `externalUrl` and write the Markdown body below the frontmatter. Optional `marginNote` and `bibtex` fields automatically render in `EssayLayout.astro`.
 - **Updating teaching, service, grants, or CV summary:** Edit `src/data/teaching.yaml`, `src/data/service.yaml`, `src/data/grants.yaml`, or `src/data/cv.json`. Replace `public/CV_EN_Brian_Llinas.pdf` only with a web-safe compiled PDF (no phone number, no unpublished target venues).

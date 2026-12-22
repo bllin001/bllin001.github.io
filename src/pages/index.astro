@@ -14,7 +14,14 @@ const publications = pubEntries
 	.sort((a, b) => b.sortKey - a.sortKey || a.title.localeCompare(b.title));
 
 const pubMeta = pubMetaJson as Record<string, PubMeta>;
-const researchFocus = await getCollection('research');
+
+const FOCUS_ORDER = ['dissertation', 'emse-irl', 'storymodelers'];
+const researchFocus = (await getCollection('research')).sort((a, b) => {
+	const ia = FOCUS_ORDER.indexOf(a.data.id);
+	const ib = FOCUS_ORDER.indexOf(b.data.id);
+	return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+});
+
 const milestones = await getCollection('milestones');
 const teaching = await getCollection('teaching');
 const service = await getCollection('service');
@@ -33,55 +40,130 @@ const featuredPubs = publications.filter(
 	(pub) => pubMeta[pub.id]?.featured && (pub.category === 'journal' || pub.category === 'conference'),
 );
 
-// Auto-merge Recent strip from publications.bib + milestones.yaml, sorted newest first (capped at 3)
+// Auto-merge Recent strip from publications.bib + milestones.yaml.
+// Uses short newsLabel phrases and groups consecutive same-year, same-journal articles.
+interface RecentLink {
+	text: string;
+	href: string;
+}
+
 interface RecentBeat {
 	isoDate: string;
 	dateLabel: string;
 	sortKey: number;
 	kind: string;
 	prefix: string;
-	linkText?: string;
-	href?: string;
+	venueItalic?: string;
+	afterVenue?: string;
+	links: RecentLink[];
 	suffix: string;
 }
 
-const pubBeats: RecentBeat[] = publications
-	.filter((p) => p.category !== 'presentation' && p.year >= 2025)
-	.map((p) => ({
-		isoDate: p.isoDate,
-		dateLabel: p.dateLabel || String(p.year),
-		sortKey: p.sortKey,
-		kind: p.category,
-		prefix:
-			p.category === 'preprint'
-				? 'Posted preprint: '
-				: p.category === 'journal'
-					? `Published in ${p.venueShort}: `
-					: `Presented at ${p.venueShort}: `,
-		linkText: p.title,
-		href: p.doi ? `https://doi.org/${p.doi}` : p.url,
-		suffix: '.',
-	}));
+const recentPubs = publications.filter((p) => p.category !== 'presentation' && p.year >= 2025);
+const pubBeats: RecentBeat[] = [];
+for (let i = 0; i < recentPubs.length; i++) {
+	const p = recentPubs[i];
+	const next = recentPubs[i + 1];
+	const label = pubMeta[p.id]?.newsLabel ?? p.title;
+	const href = p.doi ? `https://doi.org/${p.doi}` : p.url;
+
+	if (
+		p.category === 'journal' &&
+		next?.category === 'journal' &&
+		next.year === p.year &&
+		next.venueShort === p.venueShort
+	) {
+		const older = p.sortKey <= next.sortKey ? p : next;
+		const newer = p.sortKey <= next.sortKey ? next : p;
+		const dateLabel =
+			older.monthLabel && newer.monthLabel && older.monthLabel !== newer.monthLabel
+				? `${older.monthLabel}–${newer.monthLabel} ${p.year}`
+				: p.dateLabel || String(p.year);
+		pubBeats.push({
+			isoDate: newer.isoDate,
+			dateLabel,
+			sortKey: newer.sortKey,
+			kind: 'journal',
+			prefix: 'Published two articles in ',
+			venueItalic: p.venueShort,
+			afterVenue: ': ',
+			links: [
+				{
+					text: pubMeta[older.id]?.newsLabel ?? older.title,
+					href: older.doi ? `https://doi.org/${older.doi}` : older.url,
+				},
+				{
+					text: pubMeta[newer.id]?.newsLabel ?? newer.title,
+					href: newer.doi ? `https://doi.org/${newer.doi}` : newer.url,
+				},
+			],
+			suffix: '.',
+		});
+		i++;
+		continue;
+	}
+
+	if (p.category === 'preprint') {
+		pubBeats.push({
+			isoDate: p.isoDate,
+			dateLabel: p.dateLabel || String(p.year),
+			sortKey: p.sortKey,
+			kind: p.category,
+			prefix: 'Posted arXiv preprint on ',
+			links: [{ text: label, href }],
+			suffix: '.',
+		});
+	} else if (p.category === 'journal') {
+		pubBeats.push({
+			isoDate: p.isoDate,
+			dateLabel: p.dateLabel || String(p.year),
+			sortKey: p.sortKey,
+			kind: p.category,
+			prefix: 'Published in ',
+			venueItalic: p.venueShort,
+			afterVenue: ': ',
+			links: [{ text: label, href }],
+			suffix: '.',
+		});
+	} else {
+		const shortVenue = p.venueShort.includes('WSC')
+			? `WSC ${p.year}`
+			: p.venueShort.includes('SBP-BRiMS')
+				? `SBP-BRiMS ${p.year}`
+				: p.venueShort;
+		pubBeats.push({
+			isoDate: p.isoDate,
+			dateLabel: p.dateLabel || String(p.year),
+			sortKey: p.sortKey,
+			kind: p.category,
+			prefix: 'Presented ',
+			links: [{ text: label, href }],
+			suffix: ` at ${shortVenue}.`,
+		});
+	}
+}
 
 const milestoneBeats: RecentBeat[] = milestones.map(({ data }) => {
-	const hasMatch = Boolean(data.linkText && data.text.includes(data.linkText));
+	const hasMatch = Boolean(data.linkText && data.text.includes(data.linkText) && data.url);
 	return {
 		isoDate: data.date,
 		dateLabel: data.dateLabel,
 		sortKey: Number(data.date.slice(0, 7).replace('-', '')) || 0,
 		kind: data.kind,
 		prefix: hasMatch && data.linkText ? data.text.split(data.linkText)[0] ?? '' : data.text,
-		linkText: hasMatch ? data.linkText : undefined,
-		href: hasMatch ? data.url : undefined,
+		links:
+			hasMatch && data.linkText && data.url
+				? [{ text: data.linkText, href: data.url }]
+				: [],
 		suffix: hasMatch && data.linkText ? data.text.split(data.linkText)[1] ?? '' : '',
 	};
 });
 
 const recentBeats = [...pubBeats, ...milestoneBeats]
 	.sort((a, b) => b.sortKey - a.sortKey)
-	.slice(0, 3);
+	.slice(0, 5);
 
-const selectedWriting = writingPosts.filter((p) => p.data.featured).slice(0, 3);
+const recentWriting = writingPosts.slice(0, 3);
 ---
 
 <Layout title={`${SITE.name} — ${SITE.role}`} isHome={true}>
@@ -139,13 +221,16 @@ const selectedWriting = writingPosts.filter((p) => p.data.featured).slice(0, 3);
 					<time class="meta-year" datetime={beat.isoDate}>{beat.dateLabel}</time>
 					<span>
 						{beat.prefix}
-						{beat.href && beat.linkText ? (
-							<a href={beat.href} target="_blank" rel="noopener noreferrer">
-								{beat.linkText}
-							</a>
-						) : (
-							beat.linkText
-						)}
+						{beat.venueItalic && <em>{beat.venueItalic}</em>}
+						{beat.afterVenue}
+						{beat.links.map((link, idx) => (
+							<>
+								{idx > 0 && ' and '}
+								<a href={link.href} target="_blank" rel="noopener noreferrer">
+									{link.text}
+								</a>
+							</>
+						))}
 						{beat.suffix} <span class="recent-kind">{beat.kind}</span>
 					</span>
 				</li>
@@ -155,12 +240,43 @@ const selectedWriting = writingPosts.filter((p) => p.data.featured).slice(0, 3);
 
 	<section class="section">
 		<div class="section-head">
-			<h2>Current Research Focus</h2>
+			<h2>Research Focus</h2>
 		</div>
+		<p class="section-lead">
+			Applying AI and generative AI across three main areas &mdash; digital archives, autonomous systems, and modeling &amp; simulation.
+		</p>
 		<ul class="focus-list" role="list">
 			{researchFocus.map(({ data }) => (
 				<li class="focus-item">
-					<strong>{data.title}</strong> <span class="focus-tag">&mdash; {data.context}</span>
+					<div class="focus-head">
+						{data.icon === 'archive' && (
+							<svg class="focus-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<rect x="3" y="4" width="18" height="5" rx="1" />
+								<path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9" />
+								<path d="M10 13h4" />
+							</svg>
+						)}
+						{data.icon === 'autonomous' && (
+							<svg class="focus-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<circle cx="5" cy="18" r="2.25" />
+								<circle cx="19" cy="6" r="2.25" />
+								<path d="M7.2 16.9C11 15 12 9 16.8 7.1" />
+								<path d="M13 6h6v6" />
+							</svg>
+						)}
+						{data.icon === 'simulation' && (
+							<svg class="focus-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<circle cx="12" cy="5.5" r="2.25" />
+								<circle cx="5.5" cy="17.5" r="2.25" />
+								<circle cx="18.5" cy="17.5" r="2.25" />
+								<path d="M10.7 7.4L6.8 15.5" />
+								<path d="M13.3 7.4l3.9 8.1" />
+								<path d="M7.8 17.5h8.4" />
+							</svg>
+						)}
+						<strong>{data.title}</strong>
+					</div>
+					<div class="focus-tag">{data.context}</div>
 					<p>{data.summary}</p>
 				</li>
 			))}
@@ -173,7 +289,7 @@ const selectedWriting = writingPosts.filter((p) => p.data.featured).slice(0, 3);
 			<a class="section-more" href="/publications">All publications ({publications.length}) &rarr;</a>
 		</div>
 		<p class="section-lead">
-			Peer-reviewed journal articles and conference papers featured first; code, slides, and BibTeX stay inline.
+			Flagship peer-reviewed journal articles and conference papers; code, slides, and BibTeX stay inline.
 		</p>
 		<ol class="pub-list" role="list">
 			{featuredPubs.map((entry, idx) => (
@@ -227,11 +343,11 @@ const selectedWriting = writingPosts.filter((p) => p.data.featured).slice(0, 3);
 
 	<section class="section">
 		<div class="section-head">
-			<h2>Writing &amp; Outreach</h2>
+			<h2>Recent Writing</h2>
 			<a class="section-more" href="/writing">All posts ({writingPosts.length}) &rarr;</a>
 		</div>
 		<ul class="writing-compact" role="list">
-			{selectedWriting.map((entry) => {
+			{recentWriting.map((entry) => {
 				const { data } = entry;
 				const href = data.externalUrl ?? `/writing/${entry.id}`;
 				const isExternal = Boolean(data.externalUrl);

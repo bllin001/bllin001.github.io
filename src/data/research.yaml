@@ -1,12 +1,15 @@
 - id: dissertation
   title: Multimedia Storytelling in Digital Collections
   context: Dissertation · WS-DL
-  summary: Web-archive collection understanding and multimodal generation of evidence-grounded timelines, story cards, and narrative media.
+  icon: archive
+  summary: AI and multimodal/generative models for web-archive understanding, evidence-grounded timelines, story cards, and narrative media.
 - id: emse-irl
-  title: Autonomous Planning & IRL under Uncertainty
-  context: GRA · EMSE, Dr. Hyoshin Park
-  summary: Autonomous UAV path planning under spatially varying environmental uncertainty and multimodal inverse reinforcement learning.
+  title: Autonomous Systems & Decision-Making
+  context: Current GRA · EMSE, Dr. Hyoshin Park
+  icon: autonomous
+  summary: AI for UAV path planning under spatially varying environmental uncertainty and multimodal inverse reinforcement learning.
 - id: storymodelers
-  title: LLM-Assisted Modeling & Media Analysis
-  context: Storymodelers Collaboration
-  summary: Evaluating LLMs for translating qualitative narratives into formal simulation structures and analyzing news-media framing.
+  title: Modeling & Simulation
+  context: Prior GRA · Storymodelers, VMASC
+  icon: simulation
+  summary: Generative AI for translating qualitative narratives into formal simulation structures (system dynamics, NetLogo) and analyzing news-media framing.

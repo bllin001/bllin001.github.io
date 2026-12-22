@@ -1,18 +1,22 @@
 {
 	"llinas_modeling_2026": {
 		"featured": true,
+		"newsLabel": "discrete power-law rank models",
 		"thumbAlt": "Side-by-side lower-triangular heatmaps comparing Relative Importance Factor index values across the top six author keywords and index keywords in social resilience research."
 	},
 	"llinas_exploring_2026": {
 		"featured": false,
+		"newsLabel": "Marshall–Olkin topic modeling",
 		"thumbAlt": "Bar chart and trend line showing annual publication percentage and mean citations per year in Marshall–Olkin model research from 1981 to 2025."
 	},
 	"llinas_bibliometric_2025": {
 		"featured": false,
+		"newsLabel": "p-adic theory bibliometrics and topic modeling",
 		"thumbAlt": "Choropleth world map shaded on a logarithmic scale showing the geographic distribution of 7,388 p-adic theory publications from 1965 to 2024."
 	},
 	"botello_toward_2025": {
 		"featured": true,
+		"newsLabel": "narratives-to-system-dynamics modeling",
 		"code": "https://github.com/bllin001/narrative-characterization",
 		"blog": "https://ws-dl.blogspot.com/2025/01/2025-01-22-from-narrative-to-conceptualization.html",
 		"thumbAlt": "Flowchart of the iterative archetype evaluation pipeline converting narratives via LLM prompting into system dynamics models evaluated quantitatively and qualitatively."
@@ -28,6 +32,7 @@
 	},
 	"llinas_exploratory_2026": {
 		"featured": false,
+		"newsLabel": "LLM-assisted rewriting for DisCoCat sentiment analysis",
 		"thumbAlt": "Three-qubit parameterized quantum ansatz circuit diagram with Hadamard, rotation, controlled-RZ, and measurement gates mapped into a classical register."
 	},
 	"llinas_aidriven_2024": {
