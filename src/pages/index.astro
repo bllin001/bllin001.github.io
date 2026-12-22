@@ -76,10 +76,9 @@ function toDaySortKey(isoDate: string): number {
 	return y * 10000 + m * 100 + d;
 }
 
-const recentPubs = publications.filter((p) => p.category !== 'presentation');
-const pubBeats: RecentBeat[] = recentPubs.map((p) => {
+const pubBeats: RecentBeat[] = publications.map((p) => {
 	const label = pubMeta[p.id]?.newsLabel ?? p.title;
-	const href = p.doi ? `https://doi.org/${p.doi}` : p.url;
+	const href = p.doi ? `https://doi.org/${p.doi}` : p.url || pubMeta[p.id]?.blog || '/publications';
 	const dateLabel = p.monthLabel ? `${p.monthLabel} ${p.year}` : p.dateLabel || String(p.year);
 
 	if (p.category === 'preprint') {
@@ -104,6 +103,18 @@ const pubBeats: RecentBeat[] = recentPubs.map((p) => {
 			afterVenue: ': ',
 			links: [{ text: label, href }],
 			suffix: '.',
+		};
+	}
+	if (p.category === 'presentation') {
+		const shortVenue = p.venueShort.includes('MSVSCC') ? `MSVSCC ${p.year}` : p.venueShort;
+		return {
+			isoDate: p.isoDate,
+			dateLabel,
+			sortKey: toDaySortKey(p.isoDate),
+			kind: p.category,
+			prefix: p.id === 'llinas_aidriven_2024' ? 'Presented extended abstract on ' : 'Presented ',
+			links: [{ text: label, href }],
+			suffix: ` at ${shortVenue}.`,
 		};
 	}
 	const shortVenue = p.venueShort.includes('WSC')
