@@ -16,6 +16,30 @@ interface Props {
 
 const { title, description = SITE.description, isHome = false } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, SITE.url);
+const ogImageUrl = new URL('/og-card.png', SITE.url);
+const personJsonLd = isHome
+	? JSON.stringify({
+			'@context': 'https://schema.org',
+			'@type': 'Person',
+			name: SITE.name,
+			alternateName: 'Brian J. Llinás',
+			jobTitle: SITE.role,
+			affiliation: {
+				'@type': 'CollegeOrUniversity',
+				name: SITE.institution,
+				sameAs: 'https://www.odu.edu/',
+			},
+			alumniOf: {
+				'@type': 'CollegeOrUniversity',
+				name: 'Universidad del Norte',
+			},
+			url: SITE.url,
+			email: `mailto:${SITE.email}`,
+			image: ogImageUrl.href,
+			description: SITE.description,
+			sameAs: SITE.profiles.map((p) => p.href),
+		})
+	: '';
 ---
 
 <!doctype html>
@@ -35,10 +59,25 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.url);
 		</script>
 		<meta name="generator" content={Astro.generator} />
 		<link rel="canonical" href={canonicalUrl} />
+		<link rel="sitemap" href="/sitemap.xml" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		<meta property="og:type" content={isHome ? 'profile' : 'website'} />
+		<meta property="og:site_name" content={SITE.name} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Brian Llinás — Ph.D. Student in Computer Science at Old Dominion University (WS-DL)" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageUrl} />
+		{personJsonLd && <script type="application/ld+json" set:html={personJsonLd} />}
 	</head>
 
 	<body>
