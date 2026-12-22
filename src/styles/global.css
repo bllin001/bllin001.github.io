@@ -434,14 +434,14 @@
 		border: 1px solid var(--rule);
 	}
 
-	/* Recent vertical hairline timeline */
+	/* Recent vertical hairline timeline (left-aligned dates + print-rule ticks) */
 	.recent-timeline {
-		--tl-date: 5.25rem;
-		--tl-gutter: 1.85rem;
-		--tl-axis: calc(var(--tl-date) + var(--tl-gutter) / 2);
+		--tl-date: 5.9rem;
+		--tl-gutter: 1.9rem;
+		--tl-axis: calc(var(--tl-date) + 0.9rem);
 		--tl-dot-top: 0.72em;
-		--tl-dot-size: 7px;
-		--tl-dot-lead: 8px;
+		--tl-tick-w: 7px;
+		--tl-tick-lead-w: 9px;
 		--tl-text-start: calc(var(--tl-date) + var(--tl-gutter));
 		--tl-more-gap: 0.65rem;
 	}
@@ -464,8 +464,7 @@
 	}
 
 	.recent-list li > .meta-year {
-		text-align: end;
-		white-space: nowrap;
+		text-align: start;
 	}
 
 	.recent-list li::before {
@@ -487,34 +486,29 @@
 	}
 
 	.recent-timeline:not(:has(> details.recent-more[open])) > .recent-list > li:last-child::before {
-		inset-block-start: var(--tl-dot-top);
-		background: linear-gradient(to bottom, var(--rule) 0%, transparent 100%);
+		inset-block-end: auto;
+		block-size: var(--tl-dot-top);
 	}
 
-	.recent-timeline:not(:has(> details.recent-more)) > .recent-list > li:last-child::before {
+	.recent-timeline > .recent-list > li:first-child:last-child::before {
 		content: none;
 	}
 
 	.recent-list li::after {
 		content: '';
 		position: absolute;
-		inset-inline-start: calc(var(--tl-axis) - var(--tl-dot-size) / 2);
-		inset-block-start: calc(var(--tl-dot-top) - var(--tl-dot-size) / 2);
-		inline-size: var(--tl-dot-size);
-		block-size: var(--tl-dot-size);
-		border-radius: 50%;
-		border: 1.5px solid color-mix(in oklab, var(--muted) 72%, var(--rule));
-		background: var(--bg);
-		box-shadow: 0 0 0 3px var(--bg);
+		inset-inline-start: calc(var(--tl-axis) - 0.5px);
+		inset-block-start: calc(var(--tl-dot-top) - 0.5px);
+		inline-size: var(--tl-tick-w);
+		block-size: 1px;
+		background: color-mix(in oklab, var(--muted) 68%, var(--rule));
 		pointer-events: none;
 	}
 
 	.recent-timeline > .recent-list > li:first-child::after {
-		inset-inline-start: calc(var(--tl-axis) - var(--tl-dot-lead) / 2);
-		inset-block-start: calc(var(--tl-dot-top) - var(--tl-dot-lead) / 2);
-		inline-size: var(--tl-dot-lead);
-		block-size: var(--tl-dot-lead);
-		border-color: var(--accent);
+		inset-block-start: calc(var(--tl-dot-top) - 1px);
+		inline-size: var(--tl-tick-lead-w);
+		block-size: 2px;
 		background: var(--accent);
 	}
 
@@ -610,19 +604,12 @@
 
 	@media (forced-colors: active) {
 		.recent-list li::before,
-		details.recent-more[open] summary::after {
-			background: CanvasText;
-		}
-		.recent-timeline:not(:has(> details.recent-more[open])) > .recent-list > li:last-child::before {
-			background: CanvasText;
-		}
+		details.recent-more[open] summary::after,
 		.recent-list li::after {
-			background: Canvas;
-			border-color: CanvasText;
+			background: CanvasText;
 		}
 		.recent-timeline > .recent-list > li:first-child::after {
 			background: Highlight;
-			border-color: Highlight;
 		}
 	}
 
@@ -1485,8 +1472,8 @@
 		}
 
 		.recent-timeline {
-			--tl-axis: 0.35rem;
-			--tl-text-start: 1.35rem;
+			--tl-axis: 0.25rem;
+			--tl-text-start: 1.15rem;
 			--tl-dot-top: 0.64em;
 		}
 
@@ -1494,10 +1481,6 @@
 			grid-template-columns: 1fr;
 			padding-inline-start: var(--tl-text-start);
 			padding-block-end: 0.85rem;
-		}
-
-		.recent-list li > .meta-year {
-			text-align: start;
 		}
 
 		.focus-list {
@@ -1567,8 +1550,8 @@
 		}
 
 		.recent-timeline {
-			--tl-axis: 0.35rem;
-			--tl-text-start: 1.35rem;
+			--tl-axis: 0.25rem;
+			--tl-text-start: 1.15rem;
 			--tl-dot-top: 0.64em;
 		}
 
@@ -1576,10 +1559,6 @@
 			grid-template-columns: 1fr;
 			padding-inline-start: var(--tl-text-start);
 			padding-block-end: 0.85rem;
-		}
-
-		.recent-list li > .meta-year {
-			text-align: start;
 		}
 
 		.focus-list {
@@ -1631,11 +1610,14 @@
 		.pub-links a,
 		.copy-btn,
 		details.bib summary,
-		details.recent-more summary,
 		.toggle-tab,
 		.theme-toggle {
 			min-block-size: 44px;
 			padding-inline: 0.25rem;
+		}
+		details.recent-more summary {
+			min-block-size: 44px;
+			padding-inline: 0;
 		}
 		.theme-toggle {
 			min-inline-size: 44px;
