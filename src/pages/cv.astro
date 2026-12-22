@@ -5,6 +5,7 @@ import Layout from '../layouts/Layout.astro';
 import { SITE } from '../utils/site';
 
 const teaching = await getCollection('teaching');
+const talks = (await getCollection('talks')).sort((a, b) => b.data.date.localeCompare(a.data.date));
 const service = await getCollection('service');
 const GRANT_ORDER = [
 	'nsf-2200590',
@@ -26,9 +27,18 @@ const publications = await getCollection('publications');
 >
 	<div class="cv-header">
 		<h1 class="page-title">Curriculum Vitae</h1>
-		<a class="cv-dl" href="/CV_EN_Brian_Llinas.pdf" target="_blank" rel="noopener noreferrer">
-			Download PDF &darr;
-		</a>
+		<div class="cv-actions">
+			<span class="meta-year">Updated Dec 2026</span>
+			<a
+				class="cv-dl"
+				href="/CV_EN_Brian_Llinas.pdf"
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label="Download Curriculum Vitae (PDF)"
+			>
+				Download PDF &darr;
+			</a>
+		</div>
 	</div>
 
 	<section class="section">
@@ -124,6 +134,44 @@ const publications = await getCollection('publications');
 			</div>
 		))}
 	</section>
+
+	{cvData.software?.length > 0 && (
+		<section class="section">
+			<div class="section-head">
+				<h2>Software</h2>
+			</div>
+			{cvData.software.map((sw) => (
+				<div class="cv-entry">
+					<span class="meta-year">{sw.period}</span>
+					<div>
+						<a href={sw.url} target="_blank" rel="noopener noreferrer">
+							<strong>{sw.name}</strong>
+						</a>{' '}
+						&mdash; {sw.registry} &middot; DOI: {sw.doi}
+						<div class="cv-sub">{sw.detail}</div>
+					</div>
+				</div>
+			))}
+		</section>
+	)}
+
+	{talks.length > 0 && (
+		<section class="section">
+			<div class="section-head">
+				<h2>Talks &amp; Presentations</h2>
+			</div>
+			{talks.map(({ data }) => (
+				<div class="cv-entry">
+					<span class="meta-year">{data.dateLabel}</span>
+					<div>
+						<strong>{data.title}</strong>, {data.event}
+						{data.location && ` (${data.location})`}
+						{data.note && <div class="cv-sub">{data.note}</div>}
+					</div>
+				</div>
+			))}
+		</section>
+	)}
 
 	<section class="section">
 		<div class="section-head">

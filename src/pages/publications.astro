@@ -4,13 +4,15 @@ import type { ImageMetadata } from 'astro';
 import PublicationRow, { type PubMeta } from '../components/PublicationRow.astro';
 import pubMetaJson from '../data/pub-meta.json';
 import Layout from '../layouts/Layout.astro';
-import { CATEGORY_LABELS, CATEGORY_ORDER, type PublicationCategory } from '../utils/bibtex';
+import { CATEGORY_LABELS, CATEGORY_ORDER, normalizeForSearch } from '../utils/bibtex';
 import { SITE } from '../utils/site';
 
 const pubEntries = await getCollection('publications');
 const publications = pubEntries
 	.map((entry) => entry.data)
 	.sort((a, b) => b.sortKey - a.sortKey || a.title.localeCompare(b.title));
+
+const talks = (await getCollection('talks')).sort((a, b) => b.data.date.localeCompare(a.data.date));
 
 const pubMeta = pubMetaJson as Record<string, PubMeta>;
 
@@ -128,10 +130,67 @@ const byYear = years.map((year) => ({
 				</div>
 			))}
 		</div>
+
+		{talks.length > 0 && (
+			<div class="tax-group talks-section" id="talks" data-talks-group>
+				<h2 class="tax-heading">
+					<span>Talks &amp; Presentations</span>
+					<span class="tax-count" data-talks-count>{talks.length}</span>
+				</h2>
+				<ol class="pub-list talk-list" role="list">
+					{talks.map(({ data }) => {
+						const searchBlob = normalizeForSearch(
+							[data.title, data.event, data.location, data.dateLabel, data.kind]
+								.filter(Boolean)
+								.join(' '),
+						);
+						return (
+							<li class="pub-row pub-row--textonly" data-talk-item data-search={searchBlob}>
+								<div>
+									<div class="pub-title">{data.title}</div>
+									<div class="pub-venue">
+										<em>{data.event}</em>
+										{data.location && `, ${data.location}`} &middot;{' '}
+										<time datetime={data.date}>{data.dateLabel}</time>
+										<span class="venue-kind">{data.kind}</span>
+									</div>
+									{data.note && <p class="pub-note">{data.note}</p>}
+									{(data.slides || data.video || data.blog || data.url) && (
+										<div class="pub-links">
+											{data.slides && (
+												<a href={data.slides} target="_blank" rel="noopener noreferrer" aria-label={`Slides for ${data.title}`}>
+													Slides
+												</a>
+											)}
+											{data.video && (
+												<a href={data.video} target="_blank" rel="noopener noreferrer" aria-label={`Video for ${data.title}`}>
+													Video
+												</a>
+											)}
+											{data.blog && (
+												<a href={data.blog} target="_blank" rel="noopener noreferrer" aria-label={`Blog recap for ${data.title}`}>
+													Blog
+												</a>
+											)}
+											{data.url && (
+												<a href={data.url} target="_blank" rel="noopener noreferrer" aria-label={`Event page for ${data.title}`}>
+													Event
+												</a>
+											)}
+										</div>
+									)}
+								</div>
+							</li>
+						);
+					})}
+				</ol>
+			</div>
+		)}
 	</section>
 
 	<script>
 		import { normalizeForSearch } from '../utils/bibtex';
+		import { initCopyBib } from '../utils/copy-bib';
 
 		const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
 		const panels: Record<string, HTMLElement | null> = {
@@ -197,44 +256,39 @@ const byYear = years.map((year) => ({
 				}
 			}
 
+			let talksVisible = 0;
+			const talksGroup = document.querySelector<HTMLElement>('[data-talks-group]');
+			if (talksGroup) {
+				for (const item of talksGroup.querySelectorAll<HTMLElement>('[data-talk-item]')) {
+					const haystack = item.dataset.search ?? '';
+					const match = !query || haystack.includes(query);
+					item.hidden = !match;
+					if (match) talksVisible++;
+				}
+				talksGroup.hidden = talksVisible === 0;
+				const countEl = talksGroup.querySelector<HTMLElement>('[data-talks-count]');
+				if (countEl) countEl.textContent = String(talksVisible);
+			}
+
 			if (statusEl) {
 				if (!query) {
 					statusEl.textContent = '';
+				} else if (activePanelVisible === 0 && talksVisible === 0) {
+					statusEl.textContent = `No publications or talks match “${searchInput?.value.trim()}”.`;
 				} else {
-					statusEl.textContent =
-						activePanelVisible === 0
-							? `No publications match “${searchInput?.value.trim()}”.`
-							: `Showing ${activePanelVisible} matching publication${activePanelVisible === 1 ? '' : 's'}.`;
+					const parts: string[] = [];
+					if (activePanelVisible > 0) {
+						parts.push(`${activePanelVisible} publication${activePanelVisible === 1 ? '' : 's'}`);
+					}
+					if (talksVisible > 0) {
+						parts.push(`${talksVisible} talk${talksVisible === 1 ? '' : 's'}`);
+					}
+					statusEl.textContent = `Showing ${parts.join(' and ')}.`;
 				}
 			}
 		}
 
 		searchInput?.addEventListener('input', filterPublications);
-
-		// Copy BibTeX with per-button timer isolation
-		const timers = new WeakMap<HTMLButtonElement, number>();
-		document.querySelectorAll<HTMLButtonElement>('[data-copy-bib]').forEach((btn) => {
-			btn.addEventListener('click', async () => {
-				const text = btn.dataset.copyBib ?? '';
-				const status = btn.parentElement?.querySelector<HTMLElement>('.copy-status');
-				const prev = timers.get(btn);
-				if (prev) window.clearTimeout(prev);
-
-				try {
-					await navigator.clipboard.writeText(text);
-					btn.textContent = 'Copied';
-					if (status) status.textContent = 'BibTeX copied to clipboard.';
-				} catch {
-					btn.textContent = 'Copy failed';
-					if (status) status.textContent = 'Select the citation block above to copy manually.';
-				}
-
-				const id = window.setTimeout(() => {
-					btn.textContent = 'Copy BibTeX';
-					if (status) status.textContent = '';
-				}, 2200);
-				timers.set(btn, id);
-			});
-		});
+		initCopyBib();
 	</script>
 </Layout>

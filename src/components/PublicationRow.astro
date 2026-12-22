@@ -13,6 +13,10 @@ export interface PubMeta {
 	newsLabel?: string;
 	thumbAlt?: string;
 	code?: string;
+	software?: {
+		label: string;
+		href: string;
+	};
 	data?: string;
 	repro?: string;
 	slides?: string;
@@ -156,6 +160,16 @@ const searchBlob = normalizeForSearch(
 					aria-label={`Code repository for ${entry.title}`}
 				>
 					Code
+				</a>
+			)}
+			{meta.software && (
+				<a
+					href={meta.software.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={`${meta.software.label} for ${entry.title}`}
+				>
+					{meta.software.label}
 				</a>
 			)}
 			{meta.data && (

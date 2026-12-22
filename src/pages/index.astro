@@ -23,6 +23,7 @@ const researchFocus = (await getCollection('research')).sort((a, b) => {
 });
 
 const milestones = await getCollection('milestones');
+const talks = await getCollection('talks');
 const teaching = await getCollection('teaching');
 const service = await getCollection('service');
 const writingPosts = (await getCollection('writing')).sort((a, b) =>
@@ -59,7 +60,12 @@ interface RecentBeat {
 	suffix: string;
 }
 
-const recentPubs = publications.filter((p) => p.category !== 'presentation' && p.year >= 2025);
+function toDaySortKey(isoDate: string): number {
+	const [y = 0, m = 0, d = 0] = isoDate.split('-').map((part) => Number(part) || 0);
+	return y * 10000 + m * 100 + d;
+}
+
+const recentPubs = publications.filter((p) => p.category !== 'presentation');
 const pubBeats: RecentBeat[] = [];
 for (let i = 0; i < recentPubs.length; i++) {
 	const p = recentPubs[i];
@@ -73,8 +79,8 @@ for (let i = 0; i < recentPubs.length; i++) {
 		next.year === p.year &&
 		next.venueShort === p.venueShort
 	) {
-		const older = p.sortKey <= next.sortKey ? p : next;
-		const newer = p.sortKey <= next.sortKey ? next : p;
+		const older = toDaySortKey(p.isoDate) <= toDaySortKey(next.isoDate) ? p : next;
+		const newer = toDaySortKey(p.isoDate) <= toDaySortKey(next.isoDate) ? next : p;
 		const dateLabel =
 			older.monthLabel && newer.monthLabel && older.monthLabel !== newer.monthLabel
 				? `${older.monthLabel}–${newer.monthLabel} ${p.year}`
@@ -82,7 +88,7 @@ for (let i = 0; i < recentPubs.length; i++) {
 		pubBeats.push({
 			isoDate: newer.isoDate,
 			dateLabel,
-			sortKey: newer.sortKey,
+			sortKey: toDaySortKey(newer.isoDate),
 			kind: 'journal',
 			prefix: 'Published two articles in ',
 			venueItalic: p.venueShort,
@@ -107,7 +113,7 @@ for (let i = 0; i < recentPubs.length; i++) {
 		pubBeats.push({
 			isoDate: p.isoDate,
 			dateLabel: p.dateLabel || String(p.year),
-			sortKey: p.sortKey,
+			sortKey: toDaySortKey(p.isoDate),
 			kind: p.category,
 			prefix: 'Posted arXiv preprint on ',
 			links: [{ text: label, href }],
@@ -117,7 +123,7 @@ for (let i = 0; i < recentPubs.length; i++) {
 		pubBeats.push({
 			isoDate: p.isoDate,
 			dateLabel: p.dateLabel || String(p.year),
-			sortKey: p.sortKey,
+			sortKey: toDaySortKey(p.isoDate),
 			kind: p.category,
 			prefix: 'Published in ',
 			venueItalic: p.venueShort,
@@ -134,7 +140,7 @@ for (let i = 0; i < recentPubs.length; i++) {
 		pubBeats.push({
 			isoDate: p.isoDate,
 			dateLabel: p.dateLabel || String(p.year),
-			sortKey: p.sortKey,
+			sortKey: toDaySortKey(p.isoDate),
 			kind: p.category,
 			prefix: 'Presented ',
 			links: [{ text: label, href }],
@@ -145,23 +151,43 @@ for (let i = 0; i < recentPubs.length; i++) {
 
 const milestoneBeats: RecentBeat[] = milestones.map(({ data }) => {
 	const hasMatch = Boolean(data.linkText && data.text.includes(data.linkText) && data.url);
+	if (hasMatch && data.linkText && data.url) {
+		return {
+			isoDate: data.date,
+			dateLabel: data.dateLabel,
+			sortKey: toDaySortKey(data.date),
+			kind: data.kind,
+			prefix: data.text.split(data.linkText)[0] ?? '',
+			links: [{ text: data.linkText, href: data.url }],
+			suffix: data.text.split(data.linkText)[1] ?? '',
+		};
+	}
 	return {
 		isoDate: data.date,
 		dateLabel: data.dateLabel,
-		sortKey: Number(data.date.slice(0, 7).replace('-', '')) || 0,
+		sortKey: toDaySortKey(data.date),
 		kind: data.kind,
-		prefix: hasMatch && data.linkText ? data.text.split(data.linkText)[0] ?? '' : data.text,
-		links:
-			hasMatch && data.linkText && data.url
-				? [{ text: data.linkText, href: data.url }]
-				: [],
-		suffix: hasMatch && data.linkText ? data.text.split(data.linkText)[1] ?? '' : '',
+		prefix: data.links?.length ? `${data.text} ` : data.text,
+		links: (data.links ?? []).map((l) => ({ text: l.text, href: l.url })),
+		suffix: '',
 	};
 });
 
-const recentBeats = [...pubBeats, ...milestoneBeats]
-	.sort((a, b) => b.sortKey - a.sortKey)
-	.slice(0, 5);
+const talkBeats: RecentBeat[] = talks.map(({ data }) => ({
+	isoDate: data.date,
+	dateLabel: data.dateLabel,
+	sortKey: toDaySortKey(data.date),
+	kind: data.kind,
+	prefix: 'Presented ',
+	links: [{ text: data.title, href: data.url ?? data.slides ?? data.video ?? '/publications#talks' }],
+	suffix: ` at the ${data.event}.`,
+}));
+
+const allRecentBeats = [...pubBeats, ...milestoneBeats, ...talkBeats].sort(
+	(a, b) => b.sortKey - a.sortKey,
+);
+const recentBeats = allRecentBeats.slice(0, 5);
+const olderRecentBeats = allRecentBeats.slice(5);
 
 const recentWriting = writingPosts.slice(0, 3);
 ---
@@ -171,22 +197,30 @@ const recentWriting = writingPosts.slice(0, 3);
 		<div>
 			<p class="affiliation">{SITE.role} &middot; {SITE.institution}</p>
 			<p>
-				I am a Ph.D. student in the{' '}
+				I am a Computer Science Ph.D. student in the{' '}
 				<a href={SITE.advisors.wsdl} target="_blank" rel="noopener noreferrer">
 					Web Science and Digital Libraries (WS-DL)
 				</a>{' '}
-				group, advised by Dr.&nbsp;Michael Nelson. My dissertation investigates multimedia storytelling in digital collections&mdash;combining computational archival science, web-archive understanding, and multimodal AI. Alongside my dissertation, I work as a GRA with{' '}
+				group at Old Dominion University, advised by{' '}
+				<a href={SITE.advisors.nelson} target="_blank" rel="noopener noreferrer">
+					Dr.&nbsp;Michael Nelson
+				</a>
+				. My dissertation explores how multimodal AI and computational archival science can transform web archives and digital collections into evidence-grounded multimedia stories. Alongside my dissertation, I work as a GRA with{' '}
 				<a href={SITE.advisors.park} target="_blank" rel="noopener noreferrer">
 					Dr.&nbsp;Hyoshin Park
 				</a>{' '}
-				(EMSE) and previously collaborated with{' '}
+				(EMSE) on adaptive AI for autonomous decision-making, and previously collaborated with{' '}
 				<a href={SITE.advisors.storymodelers} target="_blank" rel="noopener noreferrer">
 					Storymodelers
 				</a>{' '}
-				(VMASC). Originally from Barranquilla, Colombia (B.S., Universidad del Norte).
+				(VMASC) on generative AI for computational social science and simulation. Originally from Barranquilla, Colombia (B.S., Universidad del Norte).
 			</p>
 			<div class="intro-links">
 				<a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+				<span aria-hidden="true">&middot;</span>
+				<a href="/CV_EN_Brian_Llinas.pdf" target="_blank" rel="noopener noreferrer" aria-label="CV (PDF)">
+					CV (PDF)
+				</a>
 				{SITE.profiles.map((profile) => (
 					<>
 						<span aria-hidden="true">&middot;</span>
@@ -223,19 +257,62 @@ const recentWriting = writingPosts.slice(0, 3);
 						{beat.prefix}
 						{beat.venueItalic && <em>{beat.venueItalic}</em>}
 						{beat.afterVenue}
-						{beat.links.map((link, idx) => (
-							<>
-								{idx > 0 && ' and '}
-								<a href={link.href} target="_blank" rel="noopener noreferrer">
-									{link.text}
-								</a>
-							</>
-						))}
+						{beat.links.map((link, idx) => {
+							const external = /^https?:\/\//.test(link.href);
+							return (
+								<>
+									{idx > 0 && ' and '}
+									<a
+										href={link.href}
+										target={external ? '_blank' : undefined}
+										rel={external ? 'noopener noreferrer' : undefined}
+									>
+										{link.text}
+									</a>
+								</>
+							);
+						})}
 						{beat.suffix} <span class="recent-kind">{beat.kind}</span>
 					</span>
 				</li>
 			))}
 		</ul>
+		{olderRecentBeats.length > 0 && (
+			<details class="recent-more">
+				<summary>
+					<span class="recent-more-show">Show older updates ({olderRecentBeats.length})</span>
+					<span class="recent-more-hide">Hide older updates</span>
+				</summary>
+				<ul class="recent-list" role="list">
+					{olderRecentBeats.map((beat) => (
+						<li>
+							<time class="meta-year" datetime={beat.isoDate}>{beat.dateLabel}</time>
+							<span>
+								{beat.prefix}
+								{beat.venueItalic && <em>{beat.venueItalic}</em>}
+								{beat.afterVenue}
+								{beat.links.map((link, idx) => {
+									const external = /^https?:\/\//.test(link.href);
+									return (
+										<>
+											{idx > 0 && ' and '}
+											<a
+												href={link.href}
+												target={external ? '_blank' : undefined}
+												rel={external ? 'noopener noreferrer' : undefined}
+											>
+												{link.text}
+											</a>
+										</>
+									);
+								})}
+								{beat.suffix} <span class="recent-kind">{beat.kind}</span>
+							</span>
+						</li>
+					))}
+				</ul>
+			</details>
+		)}
 	</section>
 
 	<section class="section">
@@ -243,7 +320,7 @@ const recentWriting = writingPosts.slice(0, 3);
 			<h2>Research Focus</h2>
 		</div>
 		<p class="section-lead">
-			Applying AI and generative AI across three main areas &mdash; digital archives, autonomous systems, and modeling &amp; simulation.
+			Applying AI and generative AI across three connected areas: digital collections, autonomous decision-making, and computational modeling.
 		</p>
 		<ul class="focus-list" role="list">
 			{researchFocus.map(({ data }) => (
@@ -364,7 +441,7 @@ const recentWriting = writingPosts.slice(0, 3);
 								{data.title}
 							</a>
 							<span class="writing-venue">
-								{' '}&middot; {data.venue}
+								{' '}&middot; {data.venue.replace('WS-DL', 'WS\u2011DL')}
 								{data.codeUrl && (
 									<>
 										{' '}&middot;{' '}
@@ -388,29 +465,7 @@ const recentWriting = writingPosts.slice(0, 3);
 	</section>
 
 	<script>
-		const timers = new WeakMap<HTMLButtonElement, number>();
-		document.querySelectorAll<HTMLButtonElement>('[data-copy-bib]').forEach((btn) => {
-			btn.addEventListener('click', async () => {
-				const text = btn.dataset.copyBib ?? '';
-				const status = btn.parentElement?.querySelector<HTMLElement>('.copy-status');
-				const prev = timers.get(btn);
-				if (prev) window.clearTimeout(prev);
-
-				try {
-					await navigator.clipboard.writeText(text);
-					btn.textContent = 'Copied';
-					if (status) status.textContent = 'BibTeX copied to clipboard.';
-				} catch {
-					btn.textContent = 'Copy failed';
-					if (status) status.textContent = 'Select the citation block above to copy manually.';
-				}
-
-				const id = window.setTimeout(() => {
-					btn.textContent = 'Copy BibTeX';
-					if (status) status.textContent = '';
-				}, 2200);
-				timers.set(btn, id);
-			});
-		});
+		import { initCopyBib } from '../utils/copy-bib';
+		initCopyBib();
 	</script>
 </Layout>

@@ -425,6 +425,69 @@
 		font-style: italic;
 	}
 
+	details.recent-more {
+		margin-block-start: 0.65rem;
+	}
+
+	details.recent-more summary {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.28rem;
+		min-block-size: 24px;
+		font-size: 0.88rem;
+		color: var(--muted);
+		cursor: pointer;
+		list-style: none;
+	}
+
+	details.recent-more summary::-webkit-details-marker {
+		display: none;
+	}
+
+	details.recent-more summary::before {
+		content: '▸';
+		font-size: 0.92em;
+		line-height: 1;
+		color: var(--accent);
+	}
+
+	details.recent-more[open] summary::before {
+		content: '▾';
+	}
+
+	details.recent-more summary .recent-more-hide {
+		display: none;
+	}
+
+	details.recent-more[open] summary .recent-more-show {
+		display: none;
+	}
+
+	details.recent-more[open] summary .recent-more-hide {
+		display: inline;
+	}
+
+	details.recent-more summary .recent-more-show,
+	details.recent-more summary .recent-more-hide {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.18em;
+		text-decoration-color: color-mix(in oklab, var(--muted) 55%, transparent);
+	}
+
+	details.recent-more summary:hover {
+		color: var(--accent);
+	}
+
+	details.recent-more summary:hover .recent-more-show,
+	details.recent-more summary:hover .recent-more-hide {
+		text-decoration-color: var(--accent);
+	}
+
+	details.recent-more .recent-list {
+		margin-block-start: 0.55rem;
+	}
+
 	/* Research Focus — quiet 3-column pillar strip with hairline Cobalt icons */
 	.focus-list {
 		margin: 0;
@@ -432,12 +495,15 @@
 		list-style: none;
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1.25rem;
+		gap: 0 1.25rem;
 		align-items: start;
 	}
 
 	.focus-item {
 		min-inline-size: 0;
+		display: grid;
+		grid-template-rows: subgrid;
+		grid-row: span 3;
 		padding-block-start: 0.75rem;
 		border-block-start: 2px solid color-mix(in oklab, var(--accent) 55%, var(--rule));
 	}
@@ -447,6 +513,12 @@
 		align-items: flex-start;
 		gap: 0.48rem;
 		line-height: 1.3;
+	}
+
+	@supports not (grid-template-rows: subgrid) {
+		.focus-head {
+			min-block-size: 2.65em;
+		}
 	}
 
 	.focus-icon {
@@ -726,6 +798,7 @@
 
 	.service-row p {
 		margin: 0;
+		max-inline-size: none;
 		font-size: 0.93rem;
 		color: var(--muted);
 		line-height: 1.5;
@@ -841,6 +914,10 @@
 
 	.tax-group[hidden] {
 		display: none;
+	}
+
+	.talks-section {
+		margin-block-start: 2rem;
 	}
 
 	.tax-heading {
@@ -1051,6 +1128,13 @@
 		margin: 0;
 	}
 
+	.cv-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem 0.9rem;
+	}
+
 	.cv-dl {
 		display: inline-flex;
 		align-items: center;
@@ -1175,6 +1259,19 @@
 			grid-template-columns: 1fr;
 		}
 
+		.focus-list {
+			gap: 1.25rem;
+		}
+
+		.focus-item {
+			grid-template-rows: auto;
+			grid-row: auto;
+		}
+
+		.focus-head {
+			min-block-size: 0;
+		}
+
 		.intro-portrait {
 			order: -1;
 		}
@@ -1209,6 +1306,19 @@
 			grid-template-columns: 1fr;
 		}
 
+		.focus-list {
+			gap: 1.25rem;
+		}
+
+		.focus-item {
+			grid-template-rows: auto;
+			grid-row: auto;
+		}
+
+		.focus-head {
+			min-block-size: 0;
+		}
+
 		.intro-portrait {
 			order: -1;
 		}
@@ -1237,6 +1347,7 @@
 		.pub-links a,
 		.copy-btn,
 		details.bib summary,
+		details.recent-more summary,
 		.toggle-tab,
 		.footer-theme {
 			min-block-size: 44px;
