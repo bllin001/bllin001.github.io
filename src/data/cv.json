@@ -1,0 +1,78 @@
+{
+	"education": [
+		{
+			"period": "2023–2028 (exp.)",
+			"degree": "Ph.D. in Computer Science",
+			"institution": "Old Dominion University, Norfolk, VA",
+			"detail": "Advisor: Dr. Michael Nelson · Web Science and Digital Libraries (WS-DL) Group"
+		},
+		{
+			"period": "2023–2026",
+			"degree": "M.S. in Computer Science",
+			"institution": "Old Dominion University, Norfolk, VA",
+			"detail": "Advisor: Dr. Michael Nelson · WS-DL Group"
+		},
+		{
+			"period": "2018–2022",
+			"degree": "B.S. in Industrial Engineering",
+			"institution": "Universidad del Norte, Barranquilla, Colombia",
+			"detail": "Distinguished Student of the Industrial Engineering Program (Dec 2022)"
+		}
+	],
+	"experience": [
+		{
+			"period": "Aug 2025–Present",
+			"role": "Graduate Research Assistant",
+			"org": "Engineering Management & Systems Engineering, Old Dominion University",
+			"detail": "Advisor: Dr. Hyoshin Park · Research in autonomous UAV path planning under spatially varying environmental uncertainty and multimodal inverse reinforcement learning."
+		},
+		{
+			"period": "Jan 2023–Aug 2025",
+			"role": "Graduate Research Assistant",
+			"org": "Virginia Modeling, Analysis & Simulation Center (VMASC), Old Dominion University",
+			"detail": "Advisors: Dr. Jose J. Padilla & Dr. Erika Frydenlund · Storymodelers · News-media extraction with LLMs, RAG and fine-tuning for NetLogo and NER, and OCR/LLM accessibility tools."
+		},
+		{
+			"period": "Mar 2022–Dec 2022",
+			"role": "Undergraduate Research Assistant",
+			"org": "SIMAS-UN / VMASC Storymodelers, Universidad del Norte",
+			"detail": "Advisors: Dr. Katherine Palacio, Dr. Jose J. Padilla, & Dr. Erika Frydenlund · Statistical modeling, ARIMA forecasting, beta regression, and path analysis of news-coded migration data."
+		}
+	],
+	"honors": [
+		{
+			"period": "Jan 2023",
+			"title": "Graduate Research Assistantship",
+			"org": "Virginia Modeling, Analysis & Simulation Center, Old Dominion University"
+		},
+		{
+			"period": "Dec 2022",
+			"title": "Distinguished Student of the Industrial Engineering Program",
+			"org": "Universidad del Norte"
+		},
+		{
+			"period": "Jan 2018",
+			"title": "Auxilio Pacto Colectivo Scholarship",
+			"org": "Universidad del Norte"
+		},
+		{
+			"period": "Dec 2017",
+			"title": "Academic Excellence Award",
+			"org": "Colegio Sagrado Corazón de Jesús, Vía Puerto Colombia"
+		}
+	],
+	"skills": [
+		{
+			"label": "Programming",
+			"items": "Python (PyTorch, TensorFlow, Scikit-learn, Pandas, NumPy, spaCy, LangChain, Streamlit), R (Tidyverse, Tidymodels, Shiny), SQL, HTML, JavaScript"
+		},
+		{
+			"label": "Methods",
+			"items": "Gaussian Mixture Models, Inverse Reinforcement Learning, Path Analysis, Bibliometrics & LDA, RAG & LLM Evaluation, OCR"
+		},
+		{
+			"label": "Languages",
+			"items": "Spanish (Native), English (B2), German (A2)"
+		}
+	]
+}

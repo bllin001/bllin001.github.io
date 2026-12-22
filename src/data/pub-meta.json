@@ -1,0 +1,41 @@
+{
+	"llinas_modeling_2026": {
+		"featured": true,
+		"thumbAlt": "Side-by-side lower-triangular heatmaps comparing Relative Importance Factor index values across the top six author keywords and index keywords in social resilience research."
+	},
+	"llinas_exploring_2026": {
+		"featured": false,
+		"thumbAlt": "Bar chart and trend line showing annual publication percentage and mean citations per year in Marshall–Olkin model research from 1981 to 2025."
+	},
+	"llinas_bibliometric_2025": {
+		"featured": false,
+		"thumbAlt": "Choropleth world map shaded on a logarithmic scale showing the geographic distribution of 7,388 p-adic theory publications from 1965 to 2024."
+	},
+	"botello_toward_2025": {
+		"featured": true,
+		"code": "https://github.com/bllin001/narrative-characterization",
+		"blog": "https://ws-dl.blogspot.com/2025/01/2025-01-22-from-narrative-to-conceptualization.html",
+		"thumbAlt": "Flowchart of the iterative archetype evaluation pipeline converting narratives via LLM prompting into system dynamics models evaluated quantitatively and qualitatively."
+	},
+	"martinez_enhancing_2024": {
+		"featured": true,
+		"thumbAlt": "Dual line chart comparing BLEU score, executability, and proportion of correct NetLogo elements across 0-shot, few-shot, and RAG 3-shot prompting."
+	},
+	"llinas_assessing_2023_sbp": {
+		"featured": true,
+		"slides": "https://drive.google.com/file/d/1BPF1KaZ2oBgHoEOlyYMeIqQ_VfIWaKUq/view",
+		"thumbAlt": "Directed statistical path model linking cumulative arriving migrants to media frustration variables for infrastructure, migration, government, and geopolitics."
+	},
+	"llinas_exploratory_2026": {
+		"featured": false,
+		"thumbAlt": "Three-qubit parameterized quantum ansatz circuit diagram with Hadamard, rotation, controlled-RZ, and measurement gates mapped into a classical register."
+	},
+	"llinas_aidriven_2024": {
+		"featured": false,
+		"code": "https://github.com/bllin001/storymodelers-ocr-documents-art-app",
+		"blog": "https://ws-dl.blogspot.com/2024/07/2024-07-31-improving-learning-for-all.html"
+	},
+	"llinas_assessing_2023_msvscc": {
+		"featured": false
+	}
+}
