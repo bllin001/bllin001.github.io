@@ -770,8 +770,8 @@
 		color: var(--muted);
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.2rem 0.7rem;
-		align-items: baseline;
+		gap: 0.2rem 0.9rem;
+		align-items: center;
 	}
 
 	.pub-links a,
@@ -783,7 +783,38 @@
 
 	.pub-links a,
 	.bib-trigger {
+		gap: 0.28rem;
+		text-decoration: none;
+	}
+
+	.pub-link-label {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.18em;
 		text-decoration-color: color-mix(in oklab, var(--accent) 50%, transparent);
+	}
+
+	.pub-links a:hover .pub-link-label,
+	.pub-links a:focus-visible .pub-link-label,
+	.bib-trigger:hover .pub-link-label,
+	.bib-trigger:focus-visible .pub-link-label {
+		text-decoration-color: var(--accent);
+	}
+
+	.pub-link-icon {
+		inline-size: 0.92em;
+		block-size: 0.92em;
+		flex-shrink: 0;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.75;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.pub-link-icon--fill {
+		fill: currentColor;
+		stroke: none;
 	}
 
 	.bib-trigger {
@@ -796,14 +827,7 @@
 		color: var(--accent);
 		font: inherit;
 		line-height: inherit;
-		text-decoration: underline;
-		text-decoration-thickness: 1px;
-		text-underline-offset: 0.18em;
 		cursor: pointer;
-	}
-
-	.bib-trigger:hover {
-		text-decoration-color: var(--accent);
 	}
 
 	.pub-note {

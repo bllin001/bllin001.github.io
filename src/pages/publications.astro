@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import type { ImageMetadata } from 'astro';
+import LinkIcon from '../components/LinkIcon.astro';
 import PublicationRow, { type PubMeta } from '../components/PublicationRow.astro';
 import pubMetaJson from '../data/pub-meta.json';
 import Layout from '../layouts/Layout.astro';
@@ -160,22 +161,26 @@ const byYear = years.map((year) => ({
 										<div class="pub-links">
 											{data.slides && (
 												<a href={data.slides} target="_blank" rel="noopener noreferrer" aria-label={`Slides for ${data.title}`}>
-													Slides
+													<LinkIcon name="slides" />
+													<span class="pub-link-label">Slides</span>
 												</a>
 											)}
 											{data.video && (
 												<a href={data.video} target="_blank" rel="noopener noreferrer" aria-label={`Video for ${data.title}`}>
-													Video
+													<LinkIcon name="video" />
+													<span class="pub-link-label">Video</span>
 												</a>
 											)}
 											{data.blog && (
 												<a href={data.blog} target="_blank" rel="noopener noreferrer" aria-label={`Blog recap for ${data.title}`}>
-													Blog
+													<LinkIcon name="blog" />
+													<span class="pub-link-label">Blog</span>
 												</a>
 											)}
 											{data.url && (
 												<a href={data.url} target="_blank" rel="noopener noreferrer" aria-label={`Event page for ${data.title}`}>
-													Event
+													<LinkIcon name="event" />
+													<span class="pub-link-label">Event</span>
 												</a>
 											)}
 										</div>

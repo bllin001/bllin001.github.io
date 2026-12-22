@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import LinkIcon from './LinkIcon.astro';
 import {
 	CATEGORY_BADGES,
 	isOwnerName,
@@ -139,7 +140,8 @@ const searchBlob = normalizeForSearch(
 					rel="noopener noreferrer"
 					aria-label={`DOI for ${entry.title}`}
 				>
-					DOI
+					<LinkIcon name="doi" />
+					<span class="pub-link-label">DOI</span>
 				</a>
 			)}
 			{!doiUrl && arxivUrl && (
@@ -149,7 +151,8 @@ const searchBlob = normalizeForSearch(
 					rel="noopener noreferrer"
 					aria-label={`arXiv preprint for ${entry.title}`}
 				>
-					arXiv
+					<LinkIcon name="arxiv" />
+					<span class="pub-link-label">arXiv</span>
 				</a>
 			)}
 			{meta.code && (
@@ -159,7 +162,8 @@ const searchBlob = normalizeForSearch(
 					rel="noopener noreferrer"
 					aria-label={`Code repository for ${entry.title}`}
 				>
-					Code
+					<LinkIcon name={meta.code.includes('github.com') ? 'github' : 'code'} />
+					<span class="pub-link-label">Code</span>
 				</a>
 			)}
 			{meta.software && (
@@ -169,7 +173,8 @@ const searchBlob = normalizeForSearch(
 					rel="noopener noreferrer"
 					aria-label={`${meta.software.label} for ${entry.title}`}
 				>
-					{meta.software.label}
+					<LinkIcon name="package" />
+					<span class="pub-link-label">{meta.software.label}</span>
 				</a>
 			)}
 			{meta.data && (
@@ -179,7 +184,8 @@ const searchBlob = normalizeForSearch(
 					rel="noopener noreferrer"
 					aria-label={`Dataset for ${entry.title}`}
 				>
-					Data
+					<LinkIcon name="data" />
+					<span class="pub-link-label">Data</span>
 				</a>
 			)}
 			{meta.repro && (
@@ -189,7 +195,8 @@ const searchBlob = normalizeForSearch(
 					rel="noopener noreferrer"
 					aria-label={`Repro (replication package) for ${entry.title}`}
 				>
-					Repro
+					<LinkIcon name="repro" />
+					<span class="pub-link-label">Repro</span>
 				</a>
 			)}
 			{meta.slides && (
@@ -199,7 +206,8 @@ const searchBlob = normalizeForSearch(
 					rel="noopener noreferrer"
 					aria-label={`Presentation slides for ${entry.title}`}
 				>
-					Slides
+					<LinkIcon name="slides" />
+					<span class="pub-link-label">Slides</span>
 				</a>
 			)}
 			{meta.blog && (
@@ -209,7 +217,8 @@ const searchBlob = normalizeForSearch(
 					rel="noopener noreferrer"
 					aria-label={`Companion blog post for ${entry.title}`}
 				>
-					Blog post
+					<LinkIcon name="blog" />
+					<span class="pub-link-label">Blog post</span>
 				</a>
 			)}
 
@@ -221,7 +230,8 @@ const searchBlob = normalizeForSearch(
 				aria-haspopup="dialog"
 				aria-label={`BibTeX for ${entry.title}`}
 			>
-				BibTeX
+				<LinkIcon name="bibtex" />
+				<span class="pub-link-label">BibTeX</span>
 			</button>
 		</div>
 	</div>
