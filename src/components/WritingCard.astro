@@ -85,10 +85,10 @@ const hasPhoto = Boolean(data.cover && !data.coverDark);
 					href={href}
 					target={isExternal ? '_blank' : undefined}
 					rel={isExternal ? 'noopener noreferrer' : undefined}
-					aria-label={isExternal ? `Read on ${data.venue}: ${data.title} (opens external site)` : `Read essay: ${data.title}`}
+					aria-label={isExternal ? `Blog post on ${data.venue}: ${data.title} (opens external site)` : `Read essay: ${data.title}`}
 				>
-					<LinkIcon name={isExternal ? 'external' : 'blog'} />
-					<span class="pub-link-label">{isExternal ? `Read on ${data.venue}` : 'Read essay'}</span>
+					<LinkIcon name="blog" />
+					<span class="pub-link-label">{isExternal ? 'Blog' : 'Essay'}</span>
 				</a>
 				{data.codeUrl && (
 					<a
