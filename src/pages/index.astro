@@ -146,15 +146,41 @@ const milestoneBeats: RecentBeat[] = milestones.map(({ data }) => {
 	};
 });
 
-const talkBeats: RecentBeat[] = talks.map(({ data }) => ({
-	isoDate: data.date,
-	dateLabel: data.dateLabel,
-	sortKey: toDaySortKey(data.date),
-	kind: data.kind,
-	prefix: 'Presented ',
-	links: [{ text: data.title, href: data.blog ?? data.url ?? data.slides ?? data.video ?? '/publications#talks' }],
-	suffix: ` at the ${data.event}.`,
-}));
+const talkBeats: RecentBeat[] = talks.map(({ data }) => {
+	const href = data.blog ?? data.url ?? data.slides ?? data.video ?? '/publications#talks';
+	if (data.newsText) {
+		if (data.newsLinkText && data.newsText.includes(data.newsLinkText)) {
+			const splitIdx = data.newsText.indexOf(data.newsLinkText);
+			return {
+				isoDate: data.date,
+				dateLabel: data.dateLabel,
+				sortKey: toDaySortKey(data.date),
+				kind: data.kind,
+				prefix: data.newsText.slice(0, splitIdx),
+				links: [{ text: data.newsLinkText, href }],
+				suffix: data.newsText.slice(splitIdx + data.newsLinkText.length),
+			};
+		}
+		return {
+			isoDate: data.date,
+			dateLabel: data.dateLabel,
+			sortKey: toDaySortKey(data.date),
+			kind: data.kind,
+			prefix: '',
+			links: [{ text: data.newsText, href }],
+			suffix: '',
+		};
+	}
+	return {
+		isoDate: data.date,
+		dateLabel: data.dateLabel,
+		sortKey: toDaySortKey(data.date),
+		kind: data.kind,
+		prefix: 'Presented ',
+		links: [{ text: data.title, href }],
+		suffix: ` at the ${data.event}.`,
+	};
+});
 
 const allRecentBeats = [...pubBeats, ...milestoneBeats, ...talkBeats].sort(
 	(a, b) => b.sortKey - a.sortKey,

@@ -9,4 +9,6 @@
   video: "https://www.youtube.com/watch?v=edwP1mSDYA4"
   blog: "https://ws-dl.blogspot.com/2026/06/2026-06-25-2026-ws-dl-research-expo.html"
   url: "https://github.com/oduwsdl/2026-research-expo"
-  note: "Presented at the sixth annual Web Science and Digital Libraries Research Expo."
+  newsText: "Presented ongoing work on RAG-TEC, a framework for extracting and classifying topics in digital news collections using LLMs, at the 2026 WS-DL Research Expo."
+  newsLinkText: "RAG-TEC"
+  note: "Presented ongoing work on the RAG-TEC framework at the sixth annual Web Science and Digital Libraries Research Expo."
