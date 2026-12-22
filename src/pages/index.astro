@@ -220,7 +220,10 @@ const recentWriting = writingPosts.slice(0, 3);
 				<a href={SITE.advisors.nelson} target="_blank" rel="noopener noreferrer">
 					Dr.&nbsp;Michael Nelson
 				</a>
-				. My dissertation explores how multimodal AI and computational archival science can transform web archives and digital collections into evidence-grounded multimedia stories. Alongside my dissertation, I work as a GRA with{' '}
+				. My dissertation explores how multimodal AI turns web archives and digital collections into evidence-grounded multimedia stories.
+			</p>
+			<p>
+				I also work as a GRA with{' '}
 				<a href={SITE.advisors.park} target="_blank" rel="noopener noreferrer">
 					Dr.&nbsp;Hyoshin Park
 				</a>{' '}
@@ -228,7 +231,7 @@ const recentWriting = writingPosts.slice(0, 3);
 				<a href={SITE.advisors.storymodelers} target="_blank" rel="noopener noreferrer">
 					Storymodelers
 				</a>{' '}
-				(VMASC) on generative AI for computational social science and simulation. Originally from Barranquilla, Colombia (B.S., Universidad del Norte).
+				(VMASC) on generative AI for simulation. Originally from Barranquilla, Colombia (B.S., Universidad del Norte).
 			</p>
 			<ul class="intro-links" role="list">
 				<li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
@@ -251,10 +254,10 @@ const recentWriting = writingPosts.slice(0, 3);
 			class="portrait intro-portrait"
 			src={profileImg}
 			alt="Portrait of Brian Llinás"
-			width={304}
-			height={380}
-			widths={[152, 304, 480]}
-			sizes="(max-width: 42em) 7.5rem, 9.5rem"
+			width={336}
+			height={420}
+			widths={[168, 336, 480]}
+			sizes="(max-width: 42em) 7.5rem, 10.5rem"
 			fetchpriority="high"
 			loading="eager"
 		/>
@@ -365,7 +368,13 @@ const recentWriting = writingPosts.slice(0, 3);
 								/>
 							</div>
 						)}
-						<strong class="focus-title">{data.title}</strong>
+						<strong class="focus-title">
+							{data.href ? (
+								<a class="focus-link" href={data.href}>{data.title}</a>
+							) : (
+								data.title
+							)}
+						</strong>
 						<div class="focus-tag">{data.context}</div>
 						<p>{data.summary}</p>
 					</li>
@@ -380,14 +389,13 @@ const recentWriting = writingPosts.slice(0, 3);
 			<a class="section-more" href="/publications">All publications ({publications.length}) &rarr;</a>
 		</div>
 		<ol class="pub-list" role="list">
-			{featuredPubs.map((entry, idx) => (
+			{featuredPubs.map((entry) => (
 				<PublicationRow
 					entry={entry}
 					meta={pubMeta[entry.id]}
 					thumb={getThumb(entry.id)}
 					showThumb={Boolean(getThumb(entry.id))}
 					showBadge={true}
-					eager={idx < 2}
 				/>
 			))}
 		</ol>

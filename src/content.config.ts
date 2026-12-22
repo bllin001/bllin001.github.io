@@ -10,6 +10,7 @@ const research = defineCollection({
 		title: z.string(),
 		context: z.string(),
 		summary: z.string(),
+		href: z.union([z.url(), z.string().startsWith('/')]).optional(),
 		icon: z.enum(['archive', 'autonomous', 'simulation']).optional(),
 		artAlt: z.string().optional(),
 	}),

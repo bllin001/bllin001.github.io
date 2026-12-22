@@ -380,7 +380,7 @@
 	/* Intro */
 	.intro {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) 9.5rem;
+		grid-template-columns: minmax(0, 1fr) 10.5rem;
 		gap: 1.5rem 2rem;
 		align-items: start;
 		margin-block-end: 2.2rem;
@@ -435,7 +435,7 @@
 
 	.portrait {
 		display: block;
-		inline-size: 9.5rem;
+		inline-size: 10.5rem;
 		block-size: auto;
 		aspect-ratio: 4 / 5;
 		object-fit: cover;
@@ -573,12 +573,43 @@
 	}
 
 	.focus-item {
+		position: relative;
 		min-inline-size: 0;
 		display: grid;
 		grid-template-rows: subgrid;
 		grid-row: span 4;
 		padding-block-start: 0.75rem;
 		border-block-start: 2px solid color-mix(in oklab, var(--accent) 55%, var(--rule));
+	}
+
+	.focus-item:has(.focus-link:hover) .focus-art {
+		border-color: var(--accent);
+	}
+
+	.focus-link {
+		color: var(--ink);
+		text-decoration-color: color-mix(in oklab, var(--ink) 40%, transparent);
+	}
+
+	.focus-link::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	.focus-link:hover {
+		color: var(--accent);
+		text-decoration-color: var(--accent);
+	}
+
+	.focus-item:has(.focus-link:focus-visible) {
+		outline: 2px solid var(--accent);
+		outline-offset: 4px;
+		border-radius: 3px;
+	}
+
+	.focus-link:focus-visible {
+		outline: none;
 	}
 
 	.focus-art {
