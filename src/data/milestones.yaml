@@ -20,7 +20,21 @@
   url: "https://fs.wp.odu.edu/h1park/"
   linkText: "Dr. Hyoshin Park's group"
 - id: ijdl-reviewer-2025
-  date: "2025-01-01"
-  dateLabel: "2025"
+  date: "2025-07-30"
+  dateLabel: "Jul 2025"
   kind: service
   text: "Began serving as an ad hoc reviewer for the International Journal on Digital Libraries."
+- id: sicss-rochester-2024
+  date: "2024-04-10"
+  dateLabel: "Apr 2024"
+  kind: milestone
+  text: "Admitted to the Summer Institute in Computational Social Sciences (SICSS-Rochester 2024), University of Rochester (unable to attend due to funding constraints)."
+  url: "https://sicss.io/2024/rochester/"
+  linkText: "SICSS-Rochester 2024"
+- id: sbp-brims-scholarship-2023
+  date: "2023-09-10"
+  dateLabel: "Sep 2023"
+  kind: award
+  text: "Awarded an SBP-BRiMS 2023 Conference Scholarship to present at Carnegie Mellon University."
+  url: "https://ws-dl.blogspot.com/2024/01/2024-01-29-16th-international.html"
+  linkText: "SBP-BRiMS 2023 Conference Scholarship"
