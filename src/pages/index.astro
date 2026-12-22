@@ -1,211 +1,300 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import ProfileCard from "../components/ProfileCard.astro";
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { getCollection } from 'astro:content';
+import profileImg from '../assets/profile.png';
+import PublicationRow, { type PubMeta } from '../components/PublicationRow.astro';
+import pubMetaJson from '../data/pub-meta.json';
+import Layout from '../layouts/Layout.astro';
+import { SITE, formatCompactDate } from '../utils/site';
+
+const pubEntries = await getCollection('publications');
+const publications = pubEntries
+	.map((entry) => entry.data)
+	.sort((a, b) => b.sortKey - a.sortKey || a.title.localeCompare(b.title));
+
+const pubMeta = pubMetaJson as Record<string, PubMeta>;
+const researchFocus = await getCollection('research');
+const milestones = await getCollection('milestones');
+const teaching = await getCollection('teaching');
+const service = await getCollection('service');
+const writingPosts = (await getCollection('writing')).sort((a, b) =>
+	b.data.date.localeCompare(a.data.date),
+);
+
+const thumbModules = import.meta.glob<{ default: ImageMetadata }>('../assets/pubs/*.png', {
+	eager: true,
+});
+function getThumb(key: string): ImageMetadata | undefined {
+	return thumbModules[`../assets/pubs/${key}.png`]?.default;
+}
+
+const featuredPubs = publications.filter(
+	(pub) => pubMeta[pub.id]?.featured && (pub.category === 'journal' || pub.category === 'conference'),
+);
+
+// Auto-merge Recent strip from publications.bib + milestones.yaml, sorted newest first (capped at 3)
+interface RecentBeat {
+	isoDate: string;
+	dateLabel: string;
+	sortKey: number;
+	kind: string;
+	prefix: string;
+	linkText?: string;
+	href?: string;
+	suffix: string;
+}
+
+const pubBeats: RecentBeat[] = publications
+	.filter((p) => p.category !== 'presentation' && p.year >= 2025)
+	.map((p) => ({
+		isoDate: p.isoDate,
+		dateLabel: p.dateLabel || String(p.year),
+		sortKey: p.sortKey,
+		kind: p.category,
+		prefix:
+			p.category === 'preprint'
+				? 'Posted preprint: '
+				: p.category === 'journal'
+					? `Published in ${p.venueShort}: `
+					: `Presented at ${p.venueShort}: `,
+		linkText: p.title,
+		href: p.doi ? `https://doi.org/${p.doi}` : p.url,
+		suffix: '.',
+	}));
+
+const milestoneBeats: RecentBeat[] = milestones.map(({ data }) => {
+	const hasMatch = Boolean(data.linkText && data.text.includes(data.linkText));
+	return {
+		isoDate: data.date,
+		dateLabel: data.dateLabel,
+		sortKey: Number(data.date.slice(0, 7).replace('-', '')) || 0,
+		kind: data.kind,
+		prefix: hasMatch && data.linkText ? data.text.split(data.linkText)[0] ?? '' : data.text,
+		linkText: hasMatch ? data.linkText : undefined,
+		href: hasMatch ? data.url : undefined,
+		suffix: hasMatch && data.linkText ? data.text.split(data.linkText)[1] ?? '' : '',
+	};
+});
+
+const recentBeats = [...pubBeats, ...milestoneBeats]
+	.sort((a, b) => b.sortKey - a.sortKey)
+	.slice(0, 3);
+
+const selectedWriting = writingPosts.filter((p) => p.data.featured).slice(0, 3);
 ---
 
-<Layout
-	title="About Me | Brian Llinás"
-	description="Ph.D. student and researcher in Computer Science at Old Dominion University."
->
-	<div class="about-page">
-		<div class="about-page__layout">
-			<ProfileCard />
-
-			<section class="about-page__content">
-				<h1>About Me</h1>
-
-				<p>
-					Ph.D. student in Computer Science at Old Dominion
-					University, Norfolk, United States. As a Graduate Research
-					Assistant, I have expertise in Machine Learning (ML), Deep
-					Learning (DL), and Natural Language Processing (NLP), with
-					an emphasis on applying Large Language Models (LLMs) to
-					tackle complex societal challenges. My research areas are,
-					but not limited to, news media analysis and application and
-					fine-tuning of LLMs. I have gained a broad range of research
-					experience across different topics, from finance and port
-					logistics to forced migration and text accessibility for
-					visually impaired university students.
-				</p>
-				<p>
-					During my academic career, I have collaborated with
-					universities in Colombia and the United States to develop
-					computational frameworks to analyze media narratives and
-					societal frustration toward migrants in global host
-					communities. I am proficient in multiple programming
-					languages, including R, Python, SQL, and Tableau/Power BI,
-					focusing on creating data-driven solutions that span
-					domains, delivering impactful insights and innovative tools.
-				</p>
-
-				<h2>Research Affiliations</h2>
-
-				<div class="affiliation-grid">
-					<div class="affiliation-card">
-						<h3>WS-DL Group, Old Dominion University</h3>
-						<span
-							>Computational archival science and web-scale
-							information retrieval. Supervised by Dr. Michael
-							Nelson.</span
-						>
-						<div class="affiliation-card__links">
-							<a
-								href="https://oduwsdl.github.io/"
-								target="_blank"
-								rel="noopener">Group Website</a
-							>
-							<a
-								href="https://twitter.com/WebSciDL"
-								target="_blank"
-								rel="noopener">Twitter</a
-							>
-							<a
-								href="https://ws-dl.blogspot.com/"
-								target="_blank"
-								rel="noopener">Blog</a
-							>
-							<a
-								href="https://github.com/oduwsdl"
-								target="_blank"
-								rel="noopener">GitHub</a
-							>
-						</div>
-					</div>
-					<div class="affiliation-card">
-						<h3>Storymodelers Lab, VMASC</h3>
-						<span
-							>Advised by Dr. Jose Padilla and Dr. Erika
-							Frydenlund.</span
-						>
-						<div class="affiliation-card__links">
-							<a
-								href="https://www.storymodelers.org"
-								target="_blank"
-								rel="noopener">Lab Website</a
-							>
-							<a
-								href="https://x.com/storymodelers"
-								target="_blank"
-								rel="noopener">X (Twitter)</a
-							>
-							<a
-								href="https://www.storymodelers.org/blog"
-								target="_blank"
-								rel="noopener">Blog</a
-							>
-							<a
-								href="https://github.com/ODU-Storymodelers"
-								target="_blank"
-								rel="noopener">GitHub</a
-							>
-						</div>
-					</div>
-				</div>
-			</section>
+<Layout title={`${SITE.name} — ${SITE.role}`} isHome={true}>
+	<section class="intro">
+		<div>
+			<p class="affiliation">{SITE.role} &middot; {SITE.institution}</p>
+			<p>
+				I am a Ph.D. student in the{' '}
+				<a href={SITE.advisors.wsdl} target="_blank" rel="noopener noreferrer">
+					Web Science and Digital Libraries (WS-DL)
+				</a>{' '}
+				group, advised by Dr.&nbsp;Michael Nelson. My dissertation investigates multimedia storytelling in digital collections&mdash;combining computational archival science, web-archive understanding, and multimodal AI. Alongside my dissertation, I work as a GRA with{' '}
+				<a href={SITE.advisors.park} target="_blank" rel="noopener noreferrer">
+					Dr.&nbsp;Hyoshin Park
+				</a>{' '}
+				(EMSE) and previously collaborated with{' '}
+				<a href={SITE.advisors.storymodelers} target="_blank" rel="noopener noreferrer">
+					Storymodelers
+				</a>{' '}
+				(VMASC). Originally from Barranquilla, Colombia (B.S., Universidad del Norte).
+			</p>
+			<div class="intro-links">
+				<a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+				{SITE.profiles.map((profile) => (
+					<>
+						<span aria-hidden="true">&middot;</span>
+						<a href={profile.href} target="_blank" rel="noopener noreferrer" aria-label={profile.fullLabel}>
+							{profile.label}
+						</a>
+					</>
+				))}
+			</div>
 		</div>
-	</div>
+
+		<Image
+			class="portrait intro-portrait"
+			src={profileImg}
+			alt="Portrait of Brian Llinás"
+			width={304}
+			height={380}
+			widths={[152, 304, 480]}
+			sizes="(max-width: 42em) 7.5rem, 9.5rem"
+			fetchpriority="high"
+			loading="eager"
+		/>
+	</section>
+
+	<section class="section">
+		<div class="section-head">
+			<h2>Recent</h2>
+		</div>
+		<ul class="recent-list" role="list">
+			{recentBeats.map((beat) => (
+				<li>
+					<time class="meta-year" datetime={beat.isoDate}>{beat.dateLabel}</time>
+					<span>
+						{beat.prefix}
+						{beat.href && beat.linkText ? (
+							<a href={beat.href} target="_blank" rel="noopener noreferrer">
+								{beat.linkText}
+							</a>
+						) : (
+							beat.linkText
+						)}
+						{beat.suffix} <span class="recent-kind">{beat.kind}</span>
+					</span>
+				</li>
+			))}
+		</ul>
+	</section>
+
+	<section class="section">
+		<div class="section-head">
+			<h2>Current Research Focus</h2>
+		</div>
+		<ul class="focus-list" role="list">
+			{researchFocus.map(({ data }) => (
+				<li class="focus-item">
+					<strong>{data.title}</strong> <span class="focus-tag">&mdash; {data.context}</span>
+					<p>{data.summary}</p>
+				</li>
+			))}
+		</ul>
+	</section>
+
+	<section class="section">
+		<div class="section-head">
+			<h2>Selected Publications</h2>
+			<a class="section-more" href="/publications">All publications ({publications.length}) &rarr;</a>
+		</div>
+		<p class="section-lead">
+			Peer-reviewed journal articles and conference papers featured first; code, slides, and BibTeX stay inline.
+		</p>
+		<ol class="pub-list" role="list">
+			{featuredPubs.map((entry, idx) => (
+				<PublicationRow
+					entry={entry}
+					meta={pubMeta[entry.id]}
+					thumb={getThumb(entry.id)}
+					showThumb={Boolean(getThumb(entry.id))}
+					showBadge={true}
+					eager={idx < 2}
+				/>
+			))}
+		</ol>
+	</section>
+
+	<section class="section">
+		<div class="section-head">
+			<h2>Teaching &amp; Service</h2>
+		</div>
+		<div class="service-grid">
+			<div class="service-row">
+				<span class="service-label">Teaching</span>
+				<ul role="list">
+					{teaching.map(({ data }) => (
+						<li>
+							<strong>{data.institution}</strong> &mdash; {data.role}, {data.summary}{' '}
+							<span class="meta-year">({data.period})</span>
+						</li>
+					))}
+				</ul>
+			</div>
+			<div class="service-row">
+				<span class="service-label">Peer Review</span>
+				<ul role="list">
+					{service.map(({ data }) => (
+						<li>
+							{data.role}, <em>{data.venue}</em> ({data.publisher}){' '}
+							<span class="meta-year">({data.period})</span>
+						</li>
+					))}
+				</ul>
+			</div>
+			<div class="service-row">
+				<span class="service-label">Grant Support</span>
+				<p>
+					Supported as a Graduate Research Assistant on NSF, OSD Minerva, and U.S. Department of Education funded projects, with prior proposal-writing collaboration. See <a href="/cv">CV</a> for full grant roles and PI attributions.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="section-head">
+			<h2>Writing &amp; Outreach</h2>
+			<a class="section-more" href="/writing">All posts ({writingPosts.length}) &rarr;</a>
+		</div>
+		<ul class="writing-compact" role="list">
+			{selectedWriting.map((entry) => {
+				const { data } = entry;
+				const href = data.externalUrl ?? `/writing/${entry.id}`;
+				const isExternal = Boolean(data.externalUrl);
+				return (
+					<li>
+						<time class="meta-year" datetime={data.date}>{formatCompactDate(data.date)}</time>
+						<div>
+							<a
+								class="writing-title"
+								href={href}
+								target={isExternal ? '_blank' : undefined}
+								rel={isExternal ? 'noopener noreferrer' : undefined}
+							>
+								{data.title}
+							</a>
+							<span class="writing-venue">
+								{' '}&middot; {data.venue}
+								{data.codeUrl && (
+									<>
+										{' '}&middot;{' '}
+										<a
+											href={data.codeUrl}
+											target="_blank"
+											rel="noopener noreferrer"
+											aria-label={`Code repository for ${data.title}`}
+										>
+											Code
+										</a>
+									</>
+								)}
+							</span>
+							<p class="writing-excerpt">{data.summary}</p>
+						</div>
+					</li>
+				);
+			})}
+		</ul>
+	</section>
+
+	<script>
+		const timers = new WeakMap<HTMLButtonElement, number>();
+		document.querySelectorAll<HTMLButtonElement>('[data-copy-bib]').forEach((btn) => {
+			btn.addEventListener('click', async () => {
+				const text = btn.dataset.copyBib ?? '';
+				const status = btn.parentElement?.querySelector<HTMLElement>('.copy-status');
+				const prev = timers.get(btn);
+				if (prev) window.clearTimeout(prev);
+
+				try {
+					await navigator.clipboard.writeText(text);
+					btn.textContent = 'Copied';
+					if (status) status.textContent = 'BibTeX copied to clipboard.';
+				} catch {
+					btn.textContent = 'Copy failed';
+					if (status) status.textContent = 'Select the citation block above to copy manually.';
+				}
+
+				const id = window.setTimeout(() => {
+					btn.textContent = 'Copy BibTeX';
+					if (status) status.textContent = '';
+				}, 2200);
+				timers.set(btn, id);
+			});
+		});
+	</script>
 </Layout>
-
-<style>
-	.about-page {
-		padding: 48px 16px 72px;
-		background: var(--color-background);
-	}
-
-	.about-page__layout {
-		display: grid;
-		grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
-		align-items: flex-start;
-		max-width: 1100px;
-		margin: 0 auto;
-		gap: 40px;
-	}
-
-	.about-page__content {
-		padding: 36px;
-		background: var(--color-background);
-		border-radius: 16px;
-		box-shadow: 0 12px 30px rgba(15, 37, 63, 0.08);
-	}
-
-	.about-page__content h2 {
-		margin-top: 0;
-		color: #1f2d3d;
-	}
-
-	.about-page__content p {
-		margin-bottom: 18px;
-		color: var(--color-text);
-		font-size: 1.05em;
-		line-height: 1.7;
-	}
-
-	.about-page__content h3 {
-		margin-top: 32px;
-		margin-bottom: 12px;
-		color: #1f3b57;
-	}
-
-	.affiliation-grid {
-		display: grid;
-		gap: 18px;
-	}
-
-	.affiliation-card {
-		padding: 18px 20px;
-		background: var(--color-background);
-		border-radius: 14px;
-		box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-	}
-
-	.affiliation-card h3 {
-		margin: 0 0 8px;
-		color: #1f3b57;
-	}
-
-	.affiliation-card span {
-		display: block;
-		margin-bottom: 12px;
-		color: #5f6b7c;
-		font-size: 0.95em;
-	}
-
-	.affiliation-card__links {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 10px;
-	}
-
-	.affiliation-card__links a {
-		display: inline-flex;
-		align-items: center;
-		padding: 8px 16px;
-		color: var(--color-surface);
-		font-weight: 500;
-		text-decoration: none;
-		background: var(--color-heading);
-		border-radius: 8px;
-		transition: transform 0.2s ease, background 0.2s ease;
-	}
-
-	.affiliation-card__links a:hover {
-		background: var(--color-primary);
-		transform: translateY(-1px);
-	}
-
-	@media (max-width: 960px) {
-		.about-page__layout {
-			grid-template-columns: 1fr;
-		}
-
-		.about-page__content {
-			padding: 28px;
-		}
-	}
-
-	@media (max-width: 600px) {
-		.about-page__content {
-			padding: 24px 20px;
-		}
-	}
-</style>

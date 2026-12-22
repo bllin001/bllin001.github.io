@@ -1,155 +1,240 @@
 ---
-import ContentPage from "../components/ContentPage.astro";
-import PublicationCard from "../components/PublicationCard.astro";
-import Layout from "../layouts/Layout.astro";
-import publicationsCsv from "../data/publications.csv?raw";
-import { preparePublicationPageData } from "../utils/publications";
+import { getCollection } from 'astro:content';
+import type { ImageMetadata } from 'astro';
+import PublicationRow, { type PubMeta } from '../components/PublicationRow.astro';
+import pubMetaJson from '../data/pub-meta.json';
+import Layout from '../layouts/Layout.astro';
+import { CATEGORY_LABELS, CATEGORY_ORDER, type PublicationCategory } from '../utils/bibtex';
+import { SITE } from '../utils/site';
 
-const { yearGroups, typeGroups, typeHeadings } =
-	preparePublicationPageData(publicationsCsv);
+const pubEntries = await getCollection('publications');
+const publications = pubEntries
+	.map((entry) => entry.data)
+	.sort((a, b) => b.sortKey - a.sortKey || a.title.localeCompare(b.title));
+
+const pubMeta = pubMetaJson as Record<string, PubMeta>;
+
+const thumbModules = import.meta.glob<{ default: ImageMetadata }>('../assets/pubs/*.png', {
+	eager: true,
+});
+function getThumb(key: string): ImageMetadata | undefined {
+	return thumbModules[`../assets/pubs/${key}.png`]?.default;
+}
+
+const byType = CATEGORY_ORDER.map((category) => ({
+	key: category,
+	label: CATEGORY_LABELS[category],
+	items: publications.filter((p) => p.category === category),
+})).filter((group) => group.items.length > 0);
+
+const years = [...new Set(publications.map((p) => p.year))].sort((a, b) => b - a);
+const byYear = years.map((year) => ({
+	key: String(year),
+	label: String(year),
+	items: publications.filter((p) => p.year === year),
+}));
 ---
 
 <Layout
-    title="Publications | Brian Llinás"
-    description="Academic publications by Brian Llinás."
+	title={`Publications — ${SITE.name}`}
+	description="Peer-reviewed journal articles, conference papers, preprints, and presentations by Brian Llinás."
 >
-	<ContentPage>
-		<h1 class="sr-only">Publications</h1>
+	<section class="section">
+		<h1 class="page-title">Publications</h1>
+		<p class="section-lead">
+			Peer-reviewed journals and conferences are kept distinct from preprints and non-peer-reviewed presentations. All {publications.length} public entries sync directly from BibTeX; code and replication links stay inline.
+		</p>
 
-		<div
-			class="publication-toggle"
-			role="group"
-			aria-label="Publication grouping"
-		>
-			<button
-				class="publication-toggle__button publication-toggle__button--active"
-				type="button"
-				data-group-button="year"
-				aria-pressed="true"
-			>
-				Group by Year
-			</button>
-			<button
-				class="publication-toggle__button"
-				type="button"
-				data-group-button="type"
-				aria-pressed="false"
-			>
-				Group by Type
-			</button>
+		<div class="pub-toolbar">
+			<div class="toggle-tabs" role="tablist" aria-label="Publication grouping">
+				<button
+					class="toggle-tab"
+					type="button"
+					role="tab"
+					id="tab-type"
+					aria-selected="true"
+					aria-controls="panel-type"
+					tabindex="0"
+				>
+					By Type
+				</button>
+				<button
+					class="toggle-tab"
+					type="button"
+					role="tab"
+					id="tab-year"
+					aria-selected="false"
+					aria-controls="panel-year"
+					tabindex="-1"
+				>
+					By Year
+				</button>
+			</div>
+
+			<search aria-label="Filter publications" class="pub-search-form">
+				<label for="pub-search" class="sr-only">Filter publications by title, author, venue, or year</label>
+				<input
+					id="pub-search"
+					type="search"
+					placeholder="Filter title, author, venue, year…"
+					autocomplete="off"
+				/>
+			</search>
 		</div>
 
-		<div data-group-panel="year">
-			{
-				yearGroups.map(([year, publications]) => (
-					<section>
-						<h2>{year}</h2>
+		<p class="search-status" id="pub-search-status" role="status" aria-live="polite"></p>
 
-						<ol class="publication-list">
-							{publications.map((publication) => (
-								<li>
-									<PublicationCard publication={publication} />
-								</li>
-							))}
-						</ol>
-					</section>
-				))
+		<div id="panel-type" role="tabpanel" aria-labelledby="tab-type">
+			{byType.map((group, groupIdx) => (
+				<div class="tax-group" data-tax-group>
+					<h2 class="tax-heading">
+						<span>{group.label}</span>
+						<span class="tax-count" data-group-count>{group.items.length}</span>
+					</h2>
+					<ol class="pub-list" role="list">
+						{group.items.map((entry, itemIdx) => (
+							<PublicationRow
+								entry={entry}
+								meta={pubMeta[entry.id]}
+								thumb={getThumb(entry.id)}
+								showThumb={Boolean(getThumb(entry.id)) && entry.category !== 'presentation'}
+								eager={groupIdx === 0 && itemIdx < 2}
+								priority={groupIdx === 0 && itemIdx === 0}
+							/>
+						))}
+					</ol>
+				</div>
+			))}
+		</div>
+
+		<div id="panel-year" role="tabpanel" aria-labelledby="tab-year" hidden>
+			{byYear.map((group) => (
+				<div class="tax-group" data-tax-group>
+					<h2 class="tax-heading">
+						<span>{group.label}</span>
+						<span class="tax-count" data-group-count>{group.items.length}</span>
+					</h2>
+					<ol class="pub-list" role="list">
+						{group.items.map((entry) => (
+							<PublicationRow
+								entry={entry}
+								meta={pubMeta[entry.id]}
+								thumb={getThumb(entry.id)}
+								showThumb={Boolean(getThumb(entry.id)) && entry.category !== 'presentation'}
+								showBadge={true}
+							/>
+						))}
+					</ol>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<script>
+		import { normalizeForSearch } from '../utils/bibtex';
+
+		const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+		const panels: Record<string, HTMLElement | null> = {
+			'tab-type': document.getElementById('panel-type'),
+			'tab-year': document.getElementById('panel-year'),
+		};
+
+		function selectTab(targetTab: HTMLButtonElement, moveFocus = false) {
+			for (const tab of tabs) {
+				const active = tab === targetTab;
+				tab.setAttribute('aria-selected', String(active));
+				tab.setAttribute('tabindex', active ? '0' : '-1');
+				const panel = panels[tab.id];
+				if (!panel) continue;
+				if (active) {
+					panel.removeAttribute('hidden');
+				} else {
+					panel.setAttribute('hidden', '');
+				}
 			}
-		</div>
+			if (moveFocus) targetTab.focus();
+			filterPublications();
+		}
 
-		<div data-group-panel="type" hidden>
-			{
-				typeGroups.map(([type, publications]) => (
-					<section>
-						<h2>{typeHeadings[type] || type}</h2>
-
-						<ol class="publication-list">
-							{publications.map((publication) => (
-								<li>
-									<PublicationCard publication={publication} />
-								</li>
-							))}
-						</ol>
-					</section>
-				))
-			}
-		</div>
-	</ContentPage>
-</Layout>
-
-<script>
-	const buttons = document.querySelectorAll<HTMLButtonElement>(
-		"[data-group-button]",
-	);
-	const panels = document.querySelectorAll<HTMLElement>("[data-group-panel]");
-
-	buttons.forEach((button) => {
-		button.addEventListener("click", () => {
-			const selectedGroup = button.dataset.groupButton;
-
-			buttons.forEach((currentButton) => {
-				const isActive =
-					currentButton.dataset.groupButton === selectedGroup;
-
-				currentButton.classList.toggle(
-					"publication-toggle__button--active",
-					isActive,
-				);
-				currentButton.setAttribute("aria-pressed", String(isActive));
-			});
-
-			panels.forEach((panel) => {
-				panel.hidden = panel.dataset.groupPanel !== selectedGroup;
+		tabs.forEach((tab, index) => {
+			tab.addEventListener('click', () => selectTab(tab));
+			tab.addEventListener('keydown', (event) => {
+				let nextIndex = -1;
+				if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+				else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+				else if (event.key === 'Home') nextIndex = 0;
+				else if (event.key === 'End') nextIndex = tabs.length - 1;
+				if (nextIndex !== -1) {
+					event.preventDefault();
+					selectTab(tabs[nextIndex], true);
+				}
 			});
 		});
-	});
-</script>
 
-<style>
-	.sr-only {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		padding: 0;
-		margin: -1px;
-		overflow: hidden;
-		clip: rect(0, 0, 0, 0);
-		white-space: nowrap;
-		border: 0;
-	}
+		// Accent-, dash-, and apostrophe-insensitive filtering across both panels + live count announcement
+		const searchInput = document.getElementById('pub-search') as HTMLInputElement | null;
+		const statusEl = document.getElementById('pub-search-status');
 
-	.publication-toggle {
-		margin: 24px 0 16px;
-		text-align: center;
-	}
+		function filterPublications() {
+			const query = normalizeForSearch(searchInput?.value ?? '');
+			let activePanelVisible = 0;
 
-	.publication-toggle__button {
-		padding: 10px 28px;
-		font: inherit;
-		font-weight: 600;
-		color: #22364a;
-		background: var(--color-surface);
-		border: 1px solid #d0d9e4;
-		border-radius: 999px;
-		cursor: pointer;
-		transition: all 0.2s ease;
-	}
+			for (const panel of Object.values(panels)) {
+				if (!panel) continue;
+				const isActive = !panel.hasAttribute('hidden');
+				for (const group of panel.querySelectorAll<HTMLElement>('[data-tax-group]')) {
+					let groupVisible = 0;
+					for (const item of group.querySelectorAll<HTMLElement>('[data-pub-item]')) {
+						const haystack = item.dataset.search ?? '';
+						const match = !query || haystack.includes(query);
+						item.hidden = !match;
+						if (match) groupVisible++;
+					}
+					group.hidden = groupVisible === 0;
+					const countEl = group.querySelector<HTMLElement>('[data-group-count]');
+					if (countEl) countEl.textContent = String(groupVisible);
+					if (isActive) activePanelVisible += groupVisible;
+				}
+			}
 
-	.publication-toggle__button + .publication-toggle__button {
-		margin-left: 12px;
-	}
+			if (statusEl) {
+				if (!query) {
+					statusEl.textContent = '';
+				} else {
+					statusEl.textContent =
+						activePanelVisible === 0
+							? `No publications match “${searchInput?.value.trim()}”.`
+							: `Showing ${activePanelVisible} matching publication${activePanelVisible === 1 ? '' : 's'}.`;
+				}
+			}
+		}
 
-	.publication-toggle__button--active {
-		color: var(--color-surface);
-		background: #22364a;
-		box-shadow: 0 12px 24px rgba(34, 54, 74, 0.25);
-	}
+		searchInput?.addEventListener('input', filterPublications);
 
-	.publication-list {
-		display: grid;
-		padding: 0;
-		margin: 0;
-		list-style: none;
-		gap: 20px;
-	}
-</style>
+		// Copy BibTeX with per-button timer isolation
+		const timers = new WeakMap<HTMLButtonElement, number>();
+		document.querySelectorAll<HTMLButtonElement>('[data-copy-bib]').forEach((btn) => {
+			btn.addEventListener('click', async () => {
+				const text = btn.dataset.copyBib ?? '';
+				const status = btn.parentElement?.querySelector<HTMLElement>('.copy-status');
+				const prev = timers.get(btn);
+				if (prev) window.clearTimeout(prev);
+
+				try {
+					await navigator.clipboard.writeText(text);
+					btn.textContent = 'Copied';
+					if (status) status.textContent = 'BibTeX copied to clipboard.';
+				} catch {
+					btn.textContent = 'Copy failed';
+					if (status) status.textContent = 'Select the citation block above to copy manually.';
+				}
+
+				const id = window.setTimeout(() => {
+					btn.textContent = 'Copy BibTeX';
+					if (status) status.textContent = '';
+				}, 2200);
+				timers.set(btn, id);
+			});
+		});
+	</script>
+</Layout>

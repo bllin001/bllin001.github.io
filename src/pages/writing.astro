@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import WritingCard from '../components/WritingCard.astro';
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../utils/site';
+
+const posts = (await getCollection('writing')).sort((a, b) =>
+	b.data.date.localeCompare(a.data.date),
+);
+---
+
+<Layout
+	title={`Writing & Outreach — ${SITE.name}`}
+	description="Technical blog posts, conference trip reports, and outreach essays by Brian Llinás."
+>
+	<section class="section">
+		<h1 class="page-title">Writing &amp; Outreach</h1>
+		<p class="section-lead">
+			Technical notes, trip reports, and outreach essays &mdash; kept separate from peer-reviewed publications on{' '}
+			<a href="/publications">Publications</a>.
+		</p>
+
+		<ul class="writing-full" role="list">
+			{posts.map((entry, idx) => (
+				<li>
+					<WritingCard entry={entry} eager={idx === 0} />
+				</li>
+			))}
+		</ul>
+	</section>
+</Layout>

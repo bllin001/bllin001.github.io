@@ -1,150 +1,143 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import { getCollection } from 'astro:content';
+import cvData from '../data/cv.json';
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../utils/site';
 
-const cvPath = "/CV_EN_Brian_Llinas.pdf";
+const teaching = await getCollection('teaching');
+const service = await getCollection('service');
+const GRANT_ORDER = [
+	'nsf-2200590',
+	'minerva-301059-010',
+	'grow-ms-p116s210003',
+	'minerva-n000141912624',
+];
+const grants = (await getCollection('grants')).sort((a, b) => {
+	const ia = GRANT_ORDER.indexOf(a.data.id);
+	const ib = GRANT_ORDER.indexOf(b.data.id);
+	return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+});
+const publications = await getCollection('publications');
 ---
 
 <Layout
-	title="Curriculum Vitae | Brian Llinás"
-	description="Curriculum vitae of Brian Llinás, Ph.D. student and computer science researcher."
+	title={`Curriculum Vitae — ${SITE.name}`}
+	description="Academic curriculum vitae summary of Brian Llinás, Ph.D. student in Computer Science at Old Dominion University."
 >
-	<div class="cv-page">
-		<div class="cv-page__container">
-			<section class="cv-page__header">
-				<div>
-					<h1 id="cv-title">Curriculum Vitae</h1>
-					<p class="cv-page__subtitle">
-						Review the embedded CV or download a copy for offline
-						reference.
-					</p>
-				</div>
-
-				<a
-					class="button-link button-link--primary"
-					href={cvPath}
-					download
-				>
-					Download PDF
-				</a>
-			</section>
-
-			<section class="cv-page__viewer" aria-labelledby="cv-title">
-				<div class="cv-page__frame">
-					<object
-						data={cvPath}
-						type="application/pdf"
-						class="cv-page__embed"
-					>
-						<p>
-							Your browser doesn't support inline PDFs.
-							<a
-								href={cvPath}
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								Open the CV in a new tab.
-							</a>
-						</p>
-					</object>
-				</div>
-
-				<p class="cv-page__note">
-					Need a separate window?
-					<a
-						href={cvPath}
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						Open the CV as a standalone PDF
-					</a>.
-				</p>
-			</section>
-		</div>
+	<div class="cv-header">
+		<h1 class="page-title">Curriculum Vitae</h1>
+		<a class="cv-dl" href="/CV_EN_Brian_Llinas.pdf" target="_blank" rel="noopener noreferrer">
+			Download PDF &darr;
+		</a>
 	</div>
+
+	<section class="section">
+		<div class="section-head">
+			<h2>Education</h2>
+		</div>
+		{cvData.education.map((edu) => (
+			<div class="cv-entry">
+				<span class="meta-year">{edu.period}</span>
+				<div>
+					<strong>{edu.degree}</strong>, {edu.institution}
+					<div class="cv-sub">{edu.detail}</div>
+				</div>
+			</div>
+		))}
+	</section>
+
+	<section class="section">
+		<div class="section-head">
+			<h2>Research Experience</h2>
+		</div>
+		{cvData.experience.map((exp) => (
+			<div class="cv-entry">
+				<span class="meta-year">{exp.period}</span>
+				<div>
+					<strong>{exp.role}</strong>, {exp.org}
+					<div class="cv-sub">{exp.detail}</div>
+				</div>
+			</div>
+		))}
+	</section>
+
+	<section class="section">
+		<div class="section-head">
+			<h2>Research Assistantships on Funded Grants</h2>
+		</div>
+		<p class="section-lead">
+			Listed explicitly with my <strong>Research Assistant</strong> role and full PI/Co-PI attribution.
+		</p>
+		{grants.map(({ data }) => (
+			<div class="cv-entry">
+				<span class="meta-year">{data.period}</span>
+				<div>
+					<strong>{data.agency} {data.award}</strong> &mdash; {data.title}
+					<div class="cv-sub">
+						Role: {data.role} &middot; Total award: {data.amount} &middot; {data.attribution}
+					</div>
+				</div>
+			</div>
+		))}
+	</section>
+
+	<section class="section">
+		<div class="section-head">
+			<h2>Teaching</h2>
+		</div>
+		{teaching.map(({ data }) => (
+			<div class="cv-entry">
+				<span class="meta-year">{data.period}</span>
+				<div>
+					<strong>{data.institution}</strong> &mdash; {data.role} ({data.department})
+					<div class="cv-sub">{data.courses.join('; ')}</div>
+				</div>
+			</div>
+		))}
+	</section>
+
+	<section class="section">
+		<div class="section-head">
+			<h2>Academic Service</h2>
+		</div>
+		{service.map(({ data }) => (
+			<div class="cv-entry">
+				<span class="meta-year">{data.period}</span>
+				<div>
+					<strong>{data.role}</strong>, <em>{data.venue}</em> ({data.publisher})
+					<div class="cv-sub">{data.detail}</div>
+				</div>
+			</div>
+		))}
+	</section>
+
+	<section class="section">
+		<div class="section-head">
+			<h2>Honors &amp; Awards</h2>
+		</div>
+		{cvData.honors.map((honor) => (
+			<div class="cv-entry">
+				<span class="meta-year">{honor.period}</span>
+				<div>
+					<strong>{honor.title}</strong>, {honor.org}
+				</div>
+			</div>
+		))}
+	</section>
+
+	<section class="section">
+		<div class="section-head">
+			<h2>Technical Skills</h2>
+		</div>
+		{cvData.skills.map((skill) => (
+			<div class="cv-entry">
+				<span class="meta-year">{skill.label}</span>
+				<div>{skill.items}</div>
+			</div>
+		))}
+	</section>
+
+	<p class="cv-note">
+		See <a href="/publications">Publications ({publications.length})</a> for the full bibliography with DOI links and BibTeX, and <a href="/writing">Writing</a> for blog posts and outreach. The downloadable PDF omits personal phone contact details and unpublished target venues.
+	</p>
 </Layout>
-
-<style>
-	.cv-page {
-		padding: 48px 16px 72px;
-		background: var(--color-background);
-	}
-
-	.cv-page__container {
-		display: flex;
-		flex-direction: column;
-		max-width: 1100px;
-		margin: 0 auto;
-		gap: 28px;
-	}
-
-	.cv-page__header {
-		display: flex;
-		align-items: flex-start;
-		justify-content: space-between;
-		padding: 28px 32px;
-		background: var(--color-surface);
-		border: 1px solid rgba(23, 68, 107, 0.08);
-		border-radius: 20px;
-		box-shadow: 0 16px 40px rgba(23, 68, 107, 0.12);
-		gap: 20px;
-	}
-
-	.cv-page__header h1 {
-		margin: 0 0 8px;
-		color: var(--color-text-strong);
-	}
-
-	.cv-page__subtitle {
-		margin: 0;
-		color: var(--color-text-muted);
-		line-height: 1.6;
-	}
-
-	.cv-page__viewer {
-		display: flex;
-		flex-direction: column;
-		gap: 16px;
-	}
-
-	.cv-page__frame {
-		overflow: hidden;
-		background: var(--color-surface);
-		border: 1px solid rgba(23, 68, 107, 0.08);
-		border-radius: 20px;
-		box-shadow: 0 18px 42px rgba(23, 68, 107, 0.1);
-	}
-
-	.cv-page__embed {
-		display: block;
-		width: 100%;
-		height: 78vh;
-		border: none;
-	}
-
-	.cv-page__note {
-		margin: 0;
-		color: var(--color-text-muted);
-		font-size: 0.95em;
-	}
-
-	.cv-page__note a {
-		color: var(--color-primary);
-		font-weight: 600;
-	}
-
-	.cv-page__note a:hover {
-		text-decoration: underline;
-	}
-
-	@media (max-width: 768px) {
-		.cv-page__header {
-			flex-direction: column;
-			align-items: stretch;
-			padding: 24px;
-		}
-
-		.cv-page__embed {
-			height: 70vh;
-		}
-	}
-</style>
