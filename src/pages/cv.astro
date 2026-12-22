@@ -76,9 +76,6 @@ const publications = await getCollection('publications');
 		<div class="section-head">
 			<h2>Research Assistantships on Funded Grants</h2>
 		</div>
-		<p class="section-lead">
-			Listed explicitly with my <strong>Research Assistant</strong> role and full PI/Co-PI attribution.
-		</p>
 		{grants.map(({ data }) => (
 			<div class="cv-entry">
 				<span class="meta-year">{data.period}</span>
@@ -218,6 +215,6 @@ const publications = await getCollection('publications');
 	</section>
 
 	<p class="cv-note">
-		See <a href="/publications">Publications ({publications.length})</a> for the full bibliography with DOI links and BibTeX, and <a href="/writing">Writing</a> for blog posts and outreach. The downloadable PDF omits personal phone contact details and unpublished target venues.
+		See <a href="/publications">Publications ({publications.length})</a> for the full bibliography with DOI links and BibTeX, and <a href="/writing">Writing</a> for blog posts and outreach.
 	</p>
 </Layout>

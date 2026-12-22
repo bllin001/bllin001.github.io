@@ -360,7 +360,7 @@
 	}
 
 	.page-title {
-		margin: 0 0 0.45rem;
+		margin: 0 0 1.5rem;
 		font-size: clamp(1.65rem, 1.4rem + 0.8vw, 2.05rem);
 	}
 

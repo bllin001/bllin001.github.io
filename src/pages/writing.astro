@@ -15,9 +15,6 @@ const posts = (await getCollection('writing')).sort((a, b) =>
 >
 	<section class="section">
 		<h1 class="page-title">Writing &amp; Outreach</h1>
-		<p class="section-lead">
-			Technical notes, conference trip reports, and outreach essays.
-		</p>
 
 		<ul class="writing-full" role="list">
 			{posts.map((entry, idx) => (
