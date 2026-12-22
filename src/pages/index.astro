@@ -52,8 +52,8 @@ const featuredPubs = publications.filter(
 	(pub) => pubMeta[pub.id]?.featured && (pub.category === 'journal' || pub.category === 'conference'),
 );
 
-// Auto-merge Recent strip from publications.bib + milestones.yaml.
-// Uses short newsLabel phrases and groups consecutive same-year, same-journal articles.
+// Auto-merge Recent strip from publications.bib + milestones.yaml + talks.yaml.
+// Each item stays individual with its own Month Year label (no multi-month collapsing).
 interface RecentLink {
 	text: string;
 	href: string;
@@ -77,63 +77,26 @@ function toDaySortKey(isoDate: string): number {
 }
 
 const recentPubs = publications.filter((p) => p.category !== 'presentation');
-const pubBeats: RecentBeat[] = [];
-for (let i = 0; i < recentPubs.length; i++) {
-	const p = recentPubs[i];
-	const next = recentPubs[i + 1];
+const pubBeats: RecentBeat[] = recentPubs.map((p) => {
 	const label = pubMeta[p.id]?.newsLabel ?? p.title;
 	const href = p.doi ? `https://doi.org/${p.doi}` : p.url;
-
-	if (
-		p.category === 'journal' &&
-		next?.category === 'journal' &&
-		next.year === p.year &&
-		next.venueShort === p.venueShort
-	) {
-		const older = toDaySortKey(p.isoDate) <= toDaySortKey(next.isoDate) ? p : next;
-		const newer = toDaySortKey(p.isoDate) <= toDaySortKey(next.isoDate) ? next : p;
-		const dateLabel =
-			older.monthLabel && newer.monthLabel && older.monthLabel !== newer.monthLabel
-				? `${older.monthLabel}–${newer.monthLabel} ${p.year}`
-				: p.dateLabel || String(p.year);
-		pubBeats.push({
-			isoDate: newer.isoDate,
-			dateLabel,
-			sortKey: toDaySortKey(newer.isoDate),
-			kind: 'journal',
-			prefix: 'Published two articles in ',
-			venueItalic: p.venueShort,
-			afterVenue: ': ',
-			links: [
-				{
-					text: pubMeta[older.id]?.newsLabel ?? older.title,
-					href: older.doi ? `https://doi.org/${older.doi}` : older.url,
-				},
-				{
-					text: pubMeta[newer.id]?.newsLabel ?? newer.title,
-					href: newer.doi ? `https://doi.org/${newer.doi}` : newer.url,
-				},
-			],
-			suffix: '.',
-		});
-		i++;
-		continue;
-	}
+	const dateLabel = p.monthLabel ? `${p.monthLabel} ${p.year}` : p.dateLabel || String(p.year);
 
 	if (p.category === 'preprint') {
-		pubBeats.push({
+		return {
 			isoDate: p.isoDate,
-			dateLabel: p.dateLabel || String(p.year),
+			dateLabel,
 			sortKey: toDaySortKey(p.isoDate),
 			kind: p.category,
 			prefix: 'Posted arXiv preprint on ',
 			links: [{ text: label, href }],
 			suffix: '.',
-		});
-	} else if (p.category === 'journal') {
-		pubBeats.push({
+		};
+	}
+	if (p.category === 'journal') {
+		return {
 			isoDate: p.isoDate,
-			dateLabel: p.dateLabel || String(p.year),
+			dateLabel,
 			sortKey: toDaySortKey(p.isoDate),
 			kind: p.category,
 			prefix: 'Published in ',
@@ -141,24 +104,23 @@ for (let i = 0; i < recentPubs.length; i++) {
 			afterVenue: ': ',
 			links: [{ text: label, href }],
 			suffix: '.',
-		});
-	} else {
-		const shortVenue = p.venueShort.includes('WSC')
-			? `WSC ${p.year}`
-			: p.venueShort.includes('SBP-BRiMS')
-				? `SBP-BRiMS ${p.year}`
-				: p.venueShort;
-		pubBeats.push({
-			isoDate: p.isoDate,
-			dateLabel: p.dateLabel || String(p.year),
-			sortKey: toDaySortKey(p.isoDate),
-			kind: p.category,
-			prefix: 'Presented ',
-			links: [{ text: label, href }],
-			suffix: ` at ${shortVenue}.`,
-		});
+		};
 	}
-}
+	const shortVenue = p.venueShort.includes('WSC')
+		? `WSC ${p.year}`
+		: p.venueShort.includes('SBP-BRiMS')
+			? `SBP-BRiMS ${p.year}`
+			: p.venueShort;
+	return {
+		isoDate: p.isoDate,
+		dateLabel,
+		sortKey: toDaySortKey(p.isoDate),
+		kind: p.category,
+		prefix: 'Presented ',
+		links: [{ text: label, href }],
+		suffix: ` at ${shortVenue}.`,
+	};
+});
 
 const milestoneBeats: RecentBeat[] = milestones.map(({ data }) => {
 	const hasMatch = Boolean(data.linkText && data.text.includes(data.linkText) && data.url);
