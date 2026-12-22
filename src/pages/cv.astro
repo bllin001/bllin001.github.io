@@ -147,7 +147,10 @@ const publications = await getCollection('publications');
 						<a href={sw.url} target="_blank" rel="noopener noreferrer">
 							<strong>{sw.name}</strong>
 						</a>{' '}
-						&mdash; {sw.registry} &middot; DOI: {sw.doi}
+						&mdash; {sw.registry} &middot;{' '}
+						<a href={`https://doi.org/${sw.doi}`} target="_blank" rel="noopener noreferrer">
+							DOI: {sw.doi}
+						</a>
 						<div class="cv-sub">{sw.detail}</div>
 					</div>
 				</div>
@@ -167,6 +170,30 @@ const publications = await getCollection('publications');
 						<strong>{data.title}</strong>, {data.event}
 						{data.location && ` (${data.location})`}
 						{data.note && <div class="cv-sub">{data.note}</div>}
+						{(data.slides || data.video || data.blog || data.url) && (
+							<div class="pub-links">
+								{data.slides && (
+									<a href={data.slides} target="_blank" rel="noopener noreferrer" aria-label={`Slides for ${data.title}`}>
+										Slides
+									</a>
+								)}
+								{data.video && (
+									<a href={data.video} target="_blank" rel="noopener noreferrer" aria-label={`Video for ${data.title}`}>
+										Video
+									</a>
+								)}
+								{data.blog && (
+									<a href={data.blog} target="_blank" rel="noopener noreferrer" aria-label={`Blog recap for ${data.title}`}>
+										Blog
+									</a>
+								)}
+								{data.url && (
+									<a href={data.url} target="_blank" rel="noopener noreferrer" aria-label={`Event page for ${data.title}`}>
+										Event
+									</a>
+								)}
+							</div>
+						)}
 					</div>
 				</div>
 			))}
