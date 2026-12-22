@@ -151,7 +151,7 @@ const byYear = years.map((year) => ({
 										<em>{data.event}</em>
 										{data.location && `, ${data.location}`} &middot;{' '}
 										<time datetime={data.date}>{data.dateLabel}</time>
-										<span class="venue-kind">{data.kind}</span>
+										<span class="venue-kind">{data.kind.charAt(0).toUpperCase() + data.kind.slice(1)}</span>
 									</div>
 									{data.note && <p class="pub-note">{data.note}</p>}
 									{(data.slides || data.video || data.blog || data.url) && (
