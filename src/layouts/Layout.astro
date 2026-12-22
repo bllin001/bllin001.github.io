@@ -17,6 +17,7 @@ interface Props {
 const { title, description = SITE.description, isHome = false } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, SITE.url);
 const ogImageUrl = new URL('/og-card.png', SITE.url);
+const personImageUrl = new URL('/profile-photo.jpg', SITE.url);
 const personJsonLd = isHome
 	? JSON.stringify({
 			'@context': 'https://schema.org',
@@ -35,7 +36,7 @@ const personJsonLd = isHome
 			},
 			url: SITE.url,
 			email: `mailto:${SITE.email}`,
-			image: ogImageUrl.href,
+			image: personImageUrl.href,
 			description: SITE.description,
 			sameAs: SITE.profiles.map((p) => p.href),
 		})
