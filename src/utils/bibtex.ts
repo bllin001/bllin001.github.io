@@ -125,8 +125,9 @@ export function normalizeForSearch(input: string): string {
 	return input
 		.normalize('NFD')
 		.replace(/\p{Diacritic}/gu, '')
-		.replace(/[\u2010-\u2015\u2212]/g, '-')
+		.replace(/[\u2010-\u2015\u2212-]/g, ' ')
 		.replace(/[\u2018\u2019]/g, "'")
+		.replace(/\s+/g, ' ')
 		.toLowerCase()
 		.trim();
 }

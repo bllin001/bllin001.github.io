@@ -51,26 +51,29 @@ const hasThumb = Boolean(showThumb && thumb);
 const hasAdaptiveThumb = Boolean(hasThumb && thumbDark);
 const doiUrl = entry.doi ? `https://doi.org/${entry.doi}` : '';
 const arxivUrl = entry.eprint ? `https://arxiv.org/abs/${entry.eprint}` : '';
-const titleUrl = doiUrl || arxivUrl || entry.url || '';
+const titleUrl = doiUrl || arxivUrl || entry.url || meta.slides || meta.blog || meta.code || '';
 const titleIsExternal = /^https?:\/\//.test(titleUrl);
 
-function formatVenueLine(): string {
+function formatVenueText(): { main: string; year: string } {
 	if (entry.category === 'journal') {
 		const issue = entry.number ? `(${entry.number})` : '';
 		const pages = entry.pages ? `, ${entry.pages}` : '';
-		return `${entry.volume}${issue}${pages}, ${entry.year}`;
+		return { main: `${entry.volume}${issue}${pages},`, year: String(entry.year) };
 	}
 	if (entry.category === 'conference') {
 		const pub = entry.publisher ? `, ${entry.publisher}` : '';
 		const pages = entry.pages ? `, pp. ${entry.pages}` : '';
-		return `${pub}${pages}, ${entry.year}`;
+		return { main: `${pub}${pages},`, year: String(entry.year) };
 	}
 	if (entry.category === 'preprint') {
-		return entry.monthLabel ? `, ${entry.monthLabel} ${entry.year}` : `, ${entry.year}`;
+		return entry.monthLabel
+			? { main: ',', year: `${entry.monthLabel} ${entry.year}` }
+			: { main: ',', year: String(entry.year) };
 	}
 	const pub = entry.publisher ? `, ${entry.publisher}` : '';
-	return `${pub}, ${entry.year}`;
+	return { main: `${pub},`, year: String(entry.year) };
 }
+const venueParts = formatVenueText();
 
 const searchBlob = normalizeForSearch(
 	[
@@ -105,8 +108,8 @@ const searchBlob = normalizeForSearch(
 						alt={meta.thumbAlt ?? `Figure from ${entry.title}`}
 						width={336}
 						height={210}
-						widths={[220, 336, 520]}
-						sizes="(max-width: 46em) 16rem, 10.5rem"
+						widths={[220, 336, 520, 720]}
+						sizes="(max-width: 42em) min(92vw, 22rem), 10.5rem"
 						loading={eager ? 'eager' : 'lazy'}
 						fetchpriority={priority ? 'high' : undefined}
 					/>
@@ -116,8 +119,8 @@ const searchBlob = normalizeForSearch(
 						alt={meta.thumbAlt ?? `Figure from ${entry.title}`}
 						width={336}
 						height={210}
-						widths={[220, 336, 520]}
-						sizes="(max-width: 46em) 16rem, 10.5rem"
+						widths={[220, 336, 520, 720]}
+						sizes="(max-width: 42em) min(92vw, 22rem), 10.5rem"
 						loading={eager ? 'eager' : 'lazy'}
 						fetchpriority={priority ? 'high' : undefined}
 					/>
@@ -128,8 +131,8 @@ const searchBlob = normalizeForSearch(
 					alt={meta.thumbAlt ?? `Figure from ${entry.title}`}
 					width={336}
 					height={210}
-					widths={[220, 336, 520]}
-					sizes="(max-width: 46em) 16rem, 10.5rem"
+					widths={[220, 336, 520, 720]}
+					sizes="(max-width: 42em) min(92vw, 22rem), 10.5rem"
 					loading={eager ? 'eager' : 'lazy'}
 					fetchpriority={priority ? 'high' : undefined}
 				/>
@@ -164,14 +167,20 @@ const searchBlob = normalizeForSearch(
 		<div class="pub-venue">
 			{entry.category === 'journal' ? (
 				<>
-					<em>{entry.venueShort}</em> {formatVenueLine()}
+					<em>{entry.venueShort}</em> {venueParts.main}
 				</>
 			) : (
 				<>
-					<em>{entry.venueShort}</em>{formatVenueLine()}
+					<em>{entry.venueShort}</em>{venueParts.main}
 				</>
+			)}{' '}
+			{showBadge ? (
+				<span class="pub-venue-tail">
+					{venueParts.year}<span class="venue-kind">{CATEGORY_BADGES[entry.category]}</span>
+				</span>
+			) : (
+				venueParts.year
 			)}
-			{showBadge && <span class="venue-kind">{CATEGORY_BADGES[entry.category]}</span>}
 		</div>
 
 		{meta.note && <p class="pub-note">{meta.note}</p>}

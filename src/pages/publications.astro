@@ -303,8 +303,17 @@ const publicationsJsonLd = {
 						const talkThumb = getTalkThumb(data.id);
 						const talkThumbDark = getTalkThumbDark(data.id);
 						const hasAdaptiveTalkThumb = Boolean(talkThumb && talkThumbDark);
+						const talkTitleUrl = data.slides || data.blog || data.url || data.video || '';
 						const searchBlob = normalizeForSearch(
-							[data.title, data.event, data.location, data.dateLabel, data.kind]
+							[
+								SITE.name,
+								data.title,
+								data.event,
+								data.location,
+								data.dateLabel,
+								data.kind,
+								data.note,
+							]
 								.filter(Boolean)
 								.join(' '),
 						);
@@ -324,8 +333,8 @@ const publicationsJsonLd = {
 													alt={data.thumbAlt ?? `Slide figure from ${data.title}`}
 													width={336}
 													height={210}
-													widths={[220, 336, 520]}
-													sizes="(max-width: 46em) 16rem, 10.5rem"
+													widths={[220, 336, 520, 720]}
+													sizes="(max-width: 42em) min(92vw, 22rem), 10.5rem"
 													loading="lazy"
 												/>
 												<Image
@@ -334,8 +343,8 @@ const publicationsJsonLd = {
 													alt={data.thumbAlt ?? `Slide figure from ${data.title}`}
 													width={336}
 													height={210}
-													widths={[220, 336, 520]}
-													sizes="(max-width: 46em) 16rem, 10.5rem"
+													widths={[220, 336, 520, 720]}
+													sizes="(max-width: 42em) min(92vw, 22rem), 10.5rem"
 													loading="lazy"
 												/>
 											</>
@@ -345,20 +354,29 @@ const publicationsJsonLd = {
 												alt={data.thumbAlt ?? `Slide figure from ${data.title}`}
 												width={336}
 												height={210}
-												widths={[220, 336, 520]}
-												sizes="(max-width: 46em) 16rem, 10.5rem"
+												widths={[220, 336, 520, 720]}
+												sizes="(max-width: 42em) min(92vw, 22rem), 10.5rem"
 												loading="lazy"
 											/>
 										)}
 									</div>
 								)}
 								<div>
-									<div class="pub-title">{data.title}</div>
+									<div class="pub-title">
+										{talkTitleUrl ? (
+											<a href={talkTitleUrl} target="_blank" rel="noopener noreferrer">
+												{data.title}
+											</a>
+										) : (
+											data.title
+										)}
+									</div>
 									<div class="pub-venue">
 										<em>{data.event}</em>
 										{data.location && `, ${data.location}`} &middot;{' '}
-										<time datetime={data.date}>{data.dateLabel}</time>
-										<span class="venue-kind">{data.kind.charAt(0).toUpperCase() + data.kind.slice(1)}</span>
+										<span class="pub-venue-tail">
+											<time datetime={data.date}>{data.dateLabel}</time><span class="venue-kind">{data.kind.charAt(0).toUpperCase() + data.kind.slice(1)}</span>
+										</span>
 									</div>
 									{data.note && <p class="pub-note">{data.note}</p>}
 									{(data.slides || data.video || data.blog || data.url) && (

@@ -46,7 +46,7 @@
 			"registry": "CRAN · R package · MIT License",
 			"doi": "10.32614/CRAN.package.RIFanalysis",
 			"url": "https://cran.r-project.org/package=RIFanalysis",
-			"detail": "Humberto J. Llinás M. [aut, cre], Humberto J. Llinás S., Javier A. De la Hoz M., Brian J. Llinás M., José J. Padilla. Implements Relative Importance Factor estimation, comparison, and visualization from Llinas et al. (2026), Mathematics 14(6), 966."
+			"detail": "Humberto J. Llinás M. [aut, cre], Humberto J. Llinás S., Javier A. De la Hoz M., Brian J. Llinás M., Jose J. Padilla. Implements Relative Importance Factor estimation, comparison, and visualization from Llinás et al. (2026), Mathematics 14(6), 966."
 		}
 	],
 	"honors": [

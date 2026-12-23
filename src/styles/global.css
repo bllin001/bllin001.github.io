@@ -513,15 +513,23 @@
 		display: none;
 	}
 
+	.recent-list li > span {
+		text-wrap: pretty;
+	}
+
 	details.recent-more summary::before {
-		content: '▸';
-		font-size: 0.92em;
-		line-height: 1;
-		color: var(--accent);
+		content: '';
+		display: inline-block;
+		inline-size: 0.42em;
+		block-size: 0.42em;
+		margin-inline-end: 0.16em;
+		border-inline-end: 1.75px solid var(--accent);
+		border-block-end: 1.75px solid var(--accent);
+		transform: translateY(-0.04em) rotate(-45deg);
 	}
 
 	details.recent-more[open] summary::before {
-		content: '▾';
+		transform: translateY(-0.14em) rotate(45deg);
 	}
 
 	details.recent-more summary .recent-more-hide {
@@ -728,15 +736,20 @@
 		font-style: italic;
 	}
 
+	.pub-venue-tail {
+		white-space: nowrap;
+	}
+
 	.venue-kind {
 		display: inline-block;
 		margin-inline-start: 0.4rem;
-		padding: 0.04rem 0.42rem;
+		padding: 0.04rem 0.44rem;
 		border: 1px solid var(--rule);
 		border-radius: 3px;
-		font-size: 0.75rem;
+		font-size: 0.78rem;
 		color: var(--muted);
-		vertical-align: 0.05em;
+		vertical-align: 0.04em;
+		white-space: nowrap;
 	}
 
 	.pub-links {
@@ -849,22 +862,23 @@
 	.writing-card > *,
 	.cv-entry > *,
 	.service-row > *,
-	.recent-list li > *,
-	.writing-compact li > * {
+	.recent-list li > * {
 		min-inline-size: 0;
 	}
 
 	details.bib summary::before {
-		content: '▸';
-		font-size: 0.95em;
-		line-height: 1;
+		content: '';
 		display: inline-block;
-		color: var(--accent);
-		text-decoration: none;
+		inline-size: 0.42em;
+		block-size: 0.42em;
+		margin-inline-end: 0.16em;
+		border-inline-end: 1.75px solid var(--accent);
+		border-block-end: 1.75px solid var(--accent);
+		transform: translateY(-0.04em) rotate(-45deg);
 	}
 
 	details.bib[open] summary::before {
-		content: '▾';
+		transform: translateY(-0.14em) rotate(45deg);
 	}
 
 	details.bib[open] {
@@ -926,8 +940,8 @@
 
 	.bib-dialog-title {
 		margin: 0;
-		font-family: var(--font-display);
-		font-size: 1.18rem;
+		font-family: var(--font-serif);
+		font-size: 1.24rem;
 		font-weight: 600;
 		line-height: 1.25;
 		color: var(--ink);
@@ -1045,70 +1059,7 @@
 		line-height: 1.5;
 	}
 
-	/* Recent Writing on Home — shares media-row dimensions with Selected Publications */
-	.writing-compact {
-		margin: 0;
-		padding: 0;
-		list-style: none;
-		display: grid;
-		gap: 0;
-	}
-
-	.writing-compact li {
-		display: grid;
-		grid-template-columns: var(--media-col) minmax(0, 1fr);
-		gap: var(--media-gap-row) var(--media-gap-col);
-		align-items: start;
-		font-size: 0.94rem;
-		padding-block: var(--media-row-space);
-		border-block-end: 1px solid var(--row-rule);
-	}
-
-	.writing-compact li:first-child {
-		padding-block-start: 0.1rem;
-	}
-
-	.writing-compact li:last-child {
-		border-block-end: 0;
-		padding-block-end: 0;
-	}
-
-	.writing-compact li.writing-compact--textonly {
-		grid-template-columns: 1fr;
-	}
-
-	.writing-mini {
-		inline-size: 100%;
-		aspect-ratio: var(--media-aspect);
-		border: 1px solid var(--rule);
-		border-radius: 3px;
-		background: var(--surface);
-		overflow: hidden;
-		display: grid;
-		place-items: center;
-	}
-
-	.writing-mini img {
-		display: block;
-		inline-size: 100%;
-		block-size: 100%;
-		object-fit: cover;
-	}
-
-	.writing-mini img.ink-art,
-	.writing-cover img.ink-art {
-		object-fit: contain;
-		padding: 0.25rem;
-	}
-
-	.writing-title {
-		display: inline-block;
-		font-weight: 600;
-		font-size: 0.99rem;
-		color: var(--ink);
-		line-height: 1.36;
-	}
-
+	/* Shared blog metadata & excerpt styles */
 	.writing-venue {
 		color: var(--muted);
 		font-size: 0.88rem;
@@ -1258,11 +1209,19 @@
 		place-items: center;
 	}
 
+	.writing-cover--art {
+		padding: 0.25rem;
+	}
+
 	.writing-cover img {
 		display: block;
 		inline-size: 100%;
 		block-size: 100%;
 		object-fit: cover;
+	}
+
+	.writing-cover img.ink-art {
+		object-fit: contain;
 	}
 
 	.writing-card:has(.pub-title a:hover) .writing-cover,
@@ -1272,7 +1231,6 @@
 
 	/* Explicit paired light/dark transparent figures & ink illustrations (specificity beats container img rules) */
 	.focus-art img.ink-dark,
-	.writing-mini img.ink-dark,
 	.writing-cover img.ink-dark,
 	.pub-thumb img.ink-dark,
 	.essay-figure img.ink-dark {
@@ -1280,14 +1238,12 @@
 	}
 
 	:root:has(> head > meta[name='color-scheme'][content='dark']) .focus-art img.ink-light,
-	:root:has(> head > meta[name='color-scheme'][content='dark']) .writing-mini img.ink-light,
 	:root:has(> head > meta[name='color-scheme'][content='dark']) .writing-cover img.ink-light,
 	:root:has(> head > meta[name='color-scheme'][content='dark']) .pub-thumb img.ink-light,
 	:root:has(> head > meta[name='color-scheme'][content='dark']) .essay-figure img.ink-light {
 		display: none;
 	}
 	:root:has(> head > meta[name='color-scheme'][content='dark']) .focus-art img.ink-dark,
-	:root:has(> head > meta[name='color-scheme'][content='dark']) .writing-mini img.ink-dark,
 	:root:has(> head > meta[name='color-scheme'][content='dark']) .writing-cover img.ink-dark,
 	:root:has(> head > meta[name='color-scheme'][content='dark']) .pub-thumb img.ink-dark,
 	:root:has(> head > meta[name='color-scheme'][content='dark']) .essay-figure img.ink-dark {
@@ -1296,14 +1252,12 @@
 
 	@media (prefers-color-scheme: dark) {
 		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .focus-art img.ink-light,
-		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .writing-mini img.ink-light,
 		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .writing-cover img.ink-light,
 		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .pub-thumb img.ink-light,
 		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .essay-figure img.ink-light {
 			display: none;
 		}
 		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .focus-art img.ink-dark,
-		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .writing-mini img.ink-dark,
 		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .writing-cover img.ink-dark,
 		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .pub-thumb img.ink-dark,
 		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .essay-figure img.ink-dark {
@@ -1313,7 +1267,6 @@
 
 	@media (forced-colors: active) {
 		.focus-art,
-		.writing-mini--art,
 		.writing-cover--art,
 		.pub-thumb--adaptive,
 		.essay-figure:has(.ink-art) {
@@ -1325,14 +1278,12 @@
 			color: #1f2429;
 		}
 		.focus-art img.ink-light,
-		.writing-mini img.ink-light,
 		.writing-cover img.ink-light,
 		.pub-thumb img.ink-light,
 		.essay-figure img.ink-light {
 			display: block !important;
 		}
 		.focus-art img.ink-dark,
-		.writing-mini img.ink-dark,
 		.writing-cover img.ink-dark,
 		.pub-thumb img.ink-dark,
 		.essay-figure img.ink-dark {
@@ -1541,7 +1492,7 @@
 		align-items: center;
 		min-block-size: 24px;
 		color: var(--muted);
-		text-decoration-color: var(--rule);
+		text-decoration-color: color-mix(in oklab, var(--muted) 60%, transparent);
 	}
 
 	.footer-credit a:hover {
@@ -1618,7 +1569,6 @@
 		.focus-list,
 		.pub-row,
 		.service-row,
-		.writing-compact li,
 		.writing-card,
 		.essay-wrap,
 		.cv-entry {
@@ -1651,10 +1601,6 @@
 			max-inline-size: 26rem;
 		}
 
-		.writing-mini {
-			max-inline-size: 22rem;
-		}
-
 		.intro-portrait {
 			order: -1;
 		}
@@ -1663,12 +1609,13 @@
 			inline-size: 7.5rem;
 		}
 
-		.pub-thumb {
+		.pub-thumb,
+		.writing-cover {
 			max-inline-size: 22rem;
 		}
 
-		.writing-cover {
-			max-inline-size: 22rem;
+		.pub-search-form {
+			inline-size: 100%;
 		}
 
 		.meta-year {
@@ -1676,78 +1623,76 @@
 		}
 	}
 
-	@media (max-width: 42em) {
-		.masthead {
-			gap: 0.45rem 0.5rem;
-		}
+	@supports not (container-type: inline-size) {
+		@media (max-width: 42em) {
+			.masthead {
+				gap: 0.45rem 0.5rem;
+			}
 
-		.masthead-actions {
-			gap: 0.35rem;
-		}
+			.masthead-actions {
+				gap: 0.35rem;
+			}
 
-		.site-nav ul {
-			gap: 0.25rem 0.65rem;
-		}
+			.site-nav ul {
+				gap: 0.25rem 0.65rem;
+			}
 
-		.intro,
-		.focus-list,
-		.pub-row,
-		.service-row,
-		.writing-compact li,
-		.writing-card,
-		.essay-wrap,
-		.cv-entry {
-			grid-template-columns: 1fr;
-		}
+			.intro,
+			.focus-list,
+			.pub-row,
+			.service-row,
+			.writing-card,
+			.essay-wrap,
+			.cv-entry {
+				grid-template-columns: 1fr;
+			}
 
-		.recent-timeline {
-			--tl-text-start: 0;
-		}
+			.recent-timeline {
+				--tl-text-start: 0;
+			}
 
-		.recent-list li {
-			grid-template-columns: 1fr;
-			padding-block: 0.7rem;
-		}
+			.recent-list li {
+				grid-template-columns: 1fr;
+				padding-block: 0.7rem;
+			}
 
-		.focus-list {
-			gap: 1.25rem;
-		}
+			.focus-list {
+				gap: 1.25rem;
+			}
 
-		.focus-item {
-			grid-template-rows: auto;
-			grid-row: auto;
-		}
+			.focus-item {
+				grid-template-rows: auto;
+				grid-row: auto;
+			}
 
-		.focus-title {
-			min-block-size: 0;
-		}
+			.focus-title {
+				min-block-size: 0;
+			}
 
-		.focus-art {
-			max-inline-size: 26rem;
-		}
+			.focus-art {
+				max-inline-size: 26rem;
+			}
 
-		.writing-mini {
-			max-inline-size: 22rem;
-		}
+			.intro-portrait {
+				order: -1;
+			}
 
-		.intro-portrait {
-			order: -1;
-		}
+			.portrait {
+				inline-size: 7.5rem;
+			}
 
-		.portrait {
-			inline-size: 7.5rem;
-		}
+			.pub-thumb,
+			.writing-cover {
+				max-inline-size: 22rem;
+			}
 
-		.pub-thumb {
-			max-inline-size: 22rem;
-		}
+			.pub-search-form {
+				inline-size: 100%;
+			}
 
-		.writing-cover {
-			max-inline-size: 22rem;
-		}
-
-		.meta-year {
-			white-space: normal;
+			.meta-year {
+				white-space: normal;
+			}
 		}
 	}
 
@@ -1784,6 +1729,10 @@
 		.theme-toggle {
 			transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease,
 				text-decoration-color 140ms ease;
+		}
+		details.recent-more summary::before,
+		details.bib summary::before {
+			transition: transform 140ms ease;
 		}
 	}
 }

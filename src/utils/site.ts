@@ -153,3 +153,23 @@ export function formatCompactDate(iso: string): string {
 	}
 	return iso;
 }
+
+const ITALIC_JOURNAL_RE = /(International Journal on Digital Libraries|\bMathematics\b)/g;
+
+export function splitJournalItalics(text: string): Array<{ text: string; italic: boolean }> {
+	if (!text) return [];
+	const parts: Array<{ text: string; italic: boolean }> = [];
+	let lastIndex = 0;
+	for (const match of text.matchAll(ITALIC_JOURNAL_RE)) {
+		const idx = match.index ?? 0;
+		if (idx > lastIndex) {
+			parts.push({ text: text.slice(lastIndex, idx), italic: false });
+		}
+		parts.push({ text: match[0], italic: true });
+		lastIndex = idx + match[0].length;
+	}
+	if (lastIndex < text.length) {
+		parts.push({ text: text.slice(lastIndex), italic: false });
+	}
+	return parts;
+}

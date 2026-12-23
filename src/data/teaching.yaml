@@ -3,9 +3,9 @@
   department: Engineering Management & Systems Engineering
   role: Graduate Teaching Assistant
   period: "2025–Present"
-  summary: "ENMA 646: Information Systems — grading and Python lab sessions covering NumPy, Pandas, classification, regression, and data visualization."
+  summary: "ENMA 646: Information Systems (grading and Python lab sessions covering NumPy, Pandas, classification, regression, and data visualization)."
   courses:
-    - "ENMA 646: Information Systems (Fall 2025, Spring 2026; Instructor: Dr. Hyoshin Park)"
+    - "ENMA 646: Information Systems (Fall 2025, Spring 2026, Fall 2026; Instructor: Dr. Hyoshin Park)"
 - id: uninorte-ta
   institution: Universidad del Norte
   department: College of Engineering

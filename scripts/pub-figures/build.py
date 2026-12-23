@@ -75,6 +75,14 @@ def svg_to_dark(svg_text: str) -> str:
     )
     svg_text = svg_text.replace('stroke="#dce9f4"', 'stroke="__KEEP_WHITE_STROKE__"')
     svg_text = svg_text.replace('fill="#dce9f4"', 'fill="__KEEP_WHITE_FILL__"')
+    svg_text = svg_text.replace(
+        ".badge-inv { fill: #dce9f4; }",
+        ".badge-inv { fill: __KEEP_BADGE_INV__; }",
+    )
+    svg_text = svg_text.replace(
+        ".badge-txt-inv { fill: #003a66;",
+        ".badge-txt-inv { fill: __KEEP_BADGE_TXT_INV__;",
+    )
 
     # Two-pass swap prevents chained collisions across overlapping hex codes.
     tokens = {}
@@ -88,6 +96,8 @@ def svg_to_dark(svg_text: str) -> str:
 
     out = out.replace("__KEEP_WHITE_STROKE__", "#dce9f4")
     out = out.replace("__KEEP_WHITE_FILL__", "#dce9f4")
+    out = out.replace("__KEEP_BADGE_INV__", "#dce9f4")
+    out = out.replace("__KEEP_BADGE_TXT_INV__", "#162c44")
     return out
 
 
@@ -108,7 +118,10 @@ def build_svgs() -> None:
         for src_path, out_dir, key, label in jobs:
             out_dir.mkdir(parents=True, exist_ok=True)
             light_svg = src_path.read_text(encoding="utf-8")
-            light_svg_clean = light_svg.replace("fill: #ffffff;", "fill: #fdfcfa;")
+            light_svg_clean = (
+                light_svg.replace("fill: #ffffff;", "fill: #fdfcfa;")
+                .replace('fill="#ffffff"', 'fill="#fdfcfa"')
+            )
             dark_svg = svg_to_dark(light_svg)
 
             light_path = tmp_dir / f"{key}.svg"
@@ -160,9 +173,9 @@ def build_bibliometric() -> None:
         [0.0,   58.0,  102.0],  # #003a66
     ])
     dark_stops = np.array([
-        [28.0,  40.0,  55.0],   # #1c2837
-        [37.0,  69.0,  101.0],  # #254565
-        [52.0,  107.0, 158.0],  # #346b9e
+        [34.0,  52.0,  72.0],   # #223448
+        [43.0,  76.0,  108.0],  # #2b4c6c
+        [56.0,  112.0, 162.0],  # #3870a2
         [88.0,  156.0, 217.0],  # #589cd9
         [158.0, 206.0, 248.0],  # #9ecef8
     ])
@@ -221,10 +234,12 @@ def build_modeling() -> None:
         (np.array([163.0, 208.0, 247.0]), np.array([14.0,  22.0,  32.0])),
     ]
 
+    sat = img.max(axis=2) - img.min(axis=2)
     dists = np.stack([np.linalg.norm(img - c, axis=2) for c in src_cats], axis=2)
     min_d = dists.min(axis=2)
     cat_idx = dists.argmin(axis=2)
-    pure_mask = min_d < 34
+    # Require chromaticity so neutral anti-aliased grey text never false-matches pale category 0.
+    pure_mask = (min_d < 34) & (sat > 20)
 
     cat_map = np.full((h, w), -1, dtype=np.int16)
     cat_map[pure_mask] = cat_idx[pure_mask]
@@ -476,7 +491,7 @@ def build_exploring() -> None:
     is_bar &= ~is_line
 
     in_strip = np.zeros((h, w), dtype=bool)
-    in_strip[58:118, 148:1224] = True
+    in_strip[62:114, 151:1222] = True
     is_strip_bg = in_strip & (lum > 195) & (lum < 235) & (sat < 12)
 
     for mode, bar_rgb, line_rgb, ink_rgb, strip_rgb in [
@@ -503,7 +518,8 @@ def build_exploring() -> None:
         rgba[neutral, :3] = ink_rgb
         rgba[neutral, 3] = neutral_a[neutral] * 255.0
         if mode == "dark":
-            rgba[is_grid, 3] *= 0.65
+            # Original ggplot2 gridlines sit around lum ~237 (~5% alpha); lift to ~11% so they remain visible on #111419.
+            rgba[is_grid, 3] = np.clip(rgba[is_grid, 3] * 2.2, 0.0, 255.0)
 
         rgba[is_strip_bg, :3] = strip_rgb
         rgba[is_strip_bg, 3] = 255.0

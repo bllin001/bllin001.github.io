@@ -11,6 +11,7 @@ import {
 	buildBreadcrumbList,
 	buildPersonNode,
 	buildWebSiteNode,
+	splitJournalItalics,
 	toCanonicalUrl,
 } from '../utils/site';
 
@@ -40,6 +41,7 @@ interface CvPresentation {
 	dateLabel: string;
 	title: string;
 	event: string;
+	eventSuffix?: string;
 	location?: string;
 	note?: string;
 	doi?: string;
@@ -70,7 +72,8 @@ const cvPresentations: CvPresentation[] = [
 		sortKey: p.sortKey,
 		dateLabel: p.dateLabel,
 		title: p.title,
-		event: `${p.venueShort} (non-peer-reviewed presentation)`,
+		event: p.venueShort,
+		eventSuffix: ', non-peer-reviewed presentation',
 		doi: p.doi ? `https://doi.org/${p.doi}` : undefined,
 		code: pubMeta[p.id]?.code,
 		slides: pubMeta[p.id]?.slides,
@@ -237,7 +240,9 @@ const cvJsonLd = {
 						<a href={`https://doi.org/${sw.doi}`} target="_blank" rel="noopener noreferrer">
 							DOI: {sw.doi}
 						</a>
-						<div class="cv-sub">{sw.detail}</div>
+						<div class="cv-sub">
+							{splitJournalItalics(sw.detail).map((part) => (part.italic ? <em>{part.text}</em> : part.text))}
+						</div>
 					</div>
 				</div>
 			))}
@@ -253,7 +258,7 @@ const cvJsonLd = {
 				<div class="cv-entry">
 					<span class="meta-year">{item.dateLabel}</span>
 					<div>
-						<strong>{item.title}</strong>, {item.event}
+						<strong>{item.title}</strong>, <em>{item.event}</em>{item.eventSuffix ?? ''}
 						{item.location && ` (${item.location})`}
 						{item.note && <div class="cv-sub">{item.note}</div>}
 						{(item.doi || item.code || item.slides || item.video || item.blog || item.url) && (

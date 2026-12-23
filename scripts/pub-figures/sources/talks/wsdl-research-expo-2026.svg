@@ -13,6 +13,7 @@
       .title-cobalt { fill: #003a66; font-weight: 700; font-size: 21px; }
       .lbl-white { fill: #fdfcfa; font-weight: 700; font-size: 21px; }
       .sub { fill: #57606a; font-weight: 500; font-size: 18.5px; }
+      .sub-bold { fill: #57606a; font-weight: 600; font-size: 18.5px; }
       .sub-cobalt { fill: #00508c; font-weight: 500; font-size: 18.5px; }
       .lbl-white-sm { fill: #dce9f4; font-weight: 500; font-size: 18.5px; }
       .badge-txt { fill: #fdfcfa; font-weight: 700; font-size: 20px; }
@@ -80,7 +81,7 @@
   <line x1="176" y1="564" x2="576" y2="564" stroke="#57606a" stroke-width="1.6" stroke-opacity="0.45"/>
   <text x="376" y="612" text-anchor="middle" class="sub">KeyBERT keyword extraction</text>
   <text x="376" y="644" text-anchor="middle" class="sub">Merge TE + article keywords</text>
-  <text x="376" y="676" text-anchor="middle" class="sub" font-weight="600">Coherence &amp; Diversity</text>
+  <text x="376" y="676" text-anchor="middle" class="sub-bold">Coherence &amp; Diversity</text>
 
   <!-- Arrow 4 -> 5 -->
   <line x1="602" y1="598" x2="672" y2="598" class="line-cobalt" marker-end="url(#arr-cobalt)"/>

@@ -12,6 +12,7 @@ import {
 	SITE_IDS,
 	buildPersonNode,
 	buildWebSiteNode,
+	splitJournalItalics,
 	toCanonicalUrl,
 } from '../utils/site';
 
@@ -253,15 +254,15 @@ const homeJsonLd = {
 				. My dissertation explores how multimodal AI turns web archives and digital collections into evidence-grounded multimedia stories.
 			</p>
 			<p>
-				I also work as a GRA with{' '}
+				I also work as a Graduate Research Assistant (GRA) with{' '}
 				<a href={SITE.advisors.park} target="_blank" rel="noopener noreferrer">
 					Dr.&nbsp;Hyoshin Park
 				</a>{' '}
-				(EMSE) on adaptive AI for autonomous decision-making, and previously collaborated with{' '}
+				in Engineering Management &amp; Systems Engineering (EMSE) on adaptive AI for autonomous decision-making, and previously collaborated with{' '}
 				<a href={SITE.advisors.storymodelers} target="_blank" rel="noopener noreferrer">
 					Storymodelers
 				</a>{' '}
-				(VMASC) on generative AI for simulation. Originally from Barranquilla, Colombia (B.S., Universidad del Norte).
+				at the Virginia Modeling, Analysis &amp; Simulation Center (VMASC) on generative AI for simulation. Originally from Barranquilla, Colombia (B.S., Universidad del Norte).
 			</p>
 			<ul class="intro-links" role="list">
 				<li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
@@ -303,7 +304,7 @@ const homeJsonLd = {
 					<li>
 						<time class="meta-year" datetime={beat.isoDate}>{beat.dateLabel}</time>
 						<span>
-							{beat.prefix}
+							{splitJournalItalics(beat.prefix).map((part) => (part.italic ? <em>{part.text}</em> : part.text))}
 							{beat.links.map((link, idx) => {
 								const external = /^https?:\/\//.test(link.href);
 								return (
@@ -319,9 +320,9 @@ const homeJsonLd = {
 									</>
 								);
 							})}
-							{beat.beforeVenue}
+							{splitJournalItalics(beat.beforeVenue ?? '').map((part) => (part.italic ? <em>{part.text}</em> : part.text))}
 							{beat.venueItalic && <em>{beat.venueItalic}</em>}
-							{beat.suffix}{'\u00a0'}<span class="recent-kind">{beat.kind}</span>
+							{splitJournalItalics(beat.suffix).map((part) => (part.italic ? <em>{part.text}</em> : part.text))}{'\u00a0'}<span class="recent-kind">{beat.kind}</span>
 						</span>
 					</li>
 				))}
@@ -337,7 +338,7 @@ const homeJsonLd = {
 							<li>
 								<time class="meta-year" datetime={beat.isoDate}>{beat.dateLabel}</time>
 								<span>
-									{beat.prefix}
+									{splitJournalItalics(beat.prefix).map((part) => (part.italic ? <em>{part.text}</em> : part.text))}
 									{beat.links.map((link, idx) => {
 										const external = /^https?:\/\//.test(link.href);
 										return (
@@ -353,9 +354,9 @@ const homeJsonLd = {
 											</>
 										);
 									})}
-									{beat.beforeVenue}
+									{splitJournalItalics(beat.beforeVenue ?? '').map((part) => (part.italic ? <em>{part.text}</em> : part.text))}
 									{beat.venueItalic && <em>{beat.venueItalic}</em>}
-									{beat.suffix}{'\u00a0'}<span class="recent-kind">{beat.kind}</span>
+									{splitJournalItalics(beat.suffix).map((part) => (part.italic ? <em>{part.text}</em> : part.text))}{'\u00a0'}<span class="recent-kind">{beat.kind}</span>
 								</span>
 							</li>
 						))}
@@ -382,8 +383,8 @@ const homeJsonLd = {
 									alt={data.artAlt ?? ''}
 									width={480}
 									height={270}
-									widths={[240, 360, 480]}
-									sizes="(max-width: 42em) 100vw, 15.2rem"
+									widths={[240, 360, 480, 720]}
+									sizes="(max-width: 42em) min(92vw, 26rem), 17rem"
 									loading="lazy"
 								/>
 								<Image
@@ -392,8 +393,8 @@ const homeJsonLd = {
 									alt={data.artAlt ?? ''}
 									width={480}
 									height={270}
-									widths={[240, 360, 480]}
-									sizes="(max-width: 42em) 100vw, 15.2rem"
+									widths={[240, 360, 480, 720]}
+									sizes="(max-width: 42em) min(92vw, 26rem), 17rem"
 									loading="lazy"
 								/>
 							</div>
@@ -447,8 +448,8 @@ const homeJsonLd = {
 				<ul role="list">
 					{service.map(({ data }) => (
 						<li>
-							{data.role}, <em>{data.venue}</em> ({data.publisher}){' '}
-							<span class="meta-year">({data.period})</span>
+							{data.role}, <em>{data.venue}</em>{' '}
+							<span class="meta-year">({data.publisher}, {data.period})</span>
 						</li>
 					))}
 				</ul>
@@ -456,7 +457,7 @@ const homeJsonLd = {
 			<div class="service-row">
 				<span class="service-label">Grant Support</span>
 				<p>
-					Supported as a Graduate Research Assistant on NSF, OSD Minerva, and U.S. Department of Education funded projects, with prior proposal-writing collaboration. See <a href="/cv">CV</a> for full grant roles and PI attributions.
+					Supported as a Graduate Research Assistant on projects funded by NSF, OSD Minerva, and the U.S. Department of Education, with prior proposal-writing collaboration. See <a href="/cv">CV</a> for full grant roles and PI attributions.
 				</p>
 			</div>
 		</div>

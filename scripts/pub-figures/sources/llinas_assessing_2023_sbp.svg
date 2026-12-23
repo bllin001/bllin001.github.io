@@ -35,7 +35,7 @@
 
   <!-- 3. NVIVO Codification (manual input trapezoid) -->
   <polygon points="278,274 446,252 446,382 278,382" class="box"/>
-  <text x="362" y="322" text-anchor="middle" class="lbl">NVIVO</text>
+  <text x="362" y="322" text-anchor="middle" class="lbl">NVivo</text>
   <text x="362" y="350" text-anchor="middle" class="lbl">Codification</text>
 
   <line x1="446" y1="317" x2="486" y2="317" class="line" marker-end="url(#arr-ink)"/>
@@ -67,7 +67,7 @@
   <line x1="692" y1="454" x2="898" y2="454" class="tbl-rule"/>
   <line x1="720" y1="424" x2="720" y2="552" class="tbl-rule"/>
   <text x="808" y="484" text-anchor="middle" class="lbl-sm">Cumulative</text>
-  <text x="808" y="510" text-anchor="middle" class="lbl-sm">Arrival</text>
+  <text x="808" y="510" text-anchor="middle" class="lbl-sm">Arrival of</text>
   <text x="808" y="536" text-anchor="middle" class="lbl-sm">Migrants</text>
 
   <line x1="795" y1="424" x2="795" y2="378" class="line" marker-end="url(#arr-ink)"/>
