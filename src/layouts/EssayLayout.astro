@@ -67,65 +67,72 @@ const essayJsonLd = {
 ---
 
 <Layout
-	title={`${title} — ${SITE.name}`}
+	title={`${title} | ${SITE.name}`}
 	description={summary}
 	ogType="article"
 	publishedTime={date}
 	jsonLd={essayJsonLd}
 >
-	<p class="section-lead" style="margin-block-end: 1rem;">
-		<a href="/writing">&larr; Back to Blog</a>
-	</p>
-
-	<article class="essay-wrap">
-		<div class="essay-header">
-			<div class="essay-meta">
-				{venue} &middot; <time datetime={date}>{formatShortDate(date)}</time> &middot; ~{readTimeMinutes} min read
+	<section class="band band--page-head">
+		<div class="container">
+			<p class="essay-back">
+				<a href="/writing">&larr; Back to Blog</a>
+			</p>
+			<div class="essay-header">
+				<h1>{title}</h1>
+				<div class="essay-meta">
+					{venue} &middot; <time datetime={date}>{formatShortDate(date)}</time> &middot; ~{readTimeMinutes} min read
+				</div>
+				<p class="essay-summary">{summary}</p>
 			</div>
-			<h1>{title}</h1>
-			<p class="affiliation" style="margin: 0;">{summary}</p>
 		</div>
+	</section>
 
-		{cover && coverDark ? (
-			<figure class="essay-figure">
-				<Image class="ink-art ink-light" src={cover} alt="" width={760} height={428} />
-				<Image class="ink-art ink-dark" src={coverDark} alt="" width={760} height={428} />
-				{coverAlt && <figcaption>{coverAlt}</figcaption>}
-			</figure>
-		) : cover ? (
-			<figure class="essay-figure">
-				<Image class="writing-photo" src={cover} alt="" width={760} height={428} />
-				{coverAlt && <figcaption>{coverAlt}</figcaption>}
-			</figure>
-		) : null}
+	<section class="band band--bg">
+		<div class="container">
+			<article class="essay-wrap">
+				{cover && coverDark ? (
+					<figure class="essay-figure">
+						<Image class="ink-art ink-light" src={cover} alt="" width={760} height={428} />
+						<Image class="ink-art ink-dark" src={coverDark} alt="" width={760} height={428} />
+						{coverAlt && <figcaption>{coverAlt}</figcaption>}
+					</figure>
+				) : cover ? (
+					<figure class="essay-figure">
+						<Image class="writing-photo" src={cover} alt="" width={760} height={428} />
+						{coverAlt && <figcaption>{coverAlt}</figcaption>}
+					</figure>
+				) : null}
 
-		<div>
-			<slot />
+				<div>
+					<slot />
 
-			{bibtex && (
-				<details class="bib" open style="margin-block-start: 1.5rem;">
-					<summary><span class="bib-label">Cite this post (BibTeX)</span></summary>
-					<div class="bib-box">
-						<pre tabindex="0" role="region" aria-label={`BibTeX citation for ${title}`}><code>{bibtex}</code></pre>
-						<div class="bib-actions">
-							<button type="button" class="copy-btn" data-copy-bib={bibtex}>
-								Copy BibTeX
-							</button>
-							<span class="copy-status" role="status" aria-live="polite"></span>
-						</div>
-					</div>
-				</details>
-			)}
+					{bibtex && (
+						<details class="bib" open style="margin-block-start: 1.5rem;">
+							<summary><span class="bib-label">Cite this post (BibTeX)</span></summary>
+							<div class="bib-box">
+								<pre tabindex="0" role="region" aria-label={`BibTeX citation for ${title}`}><code>{bibtex}</code></pre>
+								<div class="bib-actions">
+									<button type="button" class="copy-btn" data-copy-bib={bibtex}>
+										Copy BibTeX
+									</button>
+									<span class="copy-status" role="status" aria-live="polite"></span>
+								</div>
+							</div>
+						</details>
+					)}
+				</div>
+
+				{marginNote && (
+					<aside class="essay-aside">
+						<strong>Note</strong>
+						<br />
+						{marginNote}
+					</aside>
+				)}
+			</article>
 		</div>
-
-		{marginNote && (
-			<aside class="essay-aside">
-				<strong>Note</strong>
-				<br />
-				{marginNote}
-			</aside>
-		)}
-	</article>
+	</section>
 
 	<script>
 		import { initCopyBib } from '../utils/copy-bib';

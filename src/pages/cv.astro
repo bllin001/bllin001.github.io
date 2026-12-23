@@ -81,7 +81,7 @@ const cvPresentations: CvPresentation[] = [
 	})),
 ].sort((a, b) => b.sortKey - a.sortKey);
 
-const pageTitle = `Curriculum Vitae — ${SITE.name}`;
+const pageTitle = `Curriculum Vitae | ${SITE.name}`;
 const pageDescription =
 	'Academic curriculum vitae summary of Brian Llinás, Ph.D. student in Computer Science at Old Dominion University.';
 const pageUrl = toCanonicalUrl('/cv');
@@ -107,7 +107,7 @@ const cvJsonLd = {
 			mainEntity: { '@id': SITE_IDS.person },
 			hasPart: {
 				'@type': 'DigitalDocument',
-				name: `Curriculum Vitae — ${SITE.name}`,
+				name: `Curriculum Vitae: ${SITE.name}`,
 				encodingFormat: 'application/pdf',
 				url: cvPdfUrl,
 			},
@@ -117,209 +117,255 @@ const cvJsonLd = {
 ---
 
 <Layout title={pageTitle} description={pageDescription} jsonLd={cvJsonLd}>
-	<div class="cv-header">
-		<h1 class="page-title">Curriculum Vitae</h1>
-		<div class="cv-actions">
-			<span class="meta-year">Updated Dec 2026</span>
-			<a
-				class="cv-dl"
-				href="/CV_EN_Brian_Llinas.pdf"
-				target="_blank"
-				rel="noopener noreferrer"
-				aria-label="Download Curriculum Vitae (PDF)"
-			>
-				Download PDF &darr;
-			</a>
-		</div>
-	</div>
-
-	<section class="section">
-		<div class="section-head">
-			<h2>Education</h2>
-		</div>
-		{cvData.education.map((edu) => (
-			<div class="cv-entry">
-				<span class="meta-year">{edu.period}</span>
-				<div>
-					<strong>{edu.degree}</strong>, {edu.institution}
-					<div class="cv-sub">{edu.detail}</div>
-				</div>
+	<section class="band band--page-head">
+		<div class="container page-head-row">
+			<div>
+				<h1 class="page-title">Curriculum Vitae</h1>
+				<p class="page-subtitle">Updated Dec 2026 &middot; {SITE.role}, {SITE.institution}</p>
 			</div>
-		))}
+			<div class="cv-actions">
+				<a
+					class="cta-primary"
+					href="/CV_EN_Brian_Llinas.pdf"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="Download Curriculum Vitae (PDF)"
+				>
+					<LinkIcon name="download" />
+					<span>Download PDF</span>
+				</a>
+			</div>
+		</div>
 	</section>
 
-	<section class="section" id="experience">
-		<div class="section-head">
-			<h2>Research Experience</h2>
-		</div>
-		{cvData.experience.map((exp) => (
-			<div class="cv-entry">
-				<span class="meta-year">{exp.period}</span>
-				<div>
-					<strong>{exp.role}</strong>, {exp.org}
-					<div class="cv-sub">{exp.detail}</div>
-				</div>
+	<section class="band band--bg">
+		<div class="container asymmetric-band">
+			<div class="asymmetric-rail">
+				<h2>Education</h2>
 			</div>
-		))}
-	</section>
-
-	<section class="section" id="grants">
-		<div class="section-head">
-			<h2>Research Assistantships on Funded Grants</h2>
-		</div>
-		{grants.map(({ data }) => (
-			<div class="cv-entry">
-				<span class="meta-year">{data.period}</span>
-				<div>
-					<strong>{data.agency} {data.award}</strong> &mdash; {data.title}
-					<div class="cv-sub">
-						Role: {data.role} &middot; Total award: {data.amount} &middot; {data.attribution}
+			<div class="cv-list">
+				{cvData.education.map((edu) => (
+					<div class="cv-entry">
+						<span class="meta-date">{edu.period}</span>
+						<div>
+							<strong>{edu.degree}</strong>, {edu.institution}
+							<div class="cv-sub">{edu.detail}</div>
+						</div>
 					</div>
-				</div>
+				))}
 			</div>
-		))}
+		</div>
 	</section>
 
-	<section class="section">
-		<div class="section-head">
-			<h2>Teaching</h2>
-		</div>
-		{teaching.map(({ data }) => (
-			<div class="cv-entry">
-				<span class="meta-year">{data.period}</span>
-				<div>
-					<strong>{data.institution}</strong> &mdash; {data.role} ({data.department})
-					<div class="cv-sub">{data.courses.join('; ')}</div>
-				</div>
+	<section class="band band--surface" id="experience">
+		<div class="container asymmetric-band">
+			<div class="asymmetric-rail">
+				<h2>Research Experience</h2>
 			</div>
-		))}
+			<div class="cv-list">
+				{cvData.experience.map((exp) => (
+					<div class="cv-entry">
+						<span class="meta-date">{exp.period}</span>
+						<div>
+							<strong>{exp.role}</strong>, {exp.org}
+							<div class="cv-sub">{exp.detail}</div>
+						</div>
+					</div>
+				))}
+			</div>
+		</div>
 	</section>
 
-	<section class="section">
-		<div class="section-head">
-			<h2>Academic Service</h2>
-		</div>
-		{service.map(({ data }) => (
-			<div class="cv-entry">
-				<span class="meta-year">{data.period}</span>
-				<div>
-					<strong>{data.role}</strong>, <em>{data.venue}</em> ({data.publisher})
-					<div class="cv-sub">{data.detail}</div>
-				</div>
+	<section class="band band--bg" id="grants">
+		<div class="container asymmetric-band">
+			<div class="asymmetric-rail">
+				<h2>Funded Grants</h2>
+				<p class="rail-note">Research assistantships on externally funded awards.</p>
 			</div>
-		))}
+			<div class="cv-list">
+				{grants.map(({ data }) => (
+					<div class="cv-entry">
+						<span class="meta-date">{data.period}</span>
+						<div>
+							<strong>{data.agency} {data.award}</strong>: {data.title}
+							<div class="cv-sub">
+								Role: {data.role} &middot; Total award: {data.amount} &middot; {data.attribution}
+							</div>
+						</div>
+					</div>
+				))}
+			</div>
+		</div>
 	</section>
 
-	<section class="section">
-		<div class="section-head">
-			<h2>Honors &amp; Awards</h2>
-		</div>
-		{cvData.honors.map((honor) => (
-			<div class="cv-entry">
-				<span class="meta-year">{honor.period}</span>
-				<div>
-					<strong>{honor.title}</strong>, {honor.org}
-				</div>
+	<section class="band band--surface">
+		<div class="container asymmetric-band">
+			<div class="asymmetric-rail">
+				<h2>Teaching</h2>
 			</div>
-		))}
+			<div class="cv-list">
+				{teaching.map(({ data }) => (
+					<div class="cv-entry">
+						<span class="meta-date">{data.period}</span>
+						<div>
+							<strong>{data.institution}</strong>: {data.role} ({data.department})
+							<div class="cv-sub">{data.courses.join('; ')}</div>
+						</div>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="band band--bg">
+		<div class="container asymmetric-band">
+			<div class="asymmetric-rail">
+				<h2>Academic Service</h2>
+			</div>
+			<div class="cv-list">
+				{service.map(({ data }) => (
+					<div class="cv-entry">
+						<span class="meta-date">{data.period}</span>
+						<div>
+							<strong>{data.role}</strong>, <em>{data.venue}</em> ({data.publisher})
+							<div class="cv-sub">{data.detail}</div>
+						</div>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="band band--surface">
+		<div class="container asymmetric-band">
+			<div class="asymmetric-rail">
+				<h2>Honors &amp; Awards</h2>
+			</div>
+			<div class="cv-list">
+				{cvData.honors.map((honor) => (
+					<div class="cv-entry">
+						<span class="meta-date">{honor.period}</span>
+						<div>
+							<strong>{honor.title}</strong>, {honor.org}
+						</div>
+					</div>
+				))}
+			</div>
+		</div>
 	</section>
 
 	{cvData.software?.length > 0 && (
-		<section class="section">
-			<div class="section-head">
-				<h2>Software</h2>
-			</div>
-			{cvData.software.map((sw) => (
-				<div class="cv-entry">
-					<span class="meta-year">{sw.period}</span>
-					<div>
-						<a href={sw.url} target="_blank" rel="noopener noreferrer">
-							<strong>{sw.name}</strong>
-						</a>{' '}
-						&mdash; {sw.registry} &middot;{' '}
-						<a href={`https://doi.org/${sw.doi}`} target="_blank" rel="noopener noreferrer">
-							DOI: {sw.doi}
-						</a>
-						<div class="cv-sub">
-							{splitJournalItalics(sw.detail).map((part) => (part.italic ? <em>{part.text}</em> : part.text))}
-						</div>
-					</div>
+		<section class="band band--bg">
+			<div class="container asymmetric-band">
+				<div class="asymmetric-rail">
+					<h2>Software</h2>
 				</div>
-			))}
+				<div class="cv-list">
+					{cvData.software.map((sw) => (
+						<div class="cv-entry">
+							<span class="meta-date">{sw.period}</span>
+							<div>
+								<a href={sw.url} target="_blank" rel="noopener noreferrer">
+									<strong>{sw.name}</strong>
+								</a>{' '}
+								&middot; {sw.registry} &middot;{' '}
+								<a href={`https://doi.org/${sw.doi}`} target="_blank" rel="noopener noreferrer">
+									DOI: {sw.doi}
+								</a>
+								<div class="cv-sub">
+									{splitJournalItalics(sw.detail).map((part) => (part.italic ? <em>{part.text}</em> : part.text))}
+								</div>
+							</div>
+						</div>
+					))}
+				</div>
+			</div>
 		</section>
 	)}
 
 	{cvPresentations.length > 0 && (
-		<section class="section">
-			<div class="section-head">
-				<h2>Talks &amp; Presentations</h2>
-			</div>
-			{cvPresentations.map((item) => (
-				<div class="cv-entry">
-					<span class="meta-year">{item.dateLabel}</span>
-					<div>
-						<strong>{item.title}</strong>, <em>{item.event}</em>{item.eventSuffix ?? ''}
-						{item.location && ` (${item.location})`}
-						{item.note && <div class="cv-sub">{item.note}</div>}
-						{(item.doi || item.code || item.slides || item.video || item.blog || item.url) && (
-							<div class="pub-links">
-								{item.doi && (
-									<a href={item.doi} target="_blank" rel="noopener noreferrer" aria-label={`DOI for ${item.title}`}>
-										<LinkIcon name="doi" />
-										<span class="pub-link-label">DOI</span>
-									</a>
-								)}
-								{item.code && (
-									<a href={item.code} target="_blank" rel="noopener noreferrer" aria-label={`Code repository for ${item.title}`}>
-										<LinkIcon name={item.code.includes('github.com') ? 'github' : 'code'} />
-										<span class="pub-link-label">Code</span>
-									</a>
-								)}
-								{item.slides && (
-									<a href={item.slides} target="_blank" rel="noopener noreferrer" aria-label={`Slides for ${item.title}`}>
-										<LinkIcon name="slides" />
-										<span class="pub-link-label">Slides</span>
-									</a>
-								)}
-								{item.video && (
-									<a href={item.video} target="_blank" rel="noopener noreferrer" aria-label={`Video for ${item.title}`}>
-										<LinkIcon name="video" />
-										<span class="pub-link-label">Video</span>
-									</a>
-								)}
-								{item.blog && (
-									<a href={item.blog} target="_blank" rel="noopener noreferrer" aria-label={`Blog post for ${item.title}`}>
-										<LinkIcon name="blog" />
-										<span class="pub-link-label">Blog</span>
-									</a>
-								)}
-								{item.url && (
-									<a href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`Event page for ${item.title}`}>
-										<LinkIcon name="event" />
-										<span class="pub-link-label">Event</span>
-									</a>
+		<section class="band band--surface">
+			<div class="container asymmetric-band">
+				<div class="asymmetric-rail">
+					<h2>Talks &amp; Presentations</h2>
+				</div>
+				<div class="cv-list">
+					{cvPresentations.map((item) => (
+						<div class="cv-entry">
+							<span class="meta-date">{item.dateLabel}</span>
+							<div>
+								<strong>{item.title}</strong>, <em>{item.event}</em>{item.eventSuffix ?? ''}
+								{item.location && ` (${item.location})`}
+								{item.note && <div class="cv-sub">{item.note}</div>}
+								{(item.doi || item.code || item.slides || item.video || item.blog || item.url) && (
+									<div class="pub-links">
+										{item.doi && (
+											<a href={item.doi} target="_blank" rel="noopener noreferrer" aria-label={`DOI for ${item.title}`}>
+												<LinkIcon name="doi" />
+												<span class="pub-link-label">DOI</span>
+											</a>
+										)}
+										{item.code && (
+											<a href={item.code} target="_blank" rel="noopener noreferrer" aria-label={`Code repository for ${item.title}`}>
+												<LinkIcon name={item.code.includes('github.com') ? 'github' : 'code'} />
+												<span class="pub-link-label">Code</span>
+											</a>
+										)}
+										{item.slides && (
+											<a href={item.slides} target="_blank" rel="noopener noreferrer" aria-label={`Slides for ${item.title}`}>
+												<LinkIcon name="slides" />
+												<span class="pub-link-label">Slides</span>
+											</a>
+										)}
+										{item.video && (
+											<a href={item.video} target="_blank" rel="noopener noreferrer" aria-label={`Video for ${item.title}`}>
+												<LinkIcon name="video" />
+												<span class="pub-link-label">Video</span>
+											</a>
+										)}
+										{item.blog && (
+											<a href={item.blog} target="_blank" rel="noopener noreferrer" aria-label={`Blog post for ${item.title}`}>
+												<LinkIcon name="blog" />
+												<span class="pub-link-label">Blog</span>
+											</a>
+										)}
+										{item.url && (
+											<a href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`Event page for ${item.title}`}>
+												<LinkIcon name="event" />
+												<span class="pub-link-label">Event</span>
+											</a>
+										)}
+									</div>
 								)}
 							</div>
-						)}
-					</div>
+						</div>
+					))}
 				</div>
-			))}
+			</div>
 		</section>
 	)}
 
-	<section class="section">
-		<div class="section-head">
-			<h2>Technical Skills</h2>
-		</div>
-		{cvData.skills.map((skill) => (
-			<div class="cv-entry">
-				<span class="meta-year">{skill.label}</span>
-				<div>{skill.items}</div>
+	<section class="band band--bg">
+		<div class="container asymmetric-band">
+			<div class="asymmetric-rail">
+				<h2>Technical Skills</h2>
 			</div>
-		))}
+			<div class="cv-list">
+				{cvData.skills.map((skill) => (
+					<div class="cv-entry">
+						<span class="meta-date">{skill.label}</span>
+						<div>{skill.items}</div>
+					</div>
+				))}
+			</div>
+		</div>
 	</section>
 
-	<p class="cv-note">
-		See <a href="/publications">Publications ({citablePubs.length})</a> for the full bibliography with DOI links and BibTeX, <a href="/publications#talks">Talks &amp; Presentations ({cvPresentations.length})</a> for slides and videos, and <a href="/writing">Blog</a> for blog posts and outreach.
-	</p>
+	<section class="band band--surface">
+		<div class="container">
+			<p class="cv-note">
+				See <a href="/publications">Publications ({citablePubs.length})</a> for the full bibliography with DOI links and BibTeX, <a href="/publications#talks">Talks &amp; Presentations ({cvPresentations.length})</a> for slides and videos, and <a href="/writing">Blog</a> for blog posts and outreach.
+			</p>
+		</div>
+	</section>
 </Layout>

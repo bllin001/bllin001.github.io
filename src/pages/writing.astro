@@ -15,7 +15,7 @@ const posts = (await getCollection('writing')).sort((a, b) =>
 	b.data.date.localeCompare(a.data.date),
 );
 
-const pageTitle = `Blog — ${SITE.name}`;
+const pageTitle = `Blog | ${SITE.name}`;
 const pageDescription =
 	'Technical blog posts, conference trip reports, and outreach essays by Brian Llinás.';
 const pageUrl = toCanonicalUrl('/writing');
@@ -70,18 +70,24 @@ const writingJsonLd = {
 ---
 
 <Layout title={pageTitle} description={pageDescription} jsonLd={writingJsonLd}>
-	<section class="section">
-		<div class="cv-header">
+	<section class="band band--page-head">
+		<div class="container">
 			<h1 class="page-title">Blog</h1>
-			<span class="meta-year">{posts.length} posts &middot; external &amp; outreach</span>
+			<p class="page-subtitle">
+				{posts.length} posts covering external research notes, conference trip reports, and outreach.
+			</p>
 		</div>
+	</section>
 
-		<ul class="writing-full" role="list">
-			{posts.map((entry, idx) => (
-				<li>
-					<WritingCard entry={entry} eager={idx === 0} />
-				</li>
-			))}
-		</ul>
+	<section class="band band--bg">
+		<div class="container">
+			<ul class="writing-bento writing-bento--index" role="list">
+				{posts.map((entry, idx) => (
+					<li class={idx === 0 ? 'bento-index-lead' : idx === 1 ? 'bento-index-tall' : idx < 4 ? 'bento-index-half' : 'bento-index-third'}>
+						<WritingCard entry={entry} eager={idx === 0} variant={idx === 0 ? 'lead' : 'bento'} />
+					</li>
+				))}
+			</ul>
+		</div>
 	</section>
 </Layout>

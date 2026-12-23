@@ -3,24 +3,26 @@ import { SITE } from '../utils/site';
 const year = new Date().getFullYear();
 ---
 
-<footer>
-	<span>&copy; {year} {SITE.name} &middot; {SITE.origin}</span>
-	<span class="footer-credit">
-		Custom template by {SITE.name} &middot;{' '}
-		<a
-			href="https://github.com/bllin001/bllin001.github.io"
-			target="_blank"
-			rel="noopener noreferrer"
-		>
-			Source
-		</a>
-		{' '}&middot;{' '}
-		<a
-			href="https://github.com/bllin001/bllin001.github.io/blob/main/LICENSE"
-			target="_blank"
-			rel="noopener noreferrer"
-		>
-			MIT&nbsp;License
-		</a>
-	</span>
+<footer class="site-footer">
+	<div class="container footer-inner">
+		<span>&copy; {year} {SITE.name} &middot; {SITE.origin}</span>
+		<span class="footer-credit">
+			Custom template by {SITE.name} &middot;{' '}
+			<a
+				href="https://github.com/bllin001/bllin001.github.io"
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				Source
+			</a>
+			{' '}&middot;{' '}
+			<a
+				href="https://github.com/bllin001/bllin001.github.io/blob/main/LICENSE"
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				MIT&nbsp;License
+			</a>
+		</span>
+	</div>
 </footer>

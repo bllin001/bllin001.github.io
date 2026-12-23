@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import LinkIcon from './LinkIcon.astro';
 import {
@@ -49,6 +49,8 @@ const {
 
 const hasThumb = Boolean(showThumb && thumb);
 const hasAdaptiveThumb = Boolean(hasThumb && thumbDark);
+const lightboxLight = hasThumb && thumb ? await getImage({ src: thumb, width: 1280, format: 'webp' }) : undefined;
+const lightboxDark = hasAdaptiveThumb && thumbDark ? await getImage({ src: thumbDark, width: 1280, format: 'webp' }) : undefined;
 const doiUrl = entry.doi ? `https://doi.org/${entry.doi}` : '';
 const arxivUrl = entry.eprint ? `https://arxiv.org/abs/${entry.eprint}` : '';
 const titleUrl = doiUrl || arxivUrl || entry.url || meta.slides || meta.blog || meta.code || '';
@@ -99,17 +101,27 @@ const searchBlob = normalizeForSearch(
 	data-search={searchBlob}
 >
 	{hasThumb && thumb && (
-		<div class:list={['pub-thumb', hasAdaptiveThumb && 'pub-thumb--adaptive']}>
+		<button
+			type="button"
+			class:list={['pub-thumb', hasAdaptiveThumb && 'pub-thumb--adaptive']}
+			data-open-figure
+			data-fig-title={entry.title}
+			data-fig-alt={meta.thumbAlt ?? `Figure from ${entry.title}`}
+			data-fig-light={lightboxLight?.src ?? thumb.src}
+			data-fig-dark={lightboxDark?.src ?? ''}
+			aria-haspopup="dialog"
+			aria-label={`Enlarge figure for ${entry.title}`}
+		>
 			{hasAdaptiveThumb && thumbDark ? (
 				<>
 					<Image
 						class="ink-art ink-light"
 						src={thumb}
 						alt={meta.thumbAlt ?? `Figure from ${entry.title}`}
-						width={336}
-						height={210}
-						widths={[220, 336, 520, 720]}
-						sizes="(max-width: 42em) min(92vw, 22rem), 10.5rem"
+						width={848}
+						height={530}
+						widths={[420, 640, 848, 1280]}
+						sizes="(max-width: 56em) min(92vw, 36rem), 26.5rem"
 						loading={eager ? 'eager' : 'lazy'}
 						fetchpriority={priority ? 'high' : undefined}
 					/>
@@ -117,10 +129,10 @@ const searchBlob = normalizeForSearch(
 						class="ink-art ink-dark"
 						src={thumbDark}
 						alt={meta.thumbAlt ?? `Figure from ${entry.title}`}
-						width={336}
-						height={210}
-						widths={[220, 336, 520, 720]}
-						sizes="(max-width: 42em) min(92vw, 22rem), 10.5rem"
+						width={848}
+						height={530}
+						widths={[420, 640, 848, 1280]}
+						sizes="(max-width: 56em) min(92vw, 36rem), 26.5rem"
 						loading={eager ? 'eager' : 'lazy'}
 						fetchpriority={priority ? 'high' : undefined}
 					/>
@@ -129,15 +141,18 @@ const searchBlob = normalizeForSearch(
 				<Image
 					src={thumb}
 					alt={meta.thumbAlt ?? `Figure from ${entry.title}`}
-					width={336}
-					height={210}
-					widths={[220, 336, 520, 720]}
-					sizes="(max-width: 42em) min(92vw, 22rem), 10.5rem"
+					width={848}
+					height={530}
+					widths={[420, 640, 848, 1280]}
+					sizes="(max-width: 56em) min(92vw, 36rem), 26.5rem"
 					loading={eager ? 'eager' : 'lazy'}
 					fetchpriority={priority ? 'high' : undefined}
 				/>
 			)}
-		</div>
+			<span class="pub-thumb-zoom" aria-hidden="true">
+				<LinkIcon name="zoom" />
+			</span>
+		</button>
 	)}
 
 	<div>
@@ -175,9 +190,10 @@ const searchBlob = normalizeForSearch(
 				</>
 			)}{' '}
 			{showBadge ? (
-				<span class="pub-venue-tail">
-					{venueParts.year}<span class="venue-kind">{CATEGORY_BADGES[entry.category]}</span>
-				</span>
+				<>
+					{venueParts.year}{' '}
+					<span class="pub-kind-text">&middot; {CATEGORY_BADGES[entry.category]}</span>
+				</>
 			) : (
 				venueParts.year
 			)}

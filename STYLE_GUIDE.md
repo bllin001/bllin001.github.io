@@ -1,16 +1,16 @@
 # Website Style & Content Guide
 
-This site follows a calm, single-column (`clamp(48rem, 42rem + 12vw, 56rem)`), print-inspired academic aesthetic so peer-reviewed research always takes priority over blog posts or decorative chrome.
+This site uses a wide-format (`clamp(60rem, 90vw, 74rem)`) archival monograph layout with alternating full-bleed tonal bands, asymmetric sticky-label ledgers, and floating transparent light/dark figures so peer-reviewed research takes visual priority over decorative chrome.
 
 ## 1. Color Palette — 60-30-10 Rule (Cobalt Blue, CVD-Safe)
 
 | Role | Light Mode | Dark Mode | Purpose |
 | :--- | :--- | :--- | :--- |
-| **60% Dominant** | `#fdfcfa` (surface `#f6f4ef`) | `#111419` (surface `#171b22`) | Warm cotton paper / deep night ink |
-| **30% Secondary** | `#1f2429` (muted `#57606a`, rule `#e2ded5`) | `#e8eae6` (muted `#9ca5b0`, rule `#2a313b`) | Body text, metadata, hairline rules |
-| **10% Accent** | `#00508c` | `#6eb4f0` | Links, active indicators, BibTeX/focus rules (8.11:1 / 8.30:1 AAA) |
-| **UI Control Borders** | `#767f8a` | `#6d7887` | Input/button outlines (3.96:1 / 4.12:1, WCAG 1.4.11) |
-| **Paper Figure Plate** | `#ffffff` | `#f0eee9` | Non-inverted light plate behind real PDF figures |
+| **60% Dominant** | `#fafbfd` (band `#edf2f7`, surface `#f1f5f9`) | `#0c1118` (band `#080c12`, surface `#131b26`) | Crisp gallery paper / deep marine ink |
+| **30% Secondary** | `#141920` (muted `#4a5568`, rule `#d5dde7`) | `#ecf0f3` (muted `#98a6b8`, rule `#233041`) | Body text, metadata, hairline rules |
+| **10% Accent** | `#004c8a` (hover `#003868`) | `#74baf5` (hover `#98cdf8`) | Primary action, links, active indicators, BibTeX/focus rules (8.6:1 / 8.9:1 AAA) |
+| **UI Control Borders** | `#697687` | `#69798e` | Input/segmented control outlines (>4.1:1, WCAG 1.4.11) |
+| **Paper Figure Plate** | `#ffffff` | `#eef1f5` | Non-inverted light plate behind unpaired raw PDF figures |
 
 - Default follows OS `prefers-color-scheme` via `<meta name="color-scheme" content="light dark">` plus `light-dark()`.
 - Links always keep visible underlines (WCAG 1.4.1 — color alone does not distinguish Cobalt links from body ink for low-vision/CVD readers).
@@ -19,18 +19,18 @@ This site follows a calm, single-column (`clamp(48rem, 42rem + 12vw, 56rem)`), p
 ## 2. Typography & Layout
 
 - **Display / Headings:** `Alegreya Variable` (self-hosted via `@fontsource-variable/alegreya`)
-- **Body / UI:** `Source Sans 3 Variable` (self-hosted via `@fontsource-variable/source-sans-3`)
-- **Monospace (BibTeX):** System monospace stack
-- **Measure & Grid:** Single `clamp(48rem, 42rem + 12vw, 56rem)` column (`768px`–`896px`) across all routes; `66ch` max paragraph width; `viewport-fit=cover` with safe-area padding; no root `font-size` override so `<meta name="text-scale" content="scale">` respects OS Dynamic Type.
+- **Body / UI / Tabular Data:** `Source Sans 3 Variable` (self-hosted via `@fontsource-variable/source-sans-3`) with `font-variant-numeric: tabular-nums` (no 3rd monospace font).
+- **3-Size Body Discipline:** Below the exempt wordmark (`--text-wordmark`) and page `<h1>` (`--text-display` / `--text-page-title`), every element uses `--text-heading`, `--text-body` (`1.02rem`), or `--text-sm` (`0.875rem`). Differentiate hierarchy by weight, font family, and ink vs. muted color rather than extra intermediate font sizes or bordered category badges.
+- **Measure & Grid:** Full-bleed bands with centered `clamp(60rem, 90vw, 74rem)` containers; `62ch` max paragraph width; `viewport-fit=cover` with safe-area padding; no root `font-size` override so `<meta name="text-scale" content="scale">` respects OS Dynamic Type.
 
 ## 3. Imagery Policy (Strict Separation)
 
 | Content Type | Approved Visual | Never Do |
 | :--- | :--- | :--- |
-| **Peer-reviewed journals, conferences & arXiv** | Faithful **real figure from the paper** (`src/assets/pubs/<bibkey>.png`), optionally paired with a dark-mode variant (`<bibkey>-dark.png`) recolored strictly into the 60-30-10 cobalt + charcoal/ink palette via `scripts/pub-figures/build.py` (transparent RGBA on `--bg`, original sources kept in `scripts/pub-figures/sources/`). Unpaired raw PDF figures fall back to `object-fit: contain` on `--plate` (never inverted in dark mode). | Decorative AI art, invented/altered data, stock imagery, `cover`-cropped plots, CSS-inverted chart colors. |
+| **Peer-reviewed journals, conferences & arXiv** | Faithful **real figure from the paper** (`src/assets/pubs/<bibkey>.png`), optionally paired with a dark-mode variant (`<bibkey>-dark.png`) recolored strictly into the 60-30-10 cobalt + charcoal/ink palette via `scripts/pub-figures/build.py` (transparent RGBA floating directly on `--bg`, original sources kept in `scripts/pub-figures/sources/`). Unpaired raw PDF figures fall back to `object-fit: contain` on `--plate` (never inverted in dark mode). | Decorative AI art, invented/altered data, stock imagery, `cover`-cropped plots, CSS-inverted chart colors. |
 | **Non-peer-reviewed presentations & talks (MSVSCC, Expo)** | Faithful **content-slide or diagram adaptation** from the author's slides/PDF, optionally paired in the 60-30-10 cobalt + charcoal/ink palette (`src/assets/pubs/<bibkey>.png` or `src/assets/talks/<id>.png` + `-dark.png` via `scripts/pub-figures/build.py`). Real presentation photos or posters stay un-inverted on `--plate`; cropped title slides only as fallback; text-only (`pub-row--textonly`) when no visual material exists. | Decorative AI art, redundant uncropped title slides when a real diagram exists, expiring external hotlinks, counting unrefereed presentations in `Publications`. |
-| **Blog posts & outreach (`/writing`)** | Paired transparent **monochrome ink-line + muted cobalt** spot illustrations (`<slug>.png` + `<slug>-dark.png`, 16:9) for full visual uniformity across all 7 posts. Clean typographic cover if none. | Expiring external hotlinks (`googleusercontent`, `wixstatic`), full-width homepage hero banners, mixed neon graphics. |
-| **Homepage `Applied AI Research` & `Recent Blog Posts`** | `Applied AI Research`: 3 paired ink-line illustrations (`src/assets/research/<icon>.png` + `-dark.png`). `Recent Blog Posts` & `/writing`: share the same `10.5rem` (`16:10`) media-row template (`--media-col`, `--media-gap-col`, `--media-aspect`) as `Selected Publications` and `/publications`. | Mismatched thumbnail widths or aspect ratios across media-row lists. |
+| **Blog posts & outreach (`/writing`)** | Paired transparent **monochrome ink-line + muted cobalt** spot illustrations (`<slug>.png` + `<slug>-dark.png`, 16:9) floating directly on `--bg` for full visual uniformity across all 7 posts. Clean typographic cover if none. | Expiring external hotlinks (`googleusercontent`, `wixstatic`), generic stock graphics, mixed neon graphics. |
+| **Homepage `Applied AI Research` & `Recent Blog Posts`** | `Applied AI Research`: asymmetric editorial showcase with the dissertation pillar featured wide above the two GRA pillars side by side (`src/assets/research/<icon>.png` + `-dark.png`). `Selected Publications` & `/publications` use large readable `clamp(17rem, 30vw, 26.5rem)` (`16:10`) figure plates with click-to-enlarge modal previews. `Recent Blog Posts` (3 posts) and `/writing` (7 posts) use asymmetric Bento grids of tonal surface tiles (`--surface`) with transparent spot illustrations. | Mismatched aspect ratios across media grids, nested bordered card cages inside cards. |
 
 ### Locked Editorial Ink Illustration Prompt Template
 

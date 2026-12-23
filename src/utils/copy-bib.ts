@@ -1,3 +1,20 @@
+function bindLightDismissFallback(dialog: HTMLDialogElement): void {
+	// Fallback light-dismiss for browsers without <dialog closedby="any"> (e.g., Safari)
+	if ('closedBy' in HTMLDialogElement.prototype) return;
+	const outside = (e: PointerEvent) => {
+		const r = dialog.getBoundingClientRect();
+		return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+	};
+	let pressedOutside = false;
+	dialog.addEventListener('pointerdown', (e) => {
+		pressedOutside = outside(e);
+	});
+	dialog.addEventListener('pointerup', (e) => {
+		if (pressedOutside && outside(e)) dialog.close();
+		pressedOutside = false;
+	});
+}
+
 export function initCopyBib(): void {
 	const timers = new WeakMap<HTMLButtonElement, number>();
 
@@ -35,49 +52,89 @@ export function initCopyBib(): void {
 		});
 	});
 
-	const dialog = document.getElementById('bib-dialog') as HTMLDialogElement | null;
-	if (!dialog || dialog.dataset.bibBound) return;
-	dialog.dataset.bibBound = '1';
+	const bibDialog = document.getElementById('bib-dialog') as HTMLDialogElement | null;
+	if (bibDialog && !bibDialog.dataset.bibBound) {
+		bibDialog.dataset.bibBound = '1';
+		const paperEl = bibDialog.querySelector<HTMLElement>('[data-bib-paper]');
+		const codeEl = bibDialog.querySelector<HTMLElement>('[data-bib-code]');
+		const copyBtn = bibDialog.querySelector<HTMLButtonElement>('[data-bib-copy]');
 
-	const paperEl = dialog.querySelector<HTMLElement>('[data-bib-paper]');
-	const codeEl = dialog.querySelector<HTMLElement>('[data-bib-code]');
-	const copyBtn = dialog.querySelector<HTMLButtonElement>('[data-bib-copy]');
-
-	document.querySelectorAll<HTMLButtonElement>('[data-open-bib]').forEach((trigger) => {
-		if (trigger.dataset.bibBound) return;
-		trigger.dataset.bibBound = '1';
-		trigger.addEventListener('click', () => {
-			const raw = trigger.dataset.openBib ?? '';
-			const title = trigger.dataset.bibTitle ?? '';
-			if (paperEl) paperEl.textContent = title;
-			if (codeEl) codeEl.textContent = raw;
-			if (copyBtn) {
-				copyBtn.dataset.copyBib = raw;
-				copyBtn.setAttribute('aria-label', title ? `Copy BibTeX for ${title}` : 'Copy BibTeX');
-				resetCopyButton(copyBtn);
-			}
-			dialog.showModal();
+		document.querySelectorAll<HTMLButtonElement>('[data-open-bib]').forEach((trigger) => {
+			if (trigger.dataset.bibBound) return;
+			trigger.dataset.bibBound = '1';
+			trigger.addEventListener('click', () => {
+				const raw = trigger.dataset.openBib ?? '';
+				const title = trigger.dataset.bibTitle ?? '';
+				if (paperEl) paperEl.textContent = title;
+				if (codeEl) codeEl.textContent = raw;
+				if (copyBtn) {
+					copyBtn.dataset.copyBib = raw;
+					copyBtn.setAttribute('aria-label', title ? `Copy BibTeX for ${title}` : 'Copy BibTeX');
+					resetCopyButton(copyBtn);
+				}
+				bibDialog.showModal();
+			});
 		});
-	});
 
-	dialog.addEventListener('close', () => {
-		dialog.returnValue = '';
-		if (copyBtn) resetCopyButton(copyBtn);
-	});
+		bibDialog.addEventListener('close', () => {
+			bibDialog.returnValue = '';
+			if (copyBtn) resetCopyButton(copyBtn);
+		});
 
-	// Fallback light-dismiss for browsers without <dialog closedby="any"> (e.g., Safari)
-	if (!('closedBy' in HTMLDialogElement.prototype)) {
-		const outside = (e: PointerEvent) => {
-			const r = dialog.getBoundingClientRect();
-			return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-		};
-		let pressedOutside = false;
-		dialog.addEventListener('pointerdown', (e) => {
-			pressedOutside = outside(e);
+		bindLightDismissFallback(bibDialog);
+	}
+
+	const figDialog = document.getElementById('fig-dialog') as HTMLDialogElement | null;
+	if (figDialog && !figDialog.dataset.figBound) {
+		figDialog.dataset.figBound = '1';
+		const titleEl = figDialog.querySelector<HTMLElement>('[data-fig-title]');
+		const captionEl = figDialog.querySelector<HTMLElement>('[data-fig-caption]');
+		const stageEl = figDialog.querySelector<HTMLElement>('[data-fig-stage]');
+		const imgLight = figDialog.querySelector<HTMLImageElement>('[data-fig-img-light]');
+		const imgDark = figDialog.querySelector<HTMLImageElement>('[data-fig-img-dark]');
+		const imgSingle = figDialog.querySelector<HTMLImageElement>('[data-fig-img-single]');
+
+		document.querySelectorAll<HTMLButtonElement>('[data-open-figure]').forEach((trigger) => {
+			if (trigger.dataset.figBound) return;
+			trigger.dataset.figBound = '1';
+			trigger.addEventListener('click', () => {
+				const title = trigger.dataset.figTitle ?? 'Figure preview';
+				const caption = trigger.dataset.figAlt ?? '';
+				const lightSrc = trigger.dataset.figLight ?? '';
+				const darkSrc = trigger.dataset.figDark ?? '';
+
+				if (titleEl) titleEl.textContent = title;
+				if (captionEl) captionEl.textContent = caption;
+
+				if (darkSrc && imgLight && imgDark && imgSingle) {
+					stageEl?.classList.add('fig-dialog-stage--adaptive');
+					imgLight.src = lightSrc;
+					imgLight.alt = caption;
+					imgLight.hidden = false;
+					imgDark.src = darkSrc;
+					imgDark.alt = caption;
+					imgDark.hidden = false;
+					imgSingle.hidden = true;
+					imgSingle.removeAttribute('src');
+				} else if (imgLight && imgDark && imgSingle) {
+					stageEl?.classList.remove('fig-dialog-stage--adaptive');
+					imgSingle.src = lightSrc;
+					imgSingle.alt = caption;
+					imgSingle.hidden = false;
+					imgLight.hidden = true;
+					imgDark.hidden = true;
+					imgLight.removeAttribute('src');
+					imgDark.removeAttribute('src');
+				}
+
+				figDialog.showModal();
+			});
 		});
-		dialog.addEventListener('pointerup', (e) => {
-			if (pressedOutside && outside(e)) dialog.close();
-			pressedOutside = false;
+
+		figDialog.addEventListener('close', () => {
+			figDialog.returnValue = '';
 		});
+
+		bindLightDismissFallback(figDialog);
 	}
 }

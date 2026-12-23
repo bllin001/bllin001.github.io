@@ -47,8 +47,8 @@ const jsonLdScript = jsonLd ? serializeJsonLd(jsonLd) : '';
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 		<meta name="text-scale" content="scale" />
 		<meta name="color-scheme" content="light dark" />
-		<meta name="theme-color" content="#fdfcfa" media="(prefers-color-scheme: light)" />
-		<meta name="theme-color" content="#111419" media="(prefers-color-scheme: dark)" />
+		<meta name="theme-color" content="#edf2f7" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#080c12" media="(prefers-color-scheme: dark)" />
 		<script is:inline>
 			try {
 				const saved = localStorage.getItem('color-scheme');
@@ -105,7 +105,7 @@ const jsonLdScript = jsonLd ? serializeJsonLd(jsonLd) : '';
 
 	<body>
 		<a class="skip-link" href="#main-content">Skip to main content</a>
-		<div class="page">
+		<div class="site-shell">
 			<Header isHome={isHome} />
 			<main id="main-content" tabindex="-1">
 				<slot />
@@ -134,6 +134,24 @@ const jsonLdScript = jsonLd ? serializeJsonLd(jsonLd) : '';
 					</button>
 					<span class="copy-status" role="status" aria-live="polite" data-bib-status></span>
 				</div>
+			</dialog>
+		)}
+		{hasBibDialog && (
+			<dialog id="fig-dialog" class="fig-dialog" closedby="any" aria-labelledby="fig-dialog-title">
+				<div class="fig-dialog-head">
+					<h2 id="fig-dialog-title" class="bib-dialog-title" data-fig-title>Figure preview</h2>
+					<form method="dialog">
+						<button type="submit" class="bib-dialog-close" aria-label="Close figure preview" autofocus>
+							Close
+						</button>
+					</form>
+				</div>
+				<div class="fig-dialog-stage" data-fig-stage>
+					<img class="ink-art ink-light" alt="" data-fig-img-light />
+					<img class="ink-art ink-dark" alt="" data-fig-img-dark />
+					<img class="fig-dialog-single" alt="" data-fig-img-single hidden />
+				</div>
+				<p class="fig-dialog-caption" data-fig-caption></p>
 			</dialog>
 		)}
 	</body>

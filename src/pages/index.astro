@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { getCollection } from 'astro:content';
 import profileImg from '../assets/profile.png';
+import LinkIcon, { type LinkIconName } from '../components/LinkIcon.astro';
 import PublicationRow, { type PubMeta } from '../components/PublicationRow.astro';
 import WritingCard from '../components/WritingCard.astro';
 import pubMetaJson from '../data/pub-meta.json';
@@ -30,6 +31,8 @@ const researchFocus = (await getCollection('research')).sort((a, b) => {
 	const ib = FOCUS_ORDER.indexOf(b.data.id);
 	return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
 });
+const leadResearch = researchFocus[0];
+const secondaryResearch = researchFocus.slice(1);
 
 const milestones = await getCollection('milestones');
 const talks = await getCollection('talks');
@@ -64,8 +67,6 @@ const featuredPubs = publications.filter(
 	(pub) => pubMeta[pub.id]?.featured && (pub.category === 'journal' || pub.category === 'conference'),
 );
 
-// Auto-merge Recent strip from publications.bib + milestones.yaml + talks.yaml.
-// Each item stays individual with its own Month Year label (no multi-month collapsing).
 interface RecentLink {
 	text: string;
 	href: string;
@@ -86,6 +87,10 @@ interface RecentBeat {
 function toDaySortKey(isoDate: string): number {
 	const [y = 0, m = 0, d = 0] = isoDate.split('-').map((part) => Number(part) || 0);
 	return y * 10000 + m * 100 + d;
+}
+
+function formatKindLabel(kind: string): string {
+	return kind.charAt(0).toUpperCase() + kind.slice(1);
 }
 
 const pubBeats: RecentBeat[] = publications.map((p) => {
@@ -217,7 +222,15 @@ const olderRecentBeats = allRecentBeats.slice(5);
 
 const recentWriting = writingPosts.slice(0, 3);
 
-const pageTitle = `${SITE.name} — ${SITE.role}`;
+const PROFILE_ICONS: Record<string, LinkIconName> = {
+	Scholar: 'scholar',
+	GitHub: 'github',
+	ORCID: 'orcid',
+	X: 'x',
+	LinkedIn: 'linkedin',
+};
+
+const pageTitle = `${SITE.name} | ${SITE.role}`;
 const pageUrl = toCanonicalUrl('/');
 const homeJsonLd = {
 	'@context': 'https://schema.org',
@@ -239,242 +252,322 @@ const homeJsonLd = {
 ---
 
 <Layout title={pageTitle} isHome={true} hasBibDialog={true} jsonLd={homeJsonLd}>
-	<section class="intro">
-		<div>
-			<p class="affiliation">{SITE.role} &middot; {SITE.institution}</p>
-			<p>
-				I am a Computer Science Ph.D. student in the{' '}
-				<a href={SITE.advisors.wsdl} target="_blank" rel="noopener noreferrer">
-					Web Science and Digital Libraries (WS-DL)
-				</a>{' '}
-				group at Old Dominion University, advised by{' '}
-				<a href={SITE.advisors.nelson} target="_blank" rel="noopener noreferrer">
-					Dr.&nbsp;Michael Nelson
-				</a>
-				. My dissertation explores how multimodal AI turns web archives and digital collections into evidence-grounded multimedia stories.
-			</p>
-			<p>
-				I also work as a Graduate Research Assistant (GRA) with{' '}
-				<a href={SITE.advisors.park} target="_blank" rel="noopener noreferrer">
-					Dr.&nbsp;Hyoshin Park
-				</a>{' '}
-				in Engineering Management &amp; Systems Engineering (EMSE) on adaptive AI for autonomous decision-making, and previously collaborated with{' '}
-				<a href={SITE.advisors.storymodelers} target="_blank" rel="noopener noreferrer">
-					Storymodelers
-				</a>{' '}
-				at the Virginia Modeling, Analysis &amp; Simulation Center (VMASC) on generative AI for simulation. Originally from Barranquilla, Colombia (B.S., Universidad del Norte).
-			</p>
-			<ul class="intro-links" role="list">
-				<li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-				<li>
-					<a href="/CV_EN_Brian_Llinas.pdf" target="_blank" rel="noopener noreferrer" aria-label="CV (PDF)">
-						CV (PDF)
-					</a>
-				</li>
-				{SITE.profiles.map((profile) => (
-					<li>
-						<a href={profile.href} target="_blank" rel="noopener noreferrer" aria-label={profile.fullLabel}>
-							{profile.label}
+	<section class="band band--opening">
+		<div class="container">
+			<h1 class="opening-title">Multimodal AI for web archives and storytelling</h1>
+
+			<div class="opening-grid">
+				<Image
+					class="portrait"
+					src={profileImg}
+					alt="Portrait of Brian Llinás"
+					width={376}
+					height={470}
+					widths={[188, 376, 564]}
+					sizes="(max-width: 38em) 7.75rem, (max-width: 52em) 10rem, 11.75rem"
+					fetchpriority="high"
+					loading="eager"
+				/>
+
+				<div class="opening-bio">
+					<p>
+						I am a Computer Science Ph.D. student in the{' '}
+						<a href={SITE.advisors.wsdl} target="_blank" rel="noopener noreferrer">
+							Web Science and Digital Libraries (WS-DL)
+						</a>{' '}
+						group at Old Dominion University, advised by{' '}
+						<a href={SITE.advisors.nelson} target="_blank" rel="noopener noreferrer">
+							Dr.&nbsp;Michael Nelson
 						</a>
-					</li>
-				))}
-			</ul>
-		</div>
+						. My dissertation explores how multimodal AI turns web archives and digital collections into evidence-grounded multimedia stories.
+					</p>
+					<p>
+						I also work as a Graduate Research Assistant (GRA) with{' '}
+						<a href={SITE.advisors.park} target="_blank" rel="noopener noreferrer">
+							Dr.&nbsp;Hyoshin Park
+						</a>{' '}
+						in Engineering Management &amp; Systems Engineering (EMSE) on adaptive AI for autonomous decision-making, and previously collaborated with{' '}
+						<a href={SITE.advisors.storymodelers} target="_blank" rel="noopener noreferrer">
+							Storymodelers
+						</a>{' '}
+						at the Virginia Modeling, Analysis &amp; Simulation Center (VMASC) on generative AI for simulation. Originally from Barranquilla, Colombia (B.S., Universidad del Norte).
+					</p>
+					<p class="opening-role">{SITE.role} &middot; {SITE.institution} &middot; {SITE.location}</p>
+				</div>
 
-		<Image
-			class="portrait intro-portrait"
-			src={profileImg}
-			alt="Portrait of Brian Llinás"
-			width={336}
-			height={420}
-			widths={[168, 336, 480]}
-			sizes="(max-width: 42em) 7.5rem, 10.5rem"
-			fetchpriority="high"
-			loading="eager"
-		/>
-	</section>
-
-	<section class="section">
-		<div class="section-head">
-			<h2>Recent</h2>
-		</div>
-		<div class="recent-timeline">
-			<ul class="recent-list" role="list">
-				{recentBeats.map((beat) => (
-					<li>
-						<time class="meta-year" datetime={beat.isoDate}>{beat.dateLabel}</time>
-						<span>
-							{splitJournalItalics(beat.prefix).map((part) => (part.italic ? <em>{part.text}</em> : part.text))}
-							{beat.links.map((link, idx) => {
-								const external = /^https?:\/\//.test(link.href);
-								return (
-									<>
-										{idx > 0 && ' and '}
-										<a
-											href={link.href}
-											target={external ? '_blank' : undefined}
-											rel={external ? 'noopener noreferrer' : undefined}
-										>
-											{link.text}
-										</a>
-									</>
-								);
-							})}
-							{splitJournalItalics(beat.beforeVenue ?? '').map((part) => (part.italic ? <em>{part.text}</em> : part.text))}
-							{beat.venueItalic && <em>{beat.venueItalic}</em>}
-							{splitJournalItalics(beat.suffix).map((part) => (part.italic ? <em>{part.text}</em> : part.text))}{'\u00a0'}<span class="recent-kind">{beat.kind}</span>
-						</span>
-					</li>
-				))}
-			</ul>
-			{olderRecentBeats.length > 0 && (
-				<details class="recent-more">
-					<summary>
-						<span class="recent-more-show">Show older updates ({olderRecentBeats.length})</span>
-						<span class="recent-more-hide">Hide older updates</span>
-					</summary>
-					<ul class="recent-list" role="list">
-						{olderRecentBeats.map((beat) => (
+				<div class="opening-rail">
+					<a
+						class="cta-primary"
+						href="/CV_EN_Brian_Llinas.pdf"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="Download CV (PDF)"
+					>
+						<LinkIcon name="download" />
+						<span>Download CV</span>
+					</a>
+					<ul class="profile-links" role="list">
+						<li>
+							<a href={`mailto:${SITE.email}`}>
+								<LinkIcon name="mail" />
+								<span class="profile-link-label">{SITE.email}</span>
+							</a>
+						</li>
+						{SITE.profiles.map((profile) => (
 							<li>
-								<time class="meta-year" datetime={beat.isoDate}>{beat.dateLabel}</time>
-								<span>
-									{splitJournalItalics(beat.prefix).map((part) => (part.italic ? <em>{part.text}</em> : part.text))}
-									{beat.links.map((link, idx) => {
-										const external = /^https?:\/\//.test(link.href);
-										return (
-											<>
-												{idx > 0 && ' and '}
-												<a
-													href={link.href}
-													target={external ? '_blank' : undefined}
-													rel={external ? 'noopener noreferrer' : undefined}
-												>
-													{link.text}
-												</a>
-											</>
-										);
-									})}
-									{splitJournalItalics(beat.beforeVenue ?? '').map((part) => (part.italic ? <em>{part.text}</em> : part.text))}
-									{beat.venueItalic && <em>{beat.venueItalic}</em>}
-									{splitJournalItalics(beat.suffix).map((part) => (part.italic ? <em>{part.text}</em> : part.text))}{'\u00a0'}<span class="recent-kind">{beat.kind}</span>
-								</span>
+								<a href={profile.href} target="_blank" rel="noopener noreferrer" aria-label={profile.fullLabel}>
+									<LinkIcon name={PROFILE_ICONS[profile.label] ?? 'external'} />
+									<span class="profile-link-label">{profile.fullLabel}</span>
+								</a>
 							</li>
 						))}
 					</ul>
-				</details>
-			)}
+				</div>
+			</div>
 		</div>
 	</section>
 
-	<section class="section">
-		<div class="section-head">
-			<h2>Applied AI Research</h2>
-		</div>
-		<ul class="focus-list" role="list">
-			{researchFocus.map(({ data }) => {
-				const art = getResearchArt(data.icon);
-				return (
-					<li class="focus-item">
-						{art.light && art.dark && (
-							<div class="focus-art">
-								<Image
-									class="ink-art ink-light"
-									src={art.light}
-									alt={data.artAlt ?? ''}
-									width={480}
-									height={270}
-									widths={[240, 360, 480, 720]}
-									sizes="(max-width: 42em) min(92vw, 26rem), 17rem"
-									loading="lazy"
-								/>
-								<Image
-									class="ink-art ink-dark"
-									src={art.dark}
-									alt={data.artAlt ?? ''}
-									width={480}
-									height={270}
-									widths={[240, 360, 480, 720]}
-									sizes="(max-width: 42em) min(92vw, 26rem), 17rem"
-									loading="lazy"
-								/>
+	<section class="band band--bg reveal-section">
+		<div class="container asymmetric-band">
+			<div class="asymmetric-rail">
+				<h2>Recent</h2>
+				<p class="rail-note">Publications, milestones, software releases, and talks.</p>
+			</div>
+
+			<div class="recent-timeline">
+				<ul class="recent-list" role="list">
+					{recentBeats.map((beat) => (
+						<li>
+							<div class="recent-stamp">
+								<time class="meta-date" datetime={beat.isoDate}>{beat.dateLabel}</time>
+								<span class="recent-kind">{formatKindLabel(beat.kind)}</span>
 							</div>
-						)}
-						<strong class="focus-title">{data.title}</strong>
-						<div class="focus-tag">{data.context}</div>
-						<p>{data.summary}</p>
+							<span class="recent-copy">
+								{splitJournalItalics(beat.prefix).map((part) => (part.italic ? <em>{part.text}</em> : part.text))}
+								{beat.links.map((link, idx) => {
+									const external = /^https?:\/\//.test(link.href);
+									return (
+										<>
+											{idx > 0 && ' and '}
+											<a
+												href={link.href}
+												target={external ? '_blank' : undefined}
+												rel={external ? 'noopener noreferrer' : undefined}
+											>
+												{link.text}
+											</a>
+										</>
+									);
+								})}
+								{splitJournalItalics(beat.beforeVenue ?? '').map((part) => (part.italic ? <em>{part.text}</em> : part.text))}
+								{beat.venueItalic && <em>{beat.venueItalic}</em>}
+								{splitJournalItalics(beat.suffix).map((part) => (part.italic ? <em>{part.text}</em> : part.text))}
+							</span>
+						</li>
+					))}
+				</ul>
+				{olderRecentBeats.length > 0 && (
+					<details class="recent-more">
+						<summary>
+							<span class="recent-more-show">Show older updates ({olderRecentBeats.length})</span>
+							<span class="recent-more-hide">Hide older updates</span>
+						</summary>
+						<ul class="recent-list" role="list">
+							{olderRecentBeats.map((beat) => (
+								<li>
+									<div class="recent-stamp">
+										<time class="meta-date" datetime={beat.isoDate}>{beat.dateLabel}</time>
+										<span class="recent-kind">{formatKindLabel(beat.kind)}</span>
+									</div>
+									<span class="recent-copy">
+										{splitJournalItalics(beat.prefix).map((part) => (part.italic ? <em>{part.text}</em> : part.text))}
+										{beat.links.map((link, idx) => {
+											const external = /^https?:\/\//.test(link.href);
+											return (
+												<>
+													{idx > 0 && ' and '}
+													<a
+														href={link.href}
+														target={external ? '_blank' : undefined}
+														rel={external ? 'noopener noreferrer' : undefined}
+													>
+														{link.text}
+													</a>
+												</>
+											);
+										})}
+										{splitJournalItalics(beat.beforeVenue ?? '').map((part) => (part.italic ? <em>{part.text}</em> : part.text))}
+										{beat.venueItalic && <em>{beat.venueItalic}</em>}
+										{splitJournalItalics(beat.suffix).map((part) => (part.italic ? <em>{part.text}</em> : part.text))}
+									</span>
+								</li>
+							))}
+						</ul>
+					</details>
+				)}
+			</div>
+		</div>
+	</section>
+
+	<section class="band band--surface reveal-section">
+		<div class="container">
+			<div class="section-head">
+				<h2>Applied AI Research</h2>
+			</div>
+
+			<div class="focus-showcase">
+				{leadResearch && (() => {
+					const art = getResearchArt(leadResearch.data.icon);
+					return (
+						<article class="focus-lead">
+							{art.light && art.dark && (
+								<div class="focus-art">
+									<Image
+										class="ink-art ink-light"
+										src={art.light}
+										alt={leadResearch.data.artAlt ?? ''}
+										width={760}
+										height={428}
+										widths={[360, 560, 760, 960]}
+										sizes="(max-width: 52em) min(92vw, 38rem), 36rem"
+										loading="lazy"
+									/>
+									<Image
+										class="ink-art ink-dark"
+										src={art.dark}
+										alt={leadResearch.data.artAlt ?? ''}
+										width={760}
+										height={428}
+										widths={[360, 560, 760, 960]}
+										sizes="(max-width: 52em) min(92vw, 38rem), 36rem"
+										loading="lazy"
+									/>
+								</div>
+							)}
+							<div class="focus-item">
+								<h3 class="focus-title">{leadResearch.data.title}</h3>
+								<div class="focus-context">{leadResearch.data.context}</div>
+								<p class="focus-summary">{leadResearch.data.summary}</p>
+							</div>
+						</article>
+					);
+				})()}
+
+				{secondaryResearch.length > 0 && (
+					<ul class="focus-pair" role="list">
+						{secondaryResearch.map(({ data }) => {
+							const art = getResearchArt(data.icon);
+							return (
+								<li class="focus-item">
+									{art.light && art.dark && (
+										<div class="focus-art">
+											<Image
+												class="ink-art ink-light"
+												src={art.light}
+												alt={data.artAlt ?? ''}
+												width={640}
+												height={360}
+												widths={[320, 480, 640, 840]}
+												sizes="(max-width: 52em) min(92vw, 34rem), 31rem"
+												loading="lazy"
+											/>
+											<Image
+												class="ink-art ink-dark"
+												src={art.dark}
+												alt={data.artAlt ?? ''}
+												width={640}
+												height={360}
+												widths={[320, 480, 640, 840]}
+												sizes="(max-width: 52em) min(92vw, 34rem), 31rem"
+												loading="lazy"
+											/>
+										</div>
+									)}
+									<h3 class="focus-title">{data.title}</h3>
+									<div class="focus-context">{data.context}</div>
+									<p class="focus-summary">{data.summary}</p>
+								</li>
+							);
+						})}
+					</ul>
+				)}
+			</div>
+		</div>
+	</section>
+
+	<section class="band band--bg reveal-section">
+		<div class="container">
+			<div class="section-head">
+				<h2>Selected Publications</h2>
+				<a class="section-more" href="/publications">All publications ({citablePubs.length}) &rarr;</a>
+			</div>
+			<ol class="pub-list" role="list">
+				{featuredPubs.map((entry) => (
+					<PublicationRow
+						entry={entry}
+						meta={pubMeta[entry.id]}
+						thumb={getThumb(entry.id)}
+						thumbDark={getThumbDark(entry.id)}
+						showThumb={Boolean(getThumb(entry.id))}
+						showBadge={true}
+					/>
+				))}
+			</ol>
+		</div>
+	</section>
+
+	<section class="band band--surface reveal-section">
+		<div class="container asymmetric-band">
+			<div class="asymmetric-rail">
+				<h2>Teaching &amp; Service</h2>
+			</div>
+			<div class="service-grid">
+				<div class="service-row">
+					<span class="service-label">Teaching</span>
+					<ul role="list">
+						{teaching.map(({ data }) => (
+							<li>
+								<strong>{data.institution}</strong>: {data.role}, {data.summary}{' '}
+								<span class="meta-date">({data.period})</span>
+							</li>
+						))}
+					</ul>
+				</div>
+				<div class="service-row">
+					<span class="service-label">Peer review</span>
+					<ul role="list">
+						{service.map(({ data }) => (
+							<li>
+								{data.role}, <em>{data.venue}</em>{' '}
+								<span class="meta-date">({data.publisher}, {data.period})</span>
+							</li>
+						))}
+					</ul>
+				</div>
+				<div class="service-row">
+					<span class="service-label">Grant support</span>
+					<p>
+						Supported as a Graduate Research Assistant on projects funded by NSF, OSD Minerva, and the U.S. Department of Education, with prior proposal-writing collaboration. See <a href="/cv">CV</a> for full grant roles and PI attributions.
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="band band--bg reveal-section">
+		<div class="container">
+			<div class="section-head">
+				<h2>Recent Blog Posts</h2>
+				<a class="section-more" href="/writing">All posts ({writingPosts.length}) &rarr;</a>
+			</div>
+			<ul class="writing-bento writing-bento--home" role="list">
+				{recentWriting.map((entry, idx) => (
+					<li class={idx === 0 ? 'bento-slot--hero' : 'bento-slot--side'}>
+						<WritingCard entry={entry} variant={idx === 0 ? 'lead' : 'compact'} />
 					</li>
-				);
-			})}
-		</ul>
-	</section>
-
-	<section class="section">
-		<div class="section-head">
-			<h2>Selected Publications</h2>
-			<a class="section-more" href="/publications">All publications ({citablePubs.length}) &rarr;</a>
+				))}
+			</ul>
 		</div>
-		<ol class="pub-list" role="list">
-			{featuredPubs.map((entry) => (
-				<PublicationRow
-					entry={entry}
-					meta={pubMeta[entry.id]}
-					thumb={getThumb(entry.id)}
-					thumbDark={getThumbDark(entry.id)}
-					showThumb={Boolean(getThumb(entry.id))}
-					showBadge={true}
-				/>
-			))}
-		</ol>
-	</section>
-
-	<section class="section">
-		<div class="section-head">
-			<h2>Teaching &amp; Service</h2>
-		</div>
-		<div class="service-grid">
-			<div class="service-row">
-				<span class="service-label">Teaching</span>
-				<ul role="list">
-					{teaching.map(({ data }) => (
-						<li>
-							<strong>{data.institution}</strong> &mdash; {data.role}, {data.summary}{' '}
-							<span class="meta-year">({data.period})</span>
-						</li>
-					))}
-				</ul>
-			</div>
-			<div class="service-row">
-				<span class="service-label">Peer Review</span>
-				<ul role="list">
-					{service.map(({ data }) => (
-						<li>
-							{data.role}, <em>{data.venue}</em>{' '}
-							<span class="meta-year">({data.publisher}, {data.period})</span>
-						</li>
-					))}
-				</ul>
-			</div>
-			<div class="service-row">
-				<span class="service-label">Grant Support</span>
-				<p>
-					Supported as a Graduate Research Assistant on projects funded by NSF, OSD Minerva, and the U.S. Department of Education, with prior proposal-writing collaboration. See <a href="/cv">CV</a> for full grant roles and PI attributions.
-				</p>
-			</div>
-		</div>
-	</section>
-
-	<section class="section">
-		<div class="section-head">
-			<h2>Recent Blog Posts</h2>
-			<a class="section-more" href="/writing">All posts ({writingPosts.length}) &rarr;</a>
-		</div>
-		<ul class="writing-full" role="list">
-			{recentWriting.map((entry) => (
-				<li>
-					<WritingCard entry={entry} />
-				</li>
-			))}
-		</ul>
 	</section>
 
 	<script>
