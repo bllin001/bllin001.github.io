@@ -228,10 +228,10 @@ function deriveVenueShort(category: PublicationCategory, fields: Record<string, 
 		return 'Winter Simulation Conference (WSC)';
 	}
 	if (venue.includes('SBP-BRiMS')) {
-		return 'SBP-BRiMS';
+		return 'International Conference on Social Computing, Behavioral-Cultural Modeling and Prediction and Behavior Representation in Modeling and Simulation (SBP-BRiMS)';
 	}
 	if (venue.includes('MSVSCC')) {
-		return 'MSVSCC';
+		return 'Modeling, Simulation and Visualization Student Capstone Conference (MSVSCC)';
 	}
 	return venue;
 }
