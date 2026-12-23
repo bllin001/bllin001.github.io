@@ -12,4 +12,4 @@
   newsText: "Presented ongoing work on RAG-TEC, a framework for extracting and classifying topics in digital news collections using LLMs, at the 2026 WS-DL Research Expo."
   newsLinkText: "RAG-TEC"
   note: "Presented ongoing work on the RAG-TEC framework at the sixth annual Web Science and Digital Libraries Research Expo."
-  thumbAlt: "Title slide for RAG-TEC: Extracting and Classifying Topics in Digital News Collections Using LLMs, presented at the 2026 WS-DL Research Expo at Old Dominion University."
+  thumbAlt: "Five-stage RAG-TEC framework diagram: Collection Generation (news URLs, Wayback fallback, metadata and content), Topic Extraction (embeddings, top-k RAG, LLM JSON output), Topic Classification (primary and sub-topics), Topic Quality (KeyBERT, coherence and diversity), and Topic Storytelling (topic dictionary, context, distribution, and co-occurrence network)."

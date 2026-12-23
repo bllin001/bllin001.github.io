@@ -18,6 +18,7 @@ from PIL import Image, ImageFilter
 ROOT = Path(__file__).resolve().parents[2]
 SRC_DIR = Path(__file__).resolve().parent / "sources"
 OUT_DIR = ROOT / "src" / "assets" / "pubs"
+TALKS_OUT_DIR = ROOT / "src" / "assets" / "talks"
 
 # Strict 60-30-10 cobalt palette token mapping (Light -> Dark)
 DARK_SWAP = [
@@ -41,6 +42,10 @@ SVG_KEYS = [
     "llinas_exploratory_2026",
     "llinas_assessing_2023_sbp",
     "llinas_aidriven_2024",
+]
+
+TALK_SVG_KEYS = [
+    "wsdl-research-expo-2026",
 ]
 
 
@@ -90,10 +95,19 @@ def build_svgs() -> None:
     if not shutil.which("rsvg-convert"):
         raise SystemExit("Missing required tool: rsvg-convert (install librsvg)")
 
+    jobs = [
+        (SRC_DIR / f"{key}.svg", OUT_DIR, key, "SVG")
+        for key in SVG_KEYS
+    ] + [
+        (SRC_DIR / "talks" / f"{key}.svg", TALKS_OUT_DIR, key, "TALK")
+        for key in TALK_SVG_KEYS
+    ]
+
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
-        for key in SVG_KEYS:
-            light_svg = (SRC_DIR / f"{key}.svg").read_text(encoding="utf-8")
+        for src_path, out_dir, key, label in jobs:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            light_svg = src_path.read_text(encoding="utf-8")
             light_svg_clean = light_svg.replace("fill: #ffffff;", "fill: #fdfcfa;")
             dark_svg = svg_to_dark(light_svg)
 
@@ -103,14 +117,14 @@ def build_svgs() -> None:
             dark_path.write_text(dark_svg, encoding="utf-8")
 
             subprocess.run(
-                ["rsvg-convert", "-w", "1280", "-h", "800", str(light_path), "-o", str(OUT_DIR / f"{key}.png")],
+                ["rsvg-convert", "-w", "1280", "-h", "800", str(light_path), "-o", str(out_dir / f"{key}.png")],
                 check=True,
             )
             subprocess.run(
-                ["rsvg-convert", "-w", "1280", "-h", "800", str(dark_path), "-o", str(OUT_DIR / f"{key}-dark.png")],
+                ["rsvg-convert", "-w", "1280", "-h", "800", str(dark_path), "-o", str(out_dir / f"{key}-dark.png")],
                 check=True,
             )
-            print(f"SVG  OK: {key}")
+            print(f"{label:4s} OK: {key}")
 
 
 def interp_ramp(t: np.ndarray, stops_t: np.ndarray, stops_rgb: np.ndarray) -> np.ndarray:

@@ -48,12 +48,12 @@
 		"code": "https://github.com/bllin001/storymodelers-ocr-documents-art-app",
 		"slides": "https://docs.google.com/presentation/d/1Aq99fDD6Eg1xTD42ZfLjQyMQV7Vl4nya/edit?usp=sharing&ouid=113517666274224624203&rtpof=true&sd=true",
 		"blog": "https://ws-dl.blogspot.com/2024/07/2024-07-31-improving-learning-for-all.html",
-		"thumbAlt": "Workflow diagram showing a scanned document processed by the Nougat AI OCR model into extracted readable text."
+		"thumbAlt": "Three-stage Nougat OCR accessibility app diagram hosted on Hugging Face Space: Upload PDF via Streamlit frontend, Nougat OCR Visual Transformer backend, and Readable Output as a screen-reader-ready Markdown file (.md), evaluated on 12 scanned documents with BLEU = 0.918."
 	},
 	"llinas_assessing_2023_msvscc": {
 		"featured": false,
 		"newsLabel": "path analysis of media frustration toward Venezuelan migrants",
 		"slides": "https://docs.google.com/presentation/d/e/2PACX-1vR0U_7dlcFYhK9441ajghJRsdbxn3LtokVBFtb9Da5FHyvijYYD8KYgwYnmogCoPw/pub?start=false&loop=false&delayms=3000",
-		"thumbAlt": "Directed statistical path model with residual variances linking cumulative arriving migrants to media frustration variables for infrastructure, migration, government, and geopolitics."
+		"thumbAlt": "Statistical path model from 1,360 coded newspaper articles (2015–2020) linking Cumulative Arrivals (CAM) to frustration toward Infrastructure (FI), Migrants (FM), Government (FGv), and Geopolitics (FG), showing positive, negative (CAM to FG, -0.36), residual, and covariance coefficients."
 	}
 }

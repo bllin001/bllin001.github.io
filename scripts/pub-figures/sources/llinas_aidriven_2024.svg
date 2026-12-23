@@ -1,71 +1,115 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
   <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1f2429"/>
+    </marker>
+    <marker id="arr-cobalt" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#00508c"/>
+    </marker>
     <style>
       text { font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; }
-      .cap { font-size: 36px; font-weight: 600; fill: #1f2429; }
-      .cap-cobalt { font-size: 36px; font-weight: 600; fill: #00508c; }
-      .ink-stroke { fill: none; stroke: #1f2429; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
-      .ink-fill { fill: #1f2429; }
-      .cob-stroke { fill: none; stroke: #00508c; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
-      .cob-fill { fill: #00508c; }
-      .arr { fill: #9ca5b0; }
+      .eyebrow { fill: #57606a; font-weight: 600; font-size: 21px; letter-spacing: 0.04em; }
+      .host-lbl { fill: #57606a; font-weight: 600; font-size: 17px; letter-spacing: 0.03em; }
+      .title { fill: #1f2429; font-weight: 700; font-size: 22px; }
+      .title-cobalt { fill: #003a66; font-weight: 700; font-size: 22px; }
+      .lbl-white { fill: #fdfcfa; font-weight: 700; font-size: 22px; }
+      .sub { fill: #57606a; font-weight: 500; font-size: 18.5px; }
+      .sub-cobalt { fill: #00508c; font-weight: 500; font-size: 18.5px; }
+      .lbl-white-sm { fill: #dce9f4; font-weight: 500; font-size: 18.5px; }
+      .badge-txt { fill: #fdfcfa; font-weight: 700; font-size: 20px; }
+      .badge-txt-inv { fill: #003a66; font-weight: 700; font-size: 20px; }
+      .box { fill: #f6f4ef; stroke: #1f2429; stroke-width: 2.8; }
+      .box-cobalt { fill: #e6eef5; stroke: #00508c; stroke-width: 3; }
+      .box-solid { fill: #00508c; stroke: #003a66; stroke-width: 2.8; }
+      .host-frame { fill: none; stroke: #57606a; stroke-width: 2.2; stroke-dasharray: 9 7; stroke-opacity: 0.65; }
+      .line { fill: none; stroke: #1f2429; stroke-width: 3; stroke-linecap: round; }
+      .line-cobalt { fill: none; stroke: #00508c; stroke-width: 3.2; stroke-linecap: round; }
+      .badge { fill: #1f2429; }
+      .badge-cobalt { fill: #00508c; }
+      .badge-inv { fill: #dce9f4; }
     </style>
   </defs>
 
-  <!-- Step 1: Scanned document -->
-  <text x="234" y="294" text-anchor="middle" class="cap">Scanned document</text>
-  <g transform="translate(136, 336)">
-    <!-- 4 corner scan brackets -->
-    <path d="M 6 52 L 6 16 Q 6 6 16 6 L 52 6" class="ink-stroke"/>
-    <path d="M 144 6 L 180 6 Q 190 6 190 16 L 190 52" class="ink-stroke"/>
-    <path d="M 6 144 L 6 180 Q 6 190 16 190 L 52 190" class="ink-stroke"/>
-    <path d="M 144 190 L 180 190 Q 190 190 190 180 L 190 144" class="ink-stroke"/>
-    <!-- Inner folded page -->
-    <path d="M 52 38 L 116 38 L 146 68 L 146 160 L 52 160 Z" fill="none" stroke="#1f2429" stroke-width="9" stroke-linejoin="round"/>
-    <path d="M 116 38 L 116 68 L 146 68" fill="none" stroke="#1f2429" stroke-width="7" stroke-linejoin="round"/>
-    <!-- Document lines + scan bar -->
-    <line x1="72" y1="68" x2="104" y2="68" stroke="#1f2429" stroke-width="8" stroke-linecap="round"/>
-    <line x1="30" y1="100" x2="166" y2="100" stroke="#00508c" stroke-width="9" stroke-linecap="round"/>
-    <line x1="72" y1="130" x2="126" y2="130" stroke="#1f2429" stroke-width="8" stroke-linecap="round"/>
+  <!-- Eyebrow -->
+  <text x="640" y="76" text-anchor="middle" class="eyebrow">ACCESSIBILITY OCR APP &#x00B7; NOUGAT PIPELINE</text>
+
+  <!-- Outer dashed server frame matching app-flowchart.drawio -->
+  <rect x="44" y="136" width="1192" height="432" rx="18" class="host-frame"/>
+  <rect x="74" y="120" width="234" height="32" rx="6" fill="#ffffff"/>
+  <text x="191" y="142" text-anchor="middle" class="host-lbl">HUGGING FACE SPACE</text>
+
+  <!-- Stage 1: Upload PDF (Streamlit Frontend) -->
+  <rect x="78" y="206" width="334" height="292" rx="14" class="box"/>
+  <circle cx="120" cy="252" r="19" class="badge"/>
+  <text x="120" y="259" text-anchor="middle" class="badge-txt">1</text>
+  <text x="154" y="260" class="title">Upload PDF</text>
+  <line x1="104" y1="288" x2="386" y2="288" stroke="#57606a" stroke-width="1.6" stroke-opacity="0.45"/>
+
+  <!-- Mini scan-page icon -->
+  <g transform="translate(215, 310)">
+    <path d="M 4 20 L 4 8 Q 4 4 8 4 L 20 4" fill="none" stroke="#1f2429" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 40 4 L 52 4 Q 56 4 56 8 L 56 20" fill="none" stroke="#1f2429" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 4 44 L 4 56 Q 4 60 8 60 L 20 60" fill="none" stroke="#1f2429" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 40 60 L 52 60 Q 56 60 56 56 L 56 44" fill="none" stroke="#1f2429" stroke-width="4" stroke-linecap="round"/>
+    <rect x="14" y="13" width="32" height="38" rx="3" fill="none" stroke="#1f2429" stroke-width="3.2"/>
+    <line x1="10" y1="32" x2="50" y2="32" stroke="#00508c" stroke-width="4" stroke-linecap="round"/>
   </g>
+  <text x="245" y="410" text-anchor="middle" class="sub">Streamlit frontend</text>
+  <text x="245" y="440" text-anchor="middle" class="sub">Scanned poems &amp; docs</text>
+  <text x="245" y="470" text-anchor="middle" class="sub">Image-only PDFs</text>
 
-  <!-- Arrow 1 -->
-  <polygon points="374,412 438,412 438,374 494,434 438,494 438,456 374,456" class="arr"/>
+  <!-- Arrow 1 -> 2 -->
+  <line x1="412" y1="352" x2="467" y2="352" class="line" marker-end="url(#arr-ink)"/>
 
-  <!-- Step 2: OCR model (AI chip) -->
-  <text x="640" y="294" text-anchor="middle" class="cap-cobalt">OCR model</text>
-  <g transform="translate(540, 336)">
-    <!-- Chip body -->
-    <rect x="52" y="52" width="96" height="96" rx="14" fill="#e6eef5" stroke="#00508c" stroke-width="8"/>
-    <text x="100" y="114" text-anchor="middle" font-size="40" font-weight="700" fill="#00508c">AI</text>
-    <!-- Top pins & nodes -->
-    <path d="M 78 52 L 78 24 L 64 12" class="cob-stroke"/><circle cx="58" cy="8" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
-    <line x1="100" y1="52" x2="100" y2="16" class="cob-stroke"/><circle cx="100" cy="8" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
-    <path d="M 122 52 L 122 24 L 136 12" class="cob-stroke"/><circle cx="142" cy="8" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
-    <!-- Bottom pins & nodes -->
-    <path d="M 78 148 L 78 176 L 64 188" class="cob-stroke"/><circle cx="58" cy="192" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
-    <line x1="100" y1="148" x2="100" y2="184" class="cob-stroke"/><circle cx="100" cy="192" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
-    <path d="M 122 148 L 122 176 L 136 188" class="cob-stroke"/><circle cx="142" cy="192" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
-    <!-- Left pins & nodes -->
-    <path d="M 52 78 L 24 78 L 12 64" class="cob-stroke"/><circle cx="8" cy="58" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
-    <line x1="52" y1="100" x2="16" y2="100" class="cob-stroke"/><circle cx="8" cy="100" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
-    <path d="M 52 122 L 24 122 L 12 136" class="cob-stroke"/><circle cx="8" cy="142" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
-    <!-- Right pins & nodes -->
-    <path d="M 148 78 L 176 78 L 188 64" class="cob-stroke"/><circle cx="192" cy="58" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
-    <line x1="148" y1="100" x2="184" y2="100" class="cob-stroke"/><circle cx="192" cy="100" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
-    <path d="M 148 122 L 176 122 L 188 136" class="cob-stroke"/><circle cx="192" cy="142" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
+  <!-- Stage 2: Nougat OCR (solid cobalt focus node) -->
+  <rect x="473" y="206" width="334" height="292" rx="14" class="box-solid"/>
+  <circle cx="515" cy="252" r="19" class="badge-inv"/>
+  <text x="515" y="259" text-anchor="middle" class="badge-txt-inv">2</text>
+  <text x="549" y="260" class="lbl-white">Nougat OCR</text>
+  <line x1="499" y1="288" x2="781" y2="288" stroke="#dce9f4" stroke-width="1.6" stroke-opacity="0.45"/>
+
+  <!-- Mini AI chip icon -->
+  <g transform="translate(608, 310)">
+    <rect x="14" y="14" width="36" height="36" rx="7" fill="none" stroke="#dce9f4" stroke-width="3.6"/>
+    <text x="32" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#fdfcfa">AI</text>
+    <line x1="24" y1="4" x2="24" y2="14" stroke="#dce9f4" stroke-width="3" stroke-linecap="round"/>
+    <line x1="40" y1="4" x2="40" y2="14" stroke="#dce9f4" stroke-width="3" stroke-linecap="round"/>
+    <line x1="24" y1="50" x2="24" y2="60" stroke="#dce9f4" stroke-width="3" stroke-linecap="round"/>
+    <line x1="40" y1="50" x2="40" y2="60" stroke="#dce9f4" stroke-width="3" stroke-linecap="round"/>
+    <line x1="4" y1="24" x2="14" y2="24" stroke="#dce9f4" stroke-width="3" stroke-linecap="round"/>
+    <line x1="4" y1="40" x2="14" y2="40" stroke="#dce9f4" stroke-width="3" stroke-linecap="round"/>
+    <line x1="50" y1="24" x2="60" y2="24" stroke="#dce9f4" stroke-width="3" stroke-linecap="round"/>
+    <line x1="50" y1="40" x2="60" y2="40" stroke="#dce9f4" stroke-width="3" stroke-linecap="round"/>
   </g>
+  <text x="640" y="410" text-anchor="middle" class="lbl-white-sm">Visual Transformer</text>
+  <text x="640" y="440" text-anchor="middle" class="lbl-white-sm">Backend OCR engine</text>
+  <text x="640" y="470" text-anchor="middle" class="lbl-white-sm">Extract text &#x2192; markup</text>
 
-  <!-- Arrow 2 -->
-  <polygon points="786,412 850,412 850,374 906,434 850,494 850,456 786,456" class="arr"/>
+  <!-- Arrow 2 -> 3 -->
+  <line x1="807" y1="352" x2="862" y2="352" class="line-cobalt" marker-end="url(#arr-cobalt)"/>
 
-  <!-- Step 3: Extracted text -->
-  <text x="1046" y="294" text-anchor="middle" class="cap">Extracted text</text>
-  <g transform="translate(950, 344)">
-    <text x="48" y="92" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="112" font-weight="700" fill="#1f2429">A</text>
-    <line x1="112" y1="42" x2="178" y2="42" stroke="#1f2429" stroke-width="13" stroke-linecap="round"/>
-    <line x1="112" y1="84" x2="178" y2="84" stroke="#1f2429" stroke-width="13" stroke-linecap="round"/>
-    <line x1="10" y1="126" x2="178" y2="126" stroke="#1f2429" stroke-width="13" stroke-linecap="round"/>
-    <line x1="10" y1="168" x2="146" y2="168" stroke="#1f2429" stroke-width="13" stroke-linecap="round"/>
+  <!-- Stage 3: Readable Output -->
+  <rect x="868" y="206" width="334" height="292" rx="14" class="box-cobalt"/>
+  <circle cx="910" cy="252" r="19" class="badge-cobalt"/>
+  <text x="910" y="259" text-anchor="middle" class="badge-txt">3</text>
+  <text x="944" y="260" class="title-cobalt">Readable Output</text>
+  <line x1="894" y1="288" x2="1176" y2="288" stroke="#00508c" stroke-width="1.6" stroke-opacity="0.35"/>
+
+  <!-- Mini text-output icon -->
+  <g transform="translate(1002, 310)">
+    <text x="16" y="34" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-weight="700" fill="#003a66">A</text>
+    <line x1="36" y1="16" x2="62" y2="16" stroke="#00508c" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="36" y1="30" x2="62" y2="30" stroke="#00508c" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="4" y1="45" x2="62" y2="45" stroke="#00508c" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="4" y1="58" x2="48" y2="58" stroke="#00508c" stroke-width="4.5" stroke-linecap="round"/>
   </g>
+  <text x="1035" y="410" text-anchor="middle" class="sub-cobalt">Markdown file (.md)</text>
+  <text x="1035" y="440" text-anchor="middle" class="sub-cobalt">Display &amp; download</text>
+  <text x="1035" y="470" text-anchor="middle" class="sub-cobalt">Screen-reader ready</text>
+
+  <!-- Bottom evaluation strip (verified from accepted MSVSCC 2024 abstract) -->
+  <rect x="260" y="618" width="760" height="82" rx="14" class="box"/>
+  <text x="530" y="667" text-anchor="middle" font-size="21" font-weight="600" fill="#1f2429">Evaluated on 12 scanned documents</text>
+  <rect x="756" y="635" width="236" height="48" rx="9" class="box-cobalt"/>
+  <text x="874" y="667" text-anchor="middle" font-size="22" font-weight="700" fill="#003a66">BLEU = 0.918</text>
 </svg>

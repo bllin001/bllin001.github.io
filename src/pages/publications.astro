@@ -60,6 +60,9 @@ const talkThumbModules = import.meta.glob<{ default: ImageMetadata }>('../assets
 function getTalkThumb(id: string): ImageMetadata | undefined {
 	return talkThumbModules[`../assets/talks/${id}.png`]?.default;
 }
+function getTalkThumbDark(id: string): ImageMetadata | undefined {
+	return talkThumbModules[`../assets/talks/${id}-dark.png`]?.default;
+}
 
 const byType = CATEGORY_ORDER.filter((c) => c !== 'presentation')
 	.map((category) => ({
@@ -298,6 +301,8 @@ const publicationsJsonLd = {
 								.filter(Boolean)
 								.join(' '),
 						);
+						const talkThumbDark = getTalkThumbDark(data.id);
+						const hasAdaptiveTalkThumb = Boolean(talkThumb && talkThumbDark);
 						return (
 							<li
 								class:list={['pub-row', !talkThumb && 'pub-row--textonly']}
@@ -305,16 +310,41 @@ const publicationsJsonLd = {
 								data-search={searchBlob}
 							>
 								{talkThumb && (
-									<div class="pub-thumb">
-										<Image
-											src={talkThumb}
-											alt={data.thumbAlt ?? `Slide figure from ${data.title}`}
-											width={336}
-											height={210}
-											widths={[220, 336, 520]}
-											sizes="(max-width: 46em) 16rem, 10.5rem"
-											loading="lazy"
-										/>
+									<div class:list={['pub-thumb', hasAdaptiveTalkThumb && 'pub-thumb--adaptive']}>
+										{hasAdaptiveTalkThumb && talkThumbDark ? (
+											<>
+												<Image
+													class="ink-art ink-light"
+													src={talkThumb}
+													alt={data.thumbAlt ?? `Slide figure from ${data.title}`}
+													width={336}
+													height={210}
+													widths={[220, 336, 520]}
+													sizes="(max-width: 46em) 16rem, 10.5rem"
+													loading="lazy"
+												/>
+												<Image
+													class="ink-art ink-dark"
+													src={talkThumbDark}
+													alt={data.thumbAlt ?? `Slide figure from ${data.title}`}
+													width={336}
+													height={210}
+													widths={[220, 336, 520]}
+													sizes="(max-width: 46em) 16rem, 10.5rem"
+													loading="lazy"
+												/>
+											</>
+										) : (
+											<Image
+												src={talkThumb}
+												alt={data.thumbAlt ?? `Slide figure from ${data.title}`}
+												width={336}
+												height={210}
+												widths={[220, 336, 520]}
+												sizes="(max-width: 46em) 16rem, 10.5rem"
+												loading="lazy"
+											/>
+										)}
 									</div>
 								)}
 								<div>
