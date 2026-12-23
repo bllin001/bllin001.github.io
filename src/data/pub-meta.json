@@ -23,7 +23,6 @@
 		"featured": true,
 		"newsLabel": "narratives-to-system-dynamics modeling",
 		"code": "https://github.com/bllin001/narrative-characterization",
-		"blog": "https://ws-dl.blogspot.com/2025/01/2025-01-22-from-narrative-to-conceptualization.html",
 		"thumbAlt": "Flowchart of the iterative archetype evaluation pipeline converting narratives via LLM prompting into system dynamics models evaluated quantitatively and qualitatively."
 	},
 	"martinez_enhancing_2024": {
@@ -47,12 +46,14 @@
 		"featured": false,
 		"newsLabel": "AI-driven OCR accessibility app",
 		"code": "https://github.com/bllin001/storymodelers-ocr-documents-art-app",
+		"slides": "https://docs.google.com/presentation/d/1Aq99fDD6Eg1xTD42ZfLjQyMQV7Vl4nya/edit?usp=sharing&ouid=113517666274224624203&rtpof=true&sd=true",
 		"blog": "https://ws-dl.blogspot.com/2024/07/2024-07-31-improving-learning-for-all.html",
 		"thumbAlt": "Workflow diagram showing a scanned document processed by the Nougat AI OCR model into extracted readable text."
 	},
 	"llinas_assessing_2023_msvscc": {
 		"featured": false,
 		"newsLabel": "path analysis of media frustration toward Venezuelan migrants",
+		"slides": "https://docs.google.com/presentation/d/e/2PACX-1vR0U_7dlcFYhK9441ajghJRsdbxn3LtokVBFtb9Da5FHyvijYYD8KYgwYnmogCoPw/pub?start=false&loop=false&delayms=3000",
 		"thumbAlt": "Directed statistical path model with residual variances linking cumulative arriving migrants to media frustration variables for infrastructure, migration, government, and geopolitics."
 	}
 }
