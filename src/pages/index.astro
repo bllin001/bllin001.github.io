@@ -254,58 +254,62 @@ const homeJsonLd = {
 <Layout title={pageTitle} isHome={true} hasBibDialog={true} jsonLd={homeJsonLd}>
 	<section class="band band--opening">
 		<div class="container">
-			<h1 class="opening-title">Applying AI across science, engineering, and society</h1>
-
 			<div class="opening-grid">
-				<Image
-					class="portrait"
-					src={profileImg}
-					alt="Portrait of Brian Llinás"
-					width={376}
-					height={470}
-					widths={[188, 376, 564]}
-					sizes="(max-width: 38em) 7.75rem, (max-width: 52em) 10rem, 11.75rem"
-					fetchpriority="high"
-					loading="eager"
-				/>
-
-				<div class="opening-bio">
-					<p>
-						I am a Computer Science Ph.D. student in the{' '}
-						<a href={SITE.advisors.wsdl} target="_blank" rel="noopener noreferrer">
-							Web Science and Digital Libraries (WS-DL)
-						</a>{' '}
-						group at Old Dominion University, advised by{' '}
-						<a href={SITE.advisors.nelson} target="_blank" rel="noopener noreferrer">
-							Dr.&nbsp;Michael Nelson
-						</a>
-						. My dissertation explores how multimodal AI turns web archives and digital collections into evidence-grounded multimedia stories.
-					</p>
-					<p>
-						I also work as a Graduate Research Assistant (GRA) with{' '}
-						<a href={SITE.advisors.park} target="_blank" rel="noopener noreferrer">
-							Dr.&nbsp;Hyoshin Park
-						</a>{' '}
-						in Engineering Management &amp; Systems Engineering (EMSE) on adaptive AI for autonomous decision-making, and previously collaborated with{' '}
-						<a href={SITE.advisors.storymodelers} target="_blank" rel="noopener noreferrer">
-							Storymodelers
-						</a>{' '}
-						at the Virginia Modeling, Analysis &amp; Simulation Center (VMASC) on generative AI for simulation. Originally from Barranquilla, Colombia (B.S., Universidad del Norte).
-					</p>
-					<p class="opening-role">{SITE.role} &middot; {SITE.institution} &middot; {SITE.location}</p>
+				<div class="opening-main">
+					<h1 class="opening-title">Applying AI across science, engineering, and society</h1>
+					<p class="opening-role">{SITE.role} &middot; Old&nbsp;Dominion&nbsp;University &middot; {SITE.location}</p>
+					<div class="opening-bio">
+						<p>
+							I am a Computer Science Ph.D. student in the{' '}
+							<a href={SITE.advisors.wsdl} target="_blank" rel="noopener noreferrer">
+								Web Science and Digital Libraries (WS-DL)
+							</a>{' '}
+							group at Old Dominion University, advised by{' '}
+							<a href={SITE.advisors.nelson} target="_blank" rel="noopener noreferrer">
+								Dr.&nbsp;Michael Nelson
+							</a>
+							. My dissertation explores how multimodal AI turns web archives and digital collections into evidence-grounded multimedia stories.
+						</p>
+						<p>
+							I also work as a Graduate Research Assistant (GRA) with{' '}
+							<a href={SITE.advisors.park} target="_blank" rel="noopener noreferrer">
+								Dr.&nbsp;Hyoshin Park
+							</a>{' '}
+							in Engineering Management &amp; Systems Engineering (EMSE) on adaptive AI for autonomous decision-making, and previously collaborated with{' '}
+							<a href={SITE.advisors.storymodelers} target="_blank" rel="noopener noreferrer">
+								Storymodelers
+							</a>{' '}
+							at the Virginia Modeling, Analysis &amp; Simulation Center (VMASC) on generative AI for simulation. Originally from Barranquilla, Colombia (B.S., Universidad del Norte).
+						</p>
+					</div>
 				</div>
 
-				<div class="opening-rail">
-					<a
-						class="cta-primary"
-						href="/CV_EN_Brian_Llinas.pdf"
-						target="_blank"
-						rel="noopener noreferrer"
-						aria-label="Download CV (PDF)"
-					>
-						<LinkIcon name="download" />
-						<span>Download CV</span>
-					</a>
+				<aside class="opening-rail" aria-label="Portrait and academic profiles">
+					<div class="opening-identity">
+						<div class="portrait-frame">
+							<Image
+								class="portrait"
+								src={profileImg}
+								alt="Portrait of Brian Llinás"
+								width={376}
+								height={470}
+								widths={[188, 376, 564]}
+								sizes="(max-width: 42em) 6.5rem, (max-width: 56em) 9.5rem, 13.5rem"
+								fetchpriority="high"
+								loading="eager"
+							/>
+						</div>
+						<a
+							class="cta-primary"
+							href="/CV_EN_Brian_Llinas.pdf"
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="Download CV (PDF)"
+						>
+							<LinkIcon name="download" />
+							<span>Download CV</span>
+						</a>
+					</div>
 					<ul class="profile-links" role="list">
 						<li>
 							<a href={`mailto:${SITE.email}`}>
@@ -322,7 +326,7 @@ const homeJsonLd = {
 							</li>
 						))}
 					</ul>
-				</div>
+				</aside>
 			</div>
 		</div>
 	</section>
@@ -429,7 +433,7 @@ const homeJsonLd = {
 										width={760}
 										height={428}
 										widths={[360, 560, 760, 960]}
-										sizes="(max-width: 52em) min(92vw, 38rem), 36rem"
+										sizes="(max-width: 56em) min(92vw, 34rem), 28rem"
 										loading="lazy"
 									/>
 									<Image
@@ -439,7 +443,7 @@ const homeJsonLd = {
 										width={760}
 										height={428}
 										widths={[360, 560, 760, 960]}
-										sizes="(max-width: 52em) min(92vw, 38rem), 36rem"
+										sizes="(max-width: 56em) min(92vw, 34rem), 28rem"
 										loading="lazy"
 									/>
 								</div>

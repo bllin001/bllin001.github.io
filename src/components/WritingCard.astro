@@ -18,10 +18,11 @@ const hasArt = Boolean(data.cover && data.coverDark);
 const hasPhoto = Boolean(data.cover && !data.coverDark);
 const imgSizes =
 	variant === 'lead'
-		? '(max-width: 56em) min(92vw, 34rem), 30rem'
+		? '(max-width: 56em) min(92vw, 36rem), 32rem'
 		: variant === 'compact'
-			? '(max-width: 42em) min(92vw, 24rem), 14rem'
-			: '(max-width: 56em) min(92vw, 32rem), 22rem';
+			? '(max-width: 42em) min(92vw, 24rem), 13rem'
+			: '(max-width: 56em) min(92vw, 28rem), 22rem';
+const venueText = data.venue.replace('WS-DL', 'WS\u2011DL');
 ---
 
 <article class:list={['bento-card', `bento-card--${variant}`]}>
@@ -33,7 +34,7 @@ const imgSizes =
 					src={data.cover}
 					alt={data.coverAlt ?? ''}
 					width={640}
-					height={400}
+					height={360}
 					widths={[320, 480, 640, 860]}
 					sizes={imgSizes}
 					loading={eager ? 'eager' : 'lazy'}
@@ -43,7 +44,7 @@ const imgSizes =
 					src={data.coverDark}
 					alt={data.coverAlt ?? ''}
 					width={640}
-					height={400}
+					height={360}
 					widths={[320, 480, 640, 860]}
 					sizes={imgSizes}
 					loading={eager ? 'eager' : 'lazy'}
@@ -55,7 +56,7 @@ const imgSizes =
 				src={data.cover}
 				alt={data.coverAlt ?? ''}
 				width={640}
-				height={400}
+				height={360}
 				widths={[320, 480, 640, 860]}
 				sizes={imgSizes}
 				loading={eager ? 'eager' : 'lazy'}
@@ -80,10 +81,8 @@ const imgSizes =
 			</a>
 		</div>
 		<div class="writing-venue">
-			<time datetime={data.date}>{formatShortDate(data.date)}</time>
-			{' · '}{data.venue.replace('WS-DL', 'WS\u2011DL')}
-			{' · '}~{data.readTimeMinutes} min read
-			{' · '}{data.kind}
+			<span><time datetime={data.date}>{formatShortDate(data.date)}</time> &middot; {venueText}</span>
+			<span class="writing-venue-sub">~{data.readTimeMinutes}&nbsp;min&nbsp;read &middot; {data.kind}</span>
 		</div>
 		<p class="bento-excerpt">{data.summary}</p>
 		{(data.codeUrl || isExternal) && (

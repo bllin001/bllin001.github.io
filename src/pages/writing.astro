@@ -83,7 +83,7 @@ const writingJsonLd = {
 		<div class="container">
 			<ul class="writing-bento writing-bento--index" role="list">
 				{posts.map((entry, idx) => (
-					<li class={idx === 0 ? 'bento-index-lead' : idx === 1 ? 'bento-index-tall' : idx < 4 ? 'bento-index-half' : 'bento-index-third'}>
+					<li class={idx === 0 ? 'bento-index-lead' : 'bento-index-card'}>
 						<WritingCard entry={entry} eager={idx === 0} variant={idx === 0 ? 'lead' : 'bento'} />
 					</li>
 				))}

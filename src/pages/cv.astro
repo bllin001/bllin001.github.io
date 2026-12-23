@@ -121,7 +121,18 @@ const cvJsonLd = {
 		<div class="container page-head-row">
 			<div>
 				<h1 class="page-title">Curriculum Vitae</h1>
-				<p class="page-subtitle">Updated Dec 2026 &middot; {SITE.role}, {SITE.institution}</p>
+				<p class="page-subtitle">Updated Dec 2026 &middot; {SITE.role}, Old&nbsp;Dominion&nbsp;University</p>
+				<nav class="cv-jump" aria-label="CV sections">
+					<a href="#education">Education</a>
+					<a href="#experience">Experience</a>
+					<a href="#grants">Grants</a>
+					<a href="#teaching">Teaching</a>
+					<a href="#service">Service</a>
+					<a href="#honors">Honors</a>
+					{cvData.software?.length > 0 && <a href="#software">Software</a>}
+					{cvPresentations.length > 0 && <a href="#talks">Talks</a>}
+					<a href="#skills">Skills</a>
+				</nav>
 			</div>
 			<div class="cv-actions">
 				<a
@@ -138,7 +149,7 @@ const cvJsonLd = {
 		</div>
 	</section>
 
-	<section class="band band--bg">
+	<section class="band band--bg" id="education">
 		<div class="container asymmetric-band">
 			<div class="asymmetric-rail">
 				<h2>Education</h2>
@@ -198,7 +209,7 @@ const cvJsonLd = {
 		</div>
 	</section>
 
-	<section class="band band--surface">
+	<section class="band band--surface" id="teaching">
 		<div class="container asymmetric-band">
 			<div class="asymmetric-rail">
 				<h2>Teaching</h2>
@@ -217,7 +228,7 @@ const cvJsonLd = {
 		</div>
 	</section>
 
-	<section class="band band--bg">
+	<section class="band band--bg" id="service">
 		<div class="container asymmetric-band">
 			<div class="asymmetric-rail">
 				<h2>Academic Service</h2>
@@ -236,7 +247,7 @@ const cvJsonLd = {
 		</div>
 	</section>
 
-	<section class="band band--surface">
+	<section class="band band--surface" id="honors">
 		<div class="container asymmetric-band">
 			<div class="asymmetric-rail">
 				<h2>Honors &amp; Awards</h2>
@@ -255,7 +266,7 @@ const cvJsonLd = {
 	</section>
 
 	{cvData.software?.length > 0 && (
-		<section class="band band--bg">
+		<section class="band band--bg" id="software">
 			<div class="container asymmetric-band">
 				<div class="asymmetric-rail">
 					<h2>Software</h2>
@@ -284,7 +295,7 @@ const cvJsonLd = {
 	)}
 
 	{cvPresentations.length > 0 && (
-		<section class="band band--surface">
+		<section class="band band--surface" id="talks">
 			<div class="container asymmetric-band">
 				<div class="asymmetric-rail">
 					<h2>Talks &amp; Presentations</h2>
@@ -345,7 +356,7 @@ const cvJsonLd = {
 		</section>
 	)}
 
-	<section class="band band--bg">
+	<section class="band band--bg" id="skills">
 		<div class="container asymmetric-band">
 			<div class="asymmetric-rail">
 				<h2>Technical Skills</h2>

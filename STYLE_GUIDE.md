@@ -1,15 +1,15 @@
 # Website Style & Content Guide
 
-This site uses a wide-format (`clamp(60rem, 90vw, 74rem)`) archival monograph layout with alternating full-bleed tonal bands, asymmetric sticky-label ledgers, and floating transparent light/dark figures so peer-reviewed research takes visual priority over decorative chrome.
+This site uses a wide-format (`clamp(60rem, 90vw, 74rem)`) archival broadsheet monograph layout with a unified two-zone opening spread, alternating full-bleed tonal bands, asymmetric sticky-label ledgers, and floating transparent light/dark figures so peer-reviewed research takes visual priority over decorative chrome.
 
 ## 1. Color Palette — 60-30-10 Rule (Cobalt Blue, CVD-Safe)
 
 | Role | Light Mode | Dark Mode | Purpose |
 | :--- | :--- | :--- | :--- |
-| **60% Dominant** | `#fafbfd` (band `#edf2f7`, surface `#f1f5f9`) | `#0c1118` (band `#080c12`, surface `#131b26`) | Crisp gallery paper / deep marine ink |
-| **30% Secondary** | `#141920` (muted `#4a5568`, rule `#d5dde7`) | `#ecf0f3` (muted `#98a6b8`, rule `#233041`) | Body text, metadata, hairline rules |
-| **10% Accent** | `#004c8a` (hover `#003868`) | `#74baf5` (hover `#98cdf8`) | Primary action, links, active indicators, BibTeX/focus rules (8.6:1 / 8.9:1 AAA) |
-| **UI Control Borders** | `#697687` | `#69798e` | Input/segmented control outlines (>4.1:1, WCAG 1.4.11) |
+| **60% Dominant** | `#f9fafc` (band `#eef2f6`, surface `#f0f4f8`, card `#ffffff`, mat `#dde4ec`) | `#0b1017` (band `#070b10`, surface `#101722`, card `#131c29`, mat `#172130`) | Crisp gallery sheet / deep marine ink |
+| **30% Secondary** | `#131921` (muted `#475364`, rule `#cfd8e3`) | `#edf1f5` (muted `#9aa9bc`, rule `#213044`) | Body text, metadata, hairline rules |
+| **10% Accent** | `#004a87` (hover `#003462`) | `#73bdf8` (hover `#9bd2fb`) | Primary action, links, active indicators, BibTeX/focus rules (8.8:1 / 9.2:1 AAA) |
+| **UI Control Borders** | `#627082` | `#6a7b91` | Input/segmented control outlines (>4.2:1, WCAG 1.4.11) |
 | **Paper Figure Plate** | `#ffffff` | `#eef1f5` | Non-inverted light plate behind unpaired raw PDF figures |
 
 - Default follows OS `prefers-color-scheme` via `<meta name="color-scheme" content="light dark">` plus `light-dark()`.
@@ -30,7 +30,7 @@ This site uses a wide-format (`clamp(60rem, 90vw, 74rem)`) archival monograph la
 | **Peer-reviewed journals, conferences & arXiv** | Faithful **real figure from the paper** (`src/assets/pubs/<bibkey>.png`), optionally paired with a dark-mode variant (`<bibkey>-dark.png`) recolored strictly into the 60-30-10 cobalt + charcoal/ink palette via `scripts/pub-figures/build.py` (transparent RGBA floating directly on `--bg`, original sources kept in `scripts/pub-figures/sources/`). Unpaired raw PDF figures fall back to `object-fit: contain` on `--plate` (never inverted in dark mode). | Decorative AI art, invented/altered data, stock imagery, `cover`-cropped plots, CSS-inverted chart colors. |
 | **Non-peer-reviewed presentations & talks (MSVSCC, Expo)** | Faithful **content-slide or diagram adaptation** from the author's slides/PDF, optionally paired in the 60-30-10 cobalt + charcoal/ink palette (`src/assets/pubs/<bibkey>.png` or `src/assets/talks/<id>.png` + `-dark.png` via `scripts/pub-figures/build.py`). Real presentation photos or posters stay un-inverted on `--plate`; cropped title slides only as fallback; text-only (`pub-row--textonly`) when no visual material exists. | Decorative AI art, redundant uncropped title slides when a real diagram exists, expiring external hotlinks, counting unrefereed presentations in `Publications`. |
 | **Blog posts & outreach (`/writing`)** | Paired transparent **monochrome ink-line + muted cobalt** spot illustrations (`<slug>.png` + `<slug>-dark.png`, 16:9) floating directly on `--bg` for full visual uniformity across all 7 posts. Clean typographic cover if none. | Expiring external hotlinks (`googleusercontent`, `wixstatic`), generic stock graphics, mixed neon graphics. |
-| **Homepage `Applied AI Research` & `Recent Blog Posts`** | `Applied AI Research`: asymmetric editorial showcase with the dissertation pillar featured wide above the two GRA pillars side by side (`src/assets/research/<icon>.png` + `-dark.png`). `Selected Publications` & `/publications` use large readable `clamp(17rem, 30vw, 26.5rem)` (`16:10`) figure plates with click-to-enlarge modal previews. `Recent Blog Posts` (3 posts) and `/writing` (7 posts) use asymmetric Bento grids of tonal surface tiles (`--surface`) with transparent spot illustrations. | Mismatched aspect ratios across media grids, nested bordered card cages inside cards. |
+| **Homepage `Applied AI Research` & `Recent Blog Posts`** | `Applied AI Research`: dissertation pillar on a cobalt-ruled feature plate above the two open GRA pillars side by side (`src/assets/research/<icon>.png` + `-dark.png`). `Selected Publications` & `/publications` use large readable `clamp(17.5rem, 31vw, 27rem)` (`16:10`) figure plates with click-to-enlarge modal previews (touch-visible zoom cue on coarse pointers). `Recent Blog Posts` (3 posts) uses an asymmetric 2-column Bento showcase; `/writing` (7 posts) uses a symmetric `1 + 3 + 3` editorial grid of elevated plates (`--card-bg`) with transparent spot illustrations. | Mismatched aspect ratios across media grids, nested bordered card cages inside cards. |
 
 ### Locked Editorial Ink Illustration Prompt Template
 
