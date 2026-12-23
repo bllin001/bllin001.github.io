@@ -21,7 +21,26 @@ const publications = pubEntries
 	.map((entry) => entry.data)
 	.sort((a, b) => b.sortKey - a.sortKey || a.title.localeCompare(b.title));
 
+const citablePubs = publications.filter((p) => p.category !== 'presentation');
+const presentations = publications.filter((p) => p.category === 'presentation');
+
 const talks = (await getCollection('talks')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+
+type CombinedTalkItem =
+	| { kind: 'talk'; sortKey: number; data: (typeof talks)[number]['data'] }
+	| { kind: 'presentation'; sortKey: number; entry: (typeof presentations)[number] };
+
+const combinedTalks: CombinedTalkItem[] = [
+	...talks.map(({ data }) => {
+		const [y = 0, m = 0] = data.date.split('-').map((part) => Number(part) || 0);
+		return { kind: 'talk' as const, sortKey: y * 100 + m, data };
+	}),
+	...presentations.map((entry) => ({
+		kind: 'presentation' as const,
+		sortKey: entry.sortKey,
+		entry,
+	})),
+].sort((a, b) => b.sortKey - a.sortKey);
 
 const pubMeta = pubMetaJson as Record<string, PubMeta>;
 
@@ -39,22 +58,24 @@ function getTalkThumb(id: string): ImageMetadata | undefined {
 	return talkThumbModules[`../assets/talks/${id}.png`]?.default;
 }
 
-const byType = CATEGORY_ORDER.map((category) => ({
-	key: category,
-	label: CATEGORY_LABELS[category],
-	items: publications.filter((p) => p.category === category),
-})).filter((group) => group.items.length > 0);
+const byType = CATEGORY_ORDER.filter((c) => c !== 'presentation')
+	.map((category) => ({
+		key: category,
+		label: CATEGORY_LABELS[category],
+		items: citablePubs.filter((p) => p.category === category),
+	}))
+	.filter((group) => group.items.length > 0);
 
-const years = [...new Set(publications.map((p) => p.year))].sort((a, b) => b - a);
+const years = [...new Set(citablePubs.map((p) => p.year))].sort((a, b) => b - a);
 const byYear = years.map((year) => ({
 	key: String(year),
 	label: String(year),
-	items: publications.filter((p) => p.year === year),
+	items: citablePubs.filter((p) => p.year === year),
 }));
 
 const pageTitle = `Publications — ${SITE.name}`;
 const pageDescription =
-	'Peer-reviewed journal articles, conference papers, preprints, and presentations by Brian Llinás.';
+	'Peer-reviewed journal articles, conference papers, preprints, talks, and presentations by Brian Llinás.';
 const pageUrl = toCanonicalUrl('/publications');
 const publicationsJsonLd = {
 	'@context': 'https://schema.org',
@@ -80,8 +101,8 @@ const publicationsJsonLd = {
 		{
 			'@type': 'ItemList',
 			'@id': `${pageUrl}#list`,
-			numberOfItems: publications.length,
-			itemListElement: publications.map((entry, idx) => {
+			numberOfItems: citablePubs.length,
+			itemListElement: citablePubs.map((entry, idx) => {
 				const articleUrl = entry.doi ? `https://doi.org/${entry.doi}` : entry.url || undefined;
 				let isPartOf: Record<string, unknown> | undefined;
 				if (entry.category === 'journal' && entry.venue) {
@@ -245,14 +266,26 @@ const publicationsJsonLd = {
 			))}
 		</div>
 
-		{talks.length > 0 && (
+		{combinedTalks.length > 0 && (
 			<div class="tax-group talks-section" id="talks" data-talks-group>
 				<h2 class="tax-heading">
 					<span>Talks &amp; Presentations</span>
-					<span class="tax-count" data-talks-count>{talks.length}</span>
+					<span class="tax-count" data-talks-count>{combinedTalks.length}</span>
 				</h2>
 				<ol class="pub-list talk-list" role="list">
-					{talks.map(({ data }) => {
+					{combinedTalks.map((item) => {
+						if (item.kind === 'presentation') {
+							return (
+								<PublicationRow
+									entry={item.entry}
+									meta={pubMeta[item.entry.id]}
+									thumb={getThumb(item.entry.id)}
+									showThumb={Boolean(getThumb(item.entry.id))}
+									showBadge={true}
+								/>
+							);
+						}
+						const { data } = item;
 						const talkThumb = getTalkThumb(data.id);
 						const searchBlob = normalizeForSearch(
 							[data.title, data.event, data.location, data.dateLabel, data.kind]
@@ -395,7 +428,7 @@ const publicationsJsonLd = {
 			let talksVisible = 0;
 			const talksGroup = document.querySelector<HTMLElement>('[data-talks-group]');
 			if (talksGroup) {
-				for (const item of talksGroup.querySelectorAll<HTMLElement>('[data-talk-item]')) {
+				for (const item of talksGroup.querySelectorAll<HTMLElement>('[data-talk-item], [data-pub-item]')) {
 					const haystack = item.dataset.search ?? '';
 					const match = !query || haystack.includes(query);
 					item.hidden = !match;
@@ -417,7 +450,7 @@ const publicationsJsonLd = {
 						parts.push(`${activePanelVisible} publication${activePanelVisible === 1 ? '' : 's'}`);
 					}
 					if (talksVisible > 0) {
-						parts.push(`${talksVisible} talk${talksVisible === 1 ? '' : 's'}`);
+						parts.push(`${talksVisible} talk${talksVisible === 1 ? '' : 's'} / presentation${talksVisible === 1 ? '' : 's'}`);
 					}
 					statusEl.textContent = `Showing ${parts.join(' and ')}.`;
 				}

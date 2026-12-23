@@ -1,7 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import LinkIcon from '../components/LinkIcon.astro';
+import type { PubMeta } from '../components/PublicationRow.astro';
 import cvData from '../data/cv.json';
+import pubMetaJson from '../data/pub-meta.json';
 import Layout from '../layouts/Layout.astro';
 import {
 	SITE,
@@ -27,6 +29,54 @@ const grants = (await getCollection('grants')).sort((a, b) => {
 	return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
 });
 const publications = await getCollection('publications');
+const citablePubs = publications.filter((p) => p.data.category !== 'presentation');
+const presentations = publications
+	.map((p) => p.data)
+	.filter((p) => p.category === 'presentation');
+const pubMeta = pubMetaJson as Record<string, PubMeta>;
+
+interface CvPresentation {
+	sortKey: number;
+	dateLabel: string;
+	title: string;
+	event: string;
+	location?: string;
+	note?: string;
+	doi?: string;
+	code?: string;
+	slides?: string;
+	video?: string;
+	blog?: string;
+	url?: string;
+}
+
+const cvPresentations: CvPresentation[] = [
+	...talks.map(({ data }) => {
+		const [y = 0, m = 0] = data.date.split('-').map((part) => Number(part) || 0);
+		return {
+			sortKey: y * 100 + m,
+			dateLabel: data.dateLabel,
+			title: data.title,
+			event: data.event,
+			location: data.location,
+			note: data.note,
+			slides: data.slides,
+			video: data.video,
+			blog: data.blog,
+			url: data.url,
+		};
+	}),
+	...presentations.map((p) => ({
+		sortKey: p.sortKey,
+		dateLabel: p.dateLabel,
+		title: p.title,
+		event: `${p.venueShort} (non-peer-reviewed presentation)`,
+		doi: p.doi ? `https://doi.org/${p.doi}` : undefined,
+		code: pubMeta[p.id]?.code,
+		slides: pubMeta[p.id]?.slides,
+		blog: pubMeta[p.id]?.blog,
+	})),
+].sort((a, b) => b.sortKey - a.sortKey);
 
 const pageTitle = `Curriculum Vitae — ${SITE.name}`;
 const pageDescription =
@@ -194,40 +244,52 @@ const cvJsonLd = {
 		</section>
 	)}
 
-	{talks.length > 0 && (
+	{cvPresentations.length > 0 && (
 		<section class="section">
 			<div class="section-head">
 				<h2>Talks &amp; Presentations</h2>
 			</div>
-			{talks.map(({ data }) => (
+			{cvPresentations.map((item) => (
 				<div class="cv-entry">
-					<span class="meta-year">{data.dateLabel}</span>
+					<span class="meta-year">{item.dateLabel}</span>
 					<div>
-						<strong>{data.title}</strong>, {data.event}
-						{data.location && ` (${data.location})`}
-						{data.note && <div class="cv-sub">{data.note}</div>}
-						{(data.slides || data.video || data.blog || data.url) && (
+						<strong>{item.title}</strong>, {item.event}
+						{item.location && ` (${item.location})`}
+						{item.note && <div class="cv-sub">{item.note}</div>}
+						{(item.doi || item.code || item.slides || item.video || item.blog || item.url) && (
 							<div class="pub-links">
-								{data.slides && (
-									<a href={data.slides} target="_blank" rel="noopener noreferrer" aria-label={`Slides for ${data.title}`}>
+								{item.doi && (
+									<a href={item.doi} target="_blank" rel="noopener noreferrer" aria-label={`DOI for ${item.title}`}>
+										<LinkIcon name="doi" />
+										<span class="pub-link-label">DOI</span>
+									</a>
+								)}
+								{item.code && (
+									<a href={item.code} target="_blank" rel="noopener noreferrer" aria-label={`Code repository for ${item.title}`}>
+										<LinkIcon name={item.code.includes('github.com') ? 'github' : 'code'} />
+										<span class="pub-link-label">Code</span>
+									</a>
+								)}
+								{item.slides && (
+									<a href={item.slides} target="_blank" rel="noopener noreferrer" aria-label={`Slides for ${item.title}`}>
 										<LinkIcon name="slides" />
 										<span class="pub-link-label">Slides</span>
 									</a>
 								)}
-								{data.video && (
-									<a href={data.video} target="_blank" rel="noopener noreferrer" aria-label={`Video for ${data.title}`}>
+								{item.video && (
+									<a href={item.video} target="_blank" rel="noopener noreferrer" aria-label={`Video for ${item.title}`}>
 										<LinkIcon name="video" />
 										<span class="pub-link-label">Video</span>
 									</a>
 								)}
-								{data.blog && (
-									<a href={data.blog} target="_blank" rel="noopener noreferrer" aria-label={`Blog recap for ${data.title}`}>
+								{item.blog && (
+									<a href={item.blog} target="_blank" rel="noopener noreferrer" aria-label={`Blog post for ${item.title}`}>
 										<LinkIcon name="blog" />
 										<span class="pub-link-label">Blog</span>
 									</a>
 								)}
-								{data.url && (
-									<a href={data.url} target="_blank" rel="noopener noreferrer" aria-label={`Event page for ${data.title}`}>
+								{item.url && (
+									<a href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`Event page for ${item.title}`}>
 										<LinkIcon name="event" />
 										<span class="pub-link-label">Event</span>
 									</a>
@@ -253,6 +315,6 @@ const cvJsonLd = {
 	</section>
 
 	<p class="cv-note">
-		See <a href="/publications">Publications ({publications.length})</a> for the full bibliography with DOI links and BibTeX, and <a href="/writing">Writing</a> for blog posts and outreach.
+		See <a href="/publications">Publications ({citablePubs.length})</a> for the full bibliography with DOI links and BibTeX, <a href="/publications#talks">Talks &amp; Presentations ({cvPresentations.length})</a> for slides and videos, and <a href="/writing">Writing</a> for blog posts and outreach.
 	</p>
 </Layout>

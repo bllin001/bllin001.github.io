@@ -19,6 +19,7 @@ const pubEntries = await getCollection('publications');
 const publications = pubEntries
 	.map((entry) => entry.data)
 	.sort((a, b) => b.sortKey - a.sortKey || a.title.localeCompare(b.title));
+const citablePubs = publications.filter((p) => p.category !== 'presentation');
 
 const pubMeta = pubMetaJson as Record<string, PubMeta>;
 
@@ -406,7 +407,7 @@ const homeJsonLd = {
 	<section class="section">
 		<div class="section-head">
 			<h2>Selected Publications</h2>
-			<a class="section-more" href="/publications">All publications ({publications.length}) &rarr;</a>
+			<a class="section-more" href="/publications">All publications ({citablePubs.length}) &rarr;</a>
 		</div>
 		<ol class="pub-list" role="list">
 			{featuredPubs.map((entry) => (
