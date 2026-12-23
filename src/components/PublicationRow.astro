@@ -48,6 +48,8 @@ const {
 const hasThumb = Boolean(showThumb && thumb);
 const doiUrl = entry.doi ? `https://doi.org/${entry.doi}` : '';
 const arxivUrl = entry.eprint ? `https://arxiv.org/abs/${entry.eprint}` : '';
+const titleUrl = doiUrl || arxivUrl || entry.url || '';
+const titleIsExternal = /^https?:\/\//.test(titleUrl);
 
 function formatVenueLine(): string {
 	if (entry.category === 'journal') {
@@ -106,7 +108,19 @@ const searchBlob = normalizeForSearch(
 	)}
 
 	<div>
-		<div class="pub-title">{entry.title}</div>
+		<div class="pub-title">
+			{titleUrl ? (
+				<a
+					href={titleUrl}
+					target={titleIsExternal ? '_blank' : undefined}
+					rel={titleIsExternal ? 'noopener noreferrer' : undefined}
+				>
+					{entry.title}
+				</a>
+			) : (
+				entry.title
+			)}
+		</div>
 
 		<div class="pub-authors">
 			{entry.authors.map((author, idx) => (
