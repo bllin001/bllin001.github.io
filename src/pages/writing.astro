@@ -2,17 +2,74 @@
 import { getCollection } from 'astro:content';
 import WritingCard from '../components/WritingCard.astro';
 import Layout from '../layouts/Layout.astro';
-import { SITE } from '../utils/site';
+import {
+	SITE,
+	SITE_IDS,
+	buildBreadcrumbList,
+	buildPersonNode,
+	buildWebSiteNode,
+	toCanonicalUrl,
+} from '../utils/site';
 
 const posts = (await getCollection('writing')).sort((a, b) =>
 	b.data.date.localeCompare(a.data.date),
 );
+
+const pageTitle = `Writing & Outreach — ${SITE.name}`;
+const pageDescription =
+	'Technical blog posts, conference trip reports, and outreach essays by Brian Llinás.';
+const pageUrl = toCanonicalUrl('/writing');
+const writingJsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		buildWebSiteNode(),
+		buildPersonNode(),
+		buildBreadcrumbList(pageUrl, [
+			{ name: 'Home', path: '/' },
+			{ name: 'Writing', path: '/writing' },
+		]),
+		{
+			'@type': 'CollectionPage',
+			'@id': `${pageUrl}#webpage`,
+			url: pageUrl,
+			name: pageTitle,
+			description: pageDescription,
+			inLanguage: 'en',
+			isPartOf: { '@id': SITE_IDS.website },
+			about: { '@id': SITE_IDS.person },
+			breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+			mainEntity: { '@id': `${pageUrl}#list` },
+		},
+		{
+			'@type': 'ItemList',
+			'@id': `${pageUrl}#list`,
+			numberOfItems: posts.length,
+			itemListElement: posts.map((entry, idx) => ({
+				'@type': 'ListItem',
+				position: idx + 1,
+				item: {
+					'@type': 'BlogPosting',
+					headline: entry.data.title,
+					description: entry.data.summary,
+					datePublished: entry.data.date,
+					inLanguage: 'en',
+					url: entry.data.externalUrl ?? toCanonicalUrl(`/writing/${entry.id}`),
+					author: entry.data.authors
+						.split(/,\s*and\s+|\s+and\s+|,\s*/i)
+						.map((name) => name.trim())
+						.filter(Boolean)
+						.map((name) =>
+							name === SITE.name ? { '@id': SITE_IDS.person } : { '@type': 'Person', name },
+						),
+					publisher: { '@type': 'Organization', name: entry.data.venue },
+				},
+			})),
+		},
+	],
+};
 ---
 
-<Layout
-	title={`Writing & Outreach — ${SITE.name}`}
-	description="Technical blog posts, conference trip reports, and outreach essays by Brian Llinás."
->
+<Layout title={pageTitle} description={pageDescription} jsonLd={writingJsonLd}>
 	<section class="section">
 		<h1 class="page-title">Writing &amp; Outreach</h1>
 

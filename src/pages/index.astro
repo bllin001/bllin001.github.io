@@ -7,7 +7,13 @@ import PublicationRow, { type PubMeta } from '../components/PublicationRow.astro
 import WritingCard from '../components/WritingCard.astro';
 import pubMetaJson from '../data/pub-meta.json';
 import Layout from '../layouts/Layout.astro';
-import { SITE } from '../utils/site';
+import {
+	SITE,
+	SITE_IDS,
+	buildPersonNode,
+	buildWebSiteNode,
+	toCanonicalUrl,
+} from '../utils/site';
 
 const pubEntries = await getCollection('publications');
 const publications = pubEntries
@@ -205,9 +211,29 @@ const recentBeats = allRecentBeats.slice(0, 5);
 const olderRecentBeats = allRecentBeats.slice(5);
 
 const recentWriting = writingPosts.slice(0, 3);
+
+const pageTitle = `${SITE.name} — ${SITE.role}`;
+const pageUrl = toCanonicalUrl('/');
+const homeJsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		buildWebSiteNode(),
+		buildPersonNode({ full: true }),
+		{
+			'@type': 'ProfilePage',
+			'@id': `${pageUrl}#webpage`,
+			url: pageUrl,
+			name: pageTitle,
+			description: SITE.description,
+			inLanguage: 'en',
+			isPartOf: { '@id': SITE_IDS.website },
+			mainEntity: { '@id': SITE_IDS.person },
+		},
+	],
+};
 ---
 
-<Layout title={`${SITE.name} — ${SITE.role}`} isHome={true} hasBibDialog={true}>
+<Layout title={pageTitle} isHome={true} hasBibDialog={true} jsonLd={homeJsonLd}>
 	<section class="intro">
 		<div>
 			<p class="affiliation">{SITE.role} &middot; {SITE.institution}</p>

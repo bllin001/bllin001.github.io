@@ -1,11 +1,15 @@
 export const SITE = {
 	name: 'Brian Llinás',
+	firstName: 'Brian',
+	lastName: 'Llinás',
 	role: 'Ph.D. Student in Computer Science',
 	institution: 'Old Dominion University',
 	location: 'Norfolk, VA',
 	origin: 'Barranquilla → Norfolk',
 	url: 'https://bllin001.github.io',
 	email: 'bllin001@odu.edu',
+	twitterHandle: '@bllin001',
+	orcid: '0009-0002-1344-9168',
 	description:
 		'Ph.D. student in Computer Science at Old Dominion University (WS-DL) researching multimedia storytelling in digital collections, computational archival science, and multimodal AI.',
 	profiles: [
@@ -22,6 +26,115 @@ export const SITE = {
 		storymodelers: 'https://www.storymodelers.org/',
 	},
 } as const;
+
+export const OG_IMAGE_PATH = '/og-card.png?v=2';
+export const OG_IMAGE_ALT =
+	'Brian Llinás — Ph.D. Student in Computer Science at Old Dominion University (WS-DL)';
+export const PERSON_IMAGE_PATH = '/profile-photo.jpg';
+
+export const SITE_IDS = {
+	website: `${SITE.url}/#website`,
+	person: `${SITE.url}/#person`,
+} as const;
+
+export function toCanonicalUrl(pathname: string): string {
+	const raw = pathname.startsWith('/') ? pathname : `/${pathname}`;
+	if (raw === '/') return `${SITE.url}/`;
+	const normalized = /\.[a-z0-9]+$/i.test(raw) || raw.endsWith('/') ? raw : `${raw}/`;
+	return new URL(normalized, SITE.url).href;
+}
+
+export function buildWebSiteNode() {
+	return {
+		'@type': 'WebSite',
+		'@id': SITE_IDS.website,
+		url: `${SITE.url}/`,
+		name: SITE.name,
+		description: SITE.description,
+		inLanguage: 'en',
+		publisher: { '@id': SITE_IDS.person },
+	};
+}
+
+export function buildPersonNode(options?: {
+	full?: boolean;
+	includeLanguages?: boolean;
+}) {
+	const base = {
+		'@type': 'Person',
+		'@id': SITE_IDS.person,
+		name: SITE.name,
+		givenName: SITE.firstName,
+		familyName: SITE.lastName,
+		alternateName: ['Brian J. Llinás', 'Brian Llinas'],
+		jobTitle: SITE.role,
+		url: `${SITE.url}/`,
+		email: `mailto:${SITE.email}`,
+		image: new URL(PERSON_IMAGE_PATH, SITE.url).href,
+		affiliation: {
+			'@type': 'CollegeOrUniversity',
+			name: SITE.institution,
+			sameAs: 'https://www.odu.edu/',
+		},
+		alumniOf: {
+			'@type': 'CollegeOrUniversity',
+			name: 'Universidad del Norte',
+		},
+		sameAs: SITE.profiles.map((p) => p.href),
+	};
+
+	if (!options?.full && !options?.includeLanguages) {
+		return base;
+	}
+
+	return {
+		...base,
+		...(options?.full
+			? {
+					description: SITE.description,
+					identifier: {
+						'@type': 'PropertyValue',
+						propertyID: 'ORCID',
+						value: SITE.orcid,
+						url: `https://orcid.org/${SITE.orcid}`,
+					},
+					knowsAbout: [
+						'Multimedia Storytelling',
+						'Web Archives',
+						'Digital Libraries',
+						'Computational Archival Science',
+						'Multimodal AI',
+						'Autonomous Decision-Making',
+						'Inverse Reinforcement Learning',
+						'Modeling and Simulation',
+					],
+				}
+			: {}),
+		...(options?.includeLanguages
+			? { knowsLanguage: ['Spanish', 'English', 'German'] }
+			: {}),
+	};
+}
+
+export function buildBreadcrumbList(
+	pageUrl: string,
+	items: Array<{ name: string; path: string }>,
+) {
+	return {
+		'@type': 'BreadcrumbList',
+		'@id': `${pageUrl}#breadcrumb`,
+		itemListElement: items.map((item, idx) => ({
+			'@type': 'ListItem',
+			position: idx + 1,
+			name: item.name,
+			item: toCanonicalUrl(item.path),
+		})),
+	};
+}
+
+export function serializeJsonLd(data: Record<string, unknown>): string {
+	return JSON.stringify(data).replace(/</g, '\\u003c');
+}
 
 export function formatShortDate(iso: string): string {
 	const [y, m, d] = iso.split('-').map(Number);

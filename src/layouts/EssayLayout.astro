@@ -2,7 +2,15 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Layout from './Layout.astro';
-import { SITE, formatShortDate } from '../utils/site';
+import {
+	SITE,
+	SITE_IDS,
+	buildBreadcrumbList,
+	buildPersonNode,
+	buildWebSiteNode,
+	formatShortDate,
+	toCanonicalUrl,
+} from '../utils/site';
 
 interface Props {
 	title: string;
@@ -29,9 +37,42 @@ const {
 	marginNote,
 	bibtex,
 } = Astro.props;
+
+const pageUrl = toCanonicalUrl(Astro.url.pathname);
+const essayJsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		buildWebSiteNode(),
+		buildPersonNode(),
+		buildBreadcrumbList(pageUrl, [
+			{ name: 'Home', path: '/' },
+			{ name: 'Writing', path: '/writing' },
+			{ name: title, path: Astro.url.pathname },
+		]),
+		{
+			'@type': 'BlogPosting',
+			'@id': `${pageUrl}#article`,
+			headline: title,
+			description: summary,
+			datePublished: date,
+			inLanguage: 'en',
+			url: pageUrl,
+			mainEntityOfPage: pageUrl,
+			author: { '@id': SITE_IDS.person },
+			publisher: { '@id': SITE_IDS.person },
+			isPartOf: { '@id': SITE_IDS.website },
+		},
+	],
+};
 ---
 
-<Layout title={`${title} — ${SITE.name}`} description={summary}>
+<Layout
+	title={`${title} — ${SITE.name}`}
+	description={summary}
+	ogType="article"
+	publishedTime={date}
+	jsonLd={essayJsonLd}
+>
 	<p class="section-lead" style="margin-block-end: 1rem;">
 		<a href="/writing">&larr; Back to Writing</a>
 	</p>

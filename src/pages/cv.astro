@@ -3,7 +3,14 @@ import { getCollection } from 'astro:content';
 import LinkIcon from '../components/LinkIcon.astro';
 import cvData from '../data/cv.json';
 import Layout from '../layouts/Layout.astro';
-import { SITE } from '../utils/site';
+import {
+	SITE,
+	SITE_IDS,
+	buildBreadcrumbList,
+	buildPersonNode,
+	buildWebSiteNode,
+	toCanonicalUrl,
+} from '../utils/site';
 
 const teaching = await getCollection('teaching');
 const talks = (await getCollection('talks')).sort((a, b) => b.data.date.localeCompare(a.data.date));
@@ -20,12 +27,43 @@ const grants = (await getCollection('grants')).sort((a, b) => {
 	return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
 });
 const publications = await getCollection('publications');
+
+const pageTitle = `Curriculum Vitae — ${SITE.name}`;
+const pageDescription =
+	'Academic curriculum vitae summary of Brian Llinás, Ph.D. student in Computer Science at Old Dominion University.';
+const pageUrl = toCanonicalUrl('/cv');
+const cvPdfUrl = new URL('/CV_EN_Brian_Llinas.pdf', SITE.url).href;
+const cvJsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		buildWebSiteNode(),
+		buildPersonNode({ full: true, includeLanguages: true }),
+		buildBreadcrumbList(pageUrl, [
+			{ name: 'Home', path: '/' },
+			{ name: 'CV', path: '/cv' },
+		]),
+		{
+			'@type': 'ProfilePage',
+			'@id': `${pageUrl}#webpage`,
+			url: pageUrl,
+			name: pageTitle,
+			description: pageDescription,
+			inLanguage: 'en',
+			isPartOf: { '@id': SITE_IDS.website },
+			breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+			mainEntity: { '@id': SITE_IDS.person },
+			hasPart: {
+				'@type': 'DigitalDocument',
+				name: `Curriculum Vitae — ${SITE.name}`,
+				encodingFormat: 'application/pdf',
+				url: cvPdfUrl,
+			},
+		},
+	],
+};
 ---
 
-<Layout
-	title={`Curriculum Vitae — ${SITE.name}`}
-	description="Academic curriculum vitae summary of Brian Llinás, Ph.D. student in Computer Science at Old Dominion University."
->
+<Layout title={pageTitle} description={pageDescription} jsonLd={cvJsonLd}>
 	<div class="cv-header">
 		<h1 class="page-title">Curriculum Vitae</h1>
 		<div class="cv-actions">

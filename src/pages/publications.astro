@@ -6,7 +6,14 @@ import PublicationRow, { type PubMeta } from '../components/PublicationRow.astro
 import pubMetaJson from '../data/pub-meta.json';
 import Layout from '../layouts/Layout.astro';
 import { CATEGORY_LABELS, CATEGORY_ORDER, normalizeForSearch } from '../utils/bibtex';
-import { SITE } from '../utils/site';
+import {
+	SITE,
+	SITE_IDS,
+	buildBreadcrumbList,
+	buildPersonNode,
+	buildWebSiteNode,
+	toCanonicalUrl,
+} from '../utils/site';
 
 const pubEntries = await getCollection('publications');
 const publications = pubEntries
@@ -36,12 +43,112 @@ const byYear = years.map((year) => ({
 	label: String(year),
 	items: publications.filter((p) => p.year === year),
 }));
+
+const pageTitle = `Publications — ${SITE.name}`;
+const pageDescription =
+	'Peer-reviewed journal articles, conference papers, preprints, and presentations by Brian Llinás.';
+const pageUrl = toCanonicalUrl('/publications');
+const publicationsJsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		buildWebSiteNode(),
+		buildPersonNode(),
+		buildBreadcrumbList(pageUrl, [
+			{ name: 'Home', path: '/' },
+			{ name: 'Publications', path: '/publications' },
+		]),
+		{
+			'@type': 'CollectionPage',
+			'@id': `${pageUrl}#webpage`,
+			url: pageUrl,
+			name: pageTitle,
+			description: pageDescription,
+			inLanguage: 'en',
+			isPartOf: { '@id': SITE_IDS.website },
+			about: { '@id': SITE_IDS.person },
+			breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+			mainEntity: { '@id': `${pageUrl}#list` },
+		},
+		{
+			'@type': 'ItemList',
+			'@id': `${pageUrl}#list`,
+			numberOfItems: publications.length,
+			itemListElement: publications.map((entry, idx) => {
+				const articleUrl = entry.doi ? `https://doi.org/${entry.doi}` : entry.url || undefined;
+				let isPartOf: Record<string, unknown> | undefined;
+				if (entry.category === 'journal' && entry.venue) {
+					const periodical: Record<string, unknown> = {
+						'@type': 'Periodical',
+						name: entry.venue,
+					};
+					const volume = entry.volume
+						? {
+								'@type': 'PublicationVolume',
+								volumeNumber: entry.volume,
+								isPartOf: periodical,
+							}
+						: periodical;
+					isPartOf = entry.number
+						? {
+								'@type': 'PublicationIssue',
+								issueNumber: entry.number,
+								isPartOf: volume,
+							}
+						: volume;
+				} else if (
+					(entry.category === 'conference' || entry.category === 'presentation') &&
+					entry.venue
+				) {
+					isPartOf = { '@type': 'CreativeWork', name: entry.venue };
+				}
+
+				return {
+					'@type': 'ListItem',
+					position: idx + 1,
+					item: {
+						'@type': 'ScholarlyArticle',
+						'@id': `${pageUrl}#${entry.id}`,
+						headline: entry.title,
+						name: entry.title,
+						inLanguage: 'en',
+						datePublished: entry.isoDate || (entry.year ? String(entry.year) : undefined),
+						author: entry.authors.map((name) =>
+							name === SITE.name ? { '@id': SITE_IDS.person } : { '@type': 'Person', name },
+						),
+						url: articleUrl,
+						pagination: entry.pages || undefined,
+						identifier: entry.doi
+							? {
+									'@type': 'PropertyValue',
+									propertyID: 'DOI',
+									value: entry.doi,
+								}
+							: entry.eprint
+								? {
+										'@type': 'PropertyValue',
+										propertyID: 'arXiv',
+										value: entry.eprint,
+									}
+								: undefined,
+						publisher: entry.publisher
+							? { '@type': 'Organization', name: entry.publisher }
+							: entry.category === 'preprint'
+								? { '@type': 'Organization', name: 'arXiv' }
+								: undefined,
+						isPartOf,
+					},
+				};
+			}),
+		},
+	],
+};
 ---
 
 <Layout
-	title={`Publications — ${SITE.name}`}
-	description="Peer-reviewed journal articles, conference papers, preprints, and presentations by Brian Llinás."
+	title={pageTitle}
+	description={pageDescription}
 	hasBibDialog={true}
+	jsonLd={publicationsJsonLd}
 >
 	<section class="section">
 		<h1 class="page-title">Publications</h1>

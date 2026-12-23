@@ -6,42 +6,36 @@ import '@fontsource-variable/source-sans-3/wght-italic.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import '../styles/global.css';
-import { SITE } from '../utils/site';
+import {
+	OG_IMAGE_ALT,
+	OG_IMAGE_PATH,
+	SITE,
+	serializeJsonLd,
+	toCanonicalUrl,
+} from '../utils/site';
 
 interface Props {
 	title: string;
 	description?: string;
 	isHome?: boolean;
 	hasBibDialog?: boolean;
+	ogType?: 'website' | 'profile' | 'article';
+	publishedTime?: string;
+	jsonLd?: Record<string, unknown>;
 }
 
-const { title, description = SITE.description, isHome = false, hasBibDialog = false } = Astro.props;
-const canonicalUrl = new URL(Astro.url.pathname, SITE.url);
-const ogImageUrl = new URL('/og-card.png', SITE.url);
-const personImageUrl = new URL('/profile-photo.jpg', SITE.url);
-const personJsonLd = isHome
-	? JSON.stringify({
-			'@context': 'https://schema.org',
-			'@type': 'Person',
-			name: SITE.name,
-			alternateName: 'Brian J. Llinás',
-			jobTitle: SITE.role,
-			affiliation: {
-				'@type': 'CollegeOrUniversity',
-				name: SITE.institution,
-				sameAs: 'https://www.odu.edu/',
-			},
-			alumniOf: {
-				'@type': 'CollegeOrUniversity',
-				name: 'Universidad del Norte',
-			},
-			url: SITE.url,
-			email: `mailto:${SITE.email}`,
-			image: personImageUrl.href,
-			description: SITE.description,
-			sameAs: SITE.profiles.map((p) => p.href),
-		})
-	: '';
+const {
+	title,
+	description = SITE.description,
+	isHome = false,
+	hasBibDialog = false,
+	ogType = isHome ? 'profile' : 'website',
+	publishedTime,
+	jsonLd,
+} = Astro.props;
+const canonicalUrl = toCanonicalUrl(Astro.url.pathname);
+const ogImageUrl = new URL(OG_IMAGE_PATH, SITE.url).href;
+const jsonLdScript = jsonLd ? serializeJsonLd(jsonLd) : '';
 ---
 
 <!doctype html>
@@ -51,6 +45,8 @@ const personJsonLd = isHome
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 		<meta name="text-scale" content="scale" />
 		<meta name="color-scheme" content="light dark" />
+		<meta name="theme-color" content="#fdfcfa" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#111419" media="(prefers-color-scheme: dark)" />
 		<script is:inline>
 			try {
 				const saved = localStorage.getItem('color-scheme');
@@ -60,26 +56,45 @@ const personJsonLd = isHome
 			} catch {}
 		</script>
 		<meta name="generator" content={Astro.generator} />
+		<meta name="author" content={SITE.name} />
+		<meta name="robots" content="index, follow, max-image-preview:large" />
 		<link rel="canonical" href={canonicalUrl} />
 		<link rel="sitemap" href="/sitemap.xml" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<meta property="og:type" content={isHome ? 'profile' : 'website'} />
+		<meta property="og:type" content={ogType} />
+		<meta property="og:locale" content="en_US" />
 		<meta property="og:site_name" content={SITE.name} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:type" content="image/png" />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
-		<meta property="og:image:alt" content="Brian Llinás — Ph.D. Student in Computer Science at Old Dominion University (WS-DL)" />
+		<meta property="og:image:alt" content={OG_IMAGE_ALT} />
+		{ogType === 'profile' && (
+			<>
+				<meta property="profile:first_name" content={SITE.firstName} />
+				<meta property="profile:last_name" content={SITE.lastName} />
+			</>
+		)}
+		{ogType === 'article' && publishedTime && (
+			<>
+				<meta property="article:published_time" content={publishedTime} />
+				<meta property="article:author" content={SITE.name} />
+			</>
+		)}
 		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:site" content={SITE.twitterHandle} />
+		<meta name="twitter:creator" content={SITE.twitterHandle} />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImageUrl} />
-		{personJsonLd && <script type="application/ld+json" set:html={personJsonLd} />}
+		<meta name="twitter:image:alt" content={OG_IMAGE_ALT} />
+		{jsonLdScript && <script type="application/ld+json" set:html={jsonLdScript} />}
 	</head>
 
 	<body>
