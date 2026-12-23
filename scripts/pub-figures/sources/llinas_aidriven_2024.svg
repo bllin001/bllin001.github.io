@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <style>
+      text { font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+      .cap { font-size: 36px; font-weight: 600; fill: #1f2429; }
+      .cap-cobalt { font-size: 36px; font-weight: 600; fill: #00508c; }
+      .ink-stroke { fill: none; stroke: #1f2429; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+      .ink-fill { fill: #1f2429; }
+      .cob-stroke { fill: none; stroke: #00508c; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+      .cob-fill { fill: #00508c; }
+      .arr { fill: #9ca5b0; }
+    </style>
+  </defs>
+
+  <!-- Step 1: Scanned document -->
+  <text x="234" y="294" text-anchor="middle" class="cap">Scanned document</text>
+  <g transform="translate(136, 336)">
+    <!-- 4 corner scan brackets -->
+    <path d="M 6 52 L 6 16 Q 6 6 16 6 L 52 6" class="ink-stroke"/>
+    <path d="M 144 6 L 180 6 Q 190 6 190 16 L 190 52" class="ink-stroke"/>
+    <path d="M 6 144 L 6 180 Q 6 190 16 190 L 52 190" class="ink-stroke"/>
+    <path d="M 144 190 L 180 190 Q 190 190 190 180 L 190 144" class="ink-stroke"/>
+    <!-- Inner folded page -->
+    <path d="M 52 38 L 116 38 L 146 68 L 146 160 L 52 160 Z" fill="none" stroke="#1f2429" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M 116 38 L 116 68 L 146 68" fill="none" stroke="#1f2429" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Document lines + scan bar -->
+    <line x1="72" y1="68" x2="104" y2="68" stroke="#1f2429" stroke-width="8" stroke-linecap="round"/>
+    <line x1="30" y1="100" x2="166" y2="100" stroke="#00508c" stroke-width="9" stroke-linecap="round"/>
+    <line x1="72" y1="130" x2="126" y2="130" stroke="#1f2429" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Arrow 1 -->
+  <polygon points="374,412 438,412 438,374 494,434 438,494 438,456 374,456" class="arr"/>
+
+  <!-- Step 2: OCR model (AI chip) -->
+  <text x="640" y="294" text-anchor="middle" class="cap-cobalt">OCR model</text>
+  <g transform="translate(540, 336)">
+    <!-- Chip body -->
+    <rect x="52" y="52" width="96" height="96" rx="14" fill="#e6eef5" stroke="#00508c" stroke-width="8"/>
+    <text x="100" y="114" text-anchor="middle" font-size="40" font-weight="700" fill="#00508c">AI</text>
+    <!-- Top pins & nodes -->
+    <path d="M 78 52 L 78 24 L 64 12" class="cob-stroke"/><circle cx="58" cy="8" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
+    <line x1="100" y1="52" x2="100" y2="16" class="cob-stroke"/><circle cx="100" cy="8" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
+    <path d="M 122 52 L 122 24 L 136 12" class="cob-stroke"/><circle cx="142" cy="8" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
+    <!-- Bottom pins & nodes -->
+    <path d="M 78 148 L 78 176 L 64 188" class="cob-stroke"/><circle cx="58" cy="192" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
+    <line x1="100" y1="148" x2="100" y2="184" class="cob-stroke"/><circle cx="100" cy="192" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
+    <path d="M 122 148 L 122 176 L 136 188" class="cob-stroke"/><circle cx="142" cy="192" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
+    <!-- Left pins & nodes -->
+    <path d="M 52 78 L 24 78 L 12 64" class="cob-stroke"/><circle cx="8" cy="58" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
+    <line x1="52" y1="100" x2="16" y2="100" class="cob-stroke"/><circle cx="8" cy="100" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
+    <path d="M 52 122 L 24 122 L 12 136" class="cob-stroke"/><circle cx="8" cy="142" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
+    <!-- Right pins & nodes -->
+    <path d="M 148 78 L 176 78 L 188 64" class="cob-stroke"/><circle cx="192" cy="58" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
+    <line x1="148" y1="100" x2="184" y2="100" class="cob-stroke"/><circle cx="192" cy="100" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
+    <path d="M 148 122 L 176 122 L 188 136" class="cob-stroke"/><circle cx="192" cy="142" r="8" fill="#fdfcfa" stroke="#00508c" stroke-width="6"/>
+  </g>
+
+  <!-- Arrow 2 -->
+  <polygon points="786,412 850,412 850,374 906,434 850,494 850,456 786,456" class="arr"/>
+
+  <!-- Step 3: Extracted text -->
+  <text x="1046" y="294" text-anchor="middle" class="cap">Extracted text</text>
+  <g transform="translate(950, 344)">
+    <text x="48" y="92" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="112" font-weight="700" fill="#1f2429">A</text>
+    <line x1="112" y1="42" x2="178" y2="42" stroke="#1f2429" stroke-width="13" stroke-linecap="round"/>
+    <line x1="112" y1="84" x2="178" y2="84" stroke="#1f2429" stroke-width="13" stroke-linecap="round"/>
+    <line x1="10" y1="126" x2="178" y2="126" stroke="#1f2429" stroke-width="13" stroke-linecap="round"/>
+    <line x1="10" y1="168" x2="146" y2="168" stroke="#1f2429" stroke-width="13" stroke-linecap="round"/>
+  </g>
+</svg>

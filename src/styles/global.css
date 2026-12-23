@@ -671,6 +671,11 @@
 		overflow: hidden;
 	}
 
+	/* Paired light/dark site-styled publication figures sit directly on --bg */
+	.pub-thumb--adaptive {
+		background: var(--bg);
+	}
+
 	.pub-thumb img {
 		display: block;
 		inline-size: 100%;
@@ -1265,10 +1270,11 @@
 		border-color: var(--accent);
 	}
 
-	/* Explicit paired light/dark transparent ink illustrations (specificity beats container img rules) */
+	/* Explicit paired light/dark transparent figures & ink illustrations (specificity beats container img rules) */
 	.focus-art img.ink-dark,
 	.writing-mini img.ink-dark,
 	.writing-cover img.ink-dark,
+	.pub-thumb img.ink-dark,
 	.essay-figure img.ink-dark {
 		display: none;
 	}
@@ -1276,12 +1282,14 @@
 	:root:has(> head > meta[name='color-scheme'][content='dark']) .focus-art img.ink-light,
 	:root:has(> head > meta[name='color-scheme'][content='dark']) .writing-mini img.ink-light,
 	:root:has(> head > meta[name='color-scheme'][content='dark']) .writing-cover img.ink-light,
+	:root:has(> head > meta[name='color-scheme'][content='dark']) .pub-thumb img.ink-light,
 	:root:has(> head > meta[name='color-scheme'][content='dark']) .essay-figure img.ink-light {
 		display: none;
 	}
 	:root:has(> head > meta[name='color-scheme'][content='dark']) .focus-art img.ink-dark,
 	:root:has(> head > meta[name='color-scheme'][content='dark']) .writing-mini img.ink-dark,
 	:root:has(> head > meta[name='color-scheme'][content='dark']) .writing-cover img.ink-dark,
+	:root:has(> head > meta[name='color-scheme'][content='dark']) .pub-thumb img.ink-dark,
 	:root:has(> head > meta[name='color-scheme'][content='dark']) .essay-figure img.ink-dark {
 		display: block;
 	}
@@ -1290,12 +1298,14 @@
 		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .focus-art img.ink-light,
 		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .writing-mini img.ink-light,
 		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .writing-cover img.ink-light,
+		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .pub-thumb img.ink-light,
 		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .essay-figure img.ink-light {
 			display: none;
 		}
 		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .focus-art img.ink-dark,
 		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .writing-mini img.ink-dark,
 		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .writing-cover img.ink-dark,
+		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .pub-thumb img.ink-dark,
 		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .essay-figure img.ink-dark {
 			display: block;
 		}
@@ -1305,6 +1315,7 @@
 		.focus-art,
 		.writing-mini--art,
 		.writing-cover--art,
+		.pub-thumb--adaptive,
 		.essay-figure:has(.ink-art) {
 			background: #ffffff;
 			forced-color-adjust: none;
@@ -1316,12 +1327,14 @@
 		.focus-art img.ink-light,
 		.writing-mini img.ink-light,
 		.writing-cover img.ink-light,
+		.pub-thumb img.ink-light,
 		.essay-figure img.ink-light {
 			display: block !important;
 		}
 		.focus-art img.ink-dark,
 		.writing-mini img.ink-dark,
 		.writing-cover img.ink-dark,
+		.pub-thumb img.ink-dark,
 		.essay-figure img.ink-dark {
 			display: none !important;
 		}

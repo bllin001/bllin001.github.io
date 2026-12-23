@@ -44,6 +44,9 @@ const thumbModules = import.meta.glob<{ default: ImageMetadata }>('../assets/pub
 function getThumb(key: string): ImageMetadata | undefined {
 	return thumbModules[`../assets/pubs/${key}.png`]?.default;
 }
+function getThumbDark(key: string): ImageMetadata | undefined {
+	return thumbModules[`../assets/pubs/${key}-dark.png`]?.default;
+}
 
 const researchArtModules = import.meta.glob<{ default: ImageMetadata }>('../assets/research/*.png', {
 	eager: true,
@@ -415,6 +418,7 @@ const homeJsonLd = {
 					entry={entry}
 					meta={pubMeta[entry.id]}
 					thumb={getThumb(entry.id)}
+					thumbDark={getThumbDark(entry.id)}
 					showThumb={Boolean(getThumb(entry.id))}
 					showBadge={true}
 				/>

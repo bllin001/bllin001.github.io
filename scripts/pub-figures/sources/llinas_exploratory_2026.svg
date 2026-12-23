@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <style>
+      text { font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+      .qlbl { font-size: 40px; font-style: italic; font-weight: 500; fill: #1f2429; }
+      .qsub { font-size: 27px; font-style: normal; font-weight: 500; fill: #1f2429; }
+      .clbl { font-size: 38px; font-weight: 600; fill: #1f2429; }
+      .cnum { font-size: 26px; font-weight: 500; fill: #57606a; }
+      .g-h { fill: #f6f4ef; stroke: #1f2429; stroke-width: 3; }
+      .g-h-txt { font-size: 36px; font-weight: 600; fill: #1f2429; }
+      .g-rz { fill: #dce9f4; stroke: #00508c; stroke-width: 3; }
+      .g-rz-txt { font-size: 34px; font-weight: 600; fill: #003a66; }
+      .g-rz-sub { font-size: 24px; font-weight: 600; fill: #003a66; }
+      .g-rz-ang { font-size: 21px; font-weight: 500; fill: #00508c; }
+      .g-rot { fill: #00508c; stroke: #003a66; stroke-width: 3; }
+      .g-rot-txt { font-size: 34px; font-weight: 600; fill: #fdfcfa; }
+      .g-rot-sub { font-size: 24px; font-weight: 600; fill: #fdfcfa; }
+      .g-rot-ang { font-size: 21px; font-weight: 500; fill: #dce9f4; }
+      .g-meas { fill: #e2e6eb; stroke: #1f2429; stroke-width: 3; }
+      .wire { stroke: #1f2429; stroke-width: 4; stroke-linecap: round; }
+      .cwire { stroke: #57606a; stroke-width: 3.4; stroke-linecap: round; }
+    </style>
+  </defs>
+
+  <!-- Qubit labels -->
+  <text x="80" y="218" text-anchor="middle" class="qlbl">q<tspan dy="10" class="qsub">0</tspan></text>
+  <text x="80" y="362" text-anchor="middle" class="qlbl">q<tspan dy="10" class="qsub">1</tspan></text>
+  <text x="80" y="506" text-anchor="middle" class="qlbl">q<tspan dy="10" class="qsub">2</tspan></text>
+  <text x="80" y="646" text-anchor="middle" class="clbl">c</text>
+
+  <!-- Horizontal quantum wires -->
+  <line x1="126" y1="208" x2="1220" y2="208" class="wire"/>
+  <line x1="126" y1="352" x2="1220" y2="352" class="wire"/>
+  <line x1="126" y1="496" x2="1220" y2="496" class="wire"/>
+
+  <!-- Double classical wire + slash + 2 -->
+  <line x1="126" y1="628" x2="1220" y2="628" class="cwire"/>
+  <line x1="126" y1="638" x2="1220" y2="638" class="cwire"/>
+  <line x1="164" y1="650" x2="184" y2="616" stroke="#57606a" stroke-width="2.8"/>
+  <text x="150" y="612" text-anchor="middle" class="cnum">2</text>
+
+  <!-- Vertical entanglement lines (behind gates) -->
+  <!-- Column 2: q1 controls RZ on q2 -->
+  <line x1="340" y1="352" x2="340" y2="450" stroke="#00508c" stroke-width="4.5"/>
+  <!-- Column 5: q1 controls RZ on q0 -->
+  <line x1="742" y1="352" x2="742" y2="254" stroke="#00508c" stroke-width="4.5"/>
+
+  <!-- Measurement vertical double wires -->
+  <!-- q0 -> c0 -->
+  <line x1="996" y1="254" x2="996" y2="604" class="cwire"/>
+  <line x1="1006" y1="254" x2="1006" y2="604" class="cwire"/>
+  <polygon points="984,600 1018,600 1001,625" fill="#57606a"/>
+  <text x="1038" y="608" class="cnum">0</text>
+
+  <!-- q1 -> c1 -->
+  <line x1="1132" y1="398" x2="1132" y2="604" class="cwire"/>
+  <line x1="1142" y1="398" x2="1142" y2="604" class="cwire"/>
+  <polygon points="1120,600 1154,600 1137,625" fill="#57606a"/>
+  <text x="1174" y="608" class="cnum">1</text>
+
+  <!-- Control dots on q1 -->
+  <circle cx="340" cy="352" r="14" fill="#00508c"/>
+  <circle cx="742" cy="352" r="14" fill="#00508c"/>
+
+  <!-- Column 1 (x center = 206) -->
+  <!-- q0: RX(pi/5) -->
+  <rect x="160" y="162" width="92" height="92" rx="6" class="g-rot"/>
+  <text x="206" y="206" text-anchor="middle" class="g-rot-txt">R<tspan dy="6" class="g-rot-sub">X</tspan></text>
+  <text x="206" y="241" text-anchor="middle" class="g-rot-ang">&#x03C0;/5</text>
+  <!-- q1: H -->
+  <rect x="160" y="306" width="92" height="92" rx="6" class="g-h"/>
+  <text x="206" y="365" text-anchor="middle" class="g-h-txt">H</text>
+  <!-- q2: H -->
+  <rect x="160" y="450" width="92" height="92" rx="6" class="g-h"/>
+  <text x="206" y="509" text-anchor="middle" class="g-h-txt">H</text>
+
+  <!-- Column 2 (x center = 340) -->
+  <!-- q0: RZ(pi/5) single-qubit -->
+  <rect x="294" y="162" width="92" height="92" rx="6" class="g-rz"/>
+  <text x="340" y="206" text-anchor="middle" class="g-rz-txt">R<tspan dy="6" class="g-rz-sub">Z</tspan></text>
+  <text x="340" y="241" text-anchor="middle" class="g-rz-ang">&#x03C0;/5</text>
+  <!-- q2: CRZ(pi/5) -->
+  <rect x="294" y="450" width="92" height="92" rx="6" class="g-rot"/>
+  <text x="340" y="494" text-anchor="middle" class="g-rot-txt">R<tspan dy="6" class="g-rot-sub">Z</tspan></text>
+  <text x="340" y="529" text-anchor="middle" class="g-rot-ang">&#x03C0;/5</text>
+
+  <!-- Column 3 (x center = 474) -->
+  <!-- q0: RX(pi/5) -->
+  <rect x="428" y="162" width="92" height="92" rx="6" class="g-rot"/>
+  <text x="474" y="206" text-anchor="middle" class="g-rot-txt">R<tspan dy="6" class="g-rot-sub">X</tspan></text>
+  <text x="474" y="241" text-anchor="middle" class="g-rot-ang">&#x03C0;/5</text>
+  <!-- q1: H -->
+  <rect x="428" y="306" width="92" height="92" rx="6" class="g-h"/>
+  <text x="474" y="365" text-anchor="middle" class="g-h-txt">H</text>
+  <!-- q2: H -->
+  <rect x="428" y="450" width="92" height="92" rx="6" class="g-h"/>
+  <text x="474" y="509" text-anchor="middle" class="g-h-txt">H</text>
+
+  <!-- Column 4 (x center = 608) -->
+  <!-- q0: H -->
+  <rect x="562" y="162" width="92" height="92" rx="6" class="g-h"/>
+  <text x="608" y="221" text-anchor="middle" class="g-h-txt">H</text>
+  <!-- q1: H -->
+  <rect x="562" y="306" width="92" height="92" rx="6" class="g-h"/>
+  <text x="608" y="365" text-anchor="middle" class="g-h-txt">H</text>
+
+  <!-- Column 5 (x center = 742) -->
+  <!-- q0: CRZ(pi/5) -->
+  <rect x="696" y="162" width="92" height="92" rx="6" class="g-rot"/>
+  <text x="742" y="206" text-anchor="middle" class="g-rot-txt">R<tspan dy="6" class="g-rot-sub">Z</tspan></text>
+  <text x="742" y="241" text-anchor="middle" class="g-rot-ang">&#x03C0;/5</text>
+
+  <!-- Column 6 (x center = 876) -->
+  <!-- q0: H -->
+  <rect x="830" y="162" width="92" height="92" rx="6" class="g-h"/>
+  <text x="876" y="221" text-anchor="middle" class="g-h-txt">H</text>
+  <!-- q1: H -->
+  <rect x="830" y="306" width="92" height="92" rx="6" class="g-h"/>
+  <text x="876" y="365" text-anchor="middle" class="g-h-txt">H</text>
+
+  <!-- Measurement boxes -->
+  <!-- q0 (x center = 1001) -->
+  <rect x="955" y="162" width="92" height="92" rx="6" class="g-meas"/>
+  <path d="M 974 222 A 27 27 0 0 1 1028 222" fill="none" stroke="#1f2429" stroke-width="4.2" stroke-linecap="round"/>
+  <line x1="1001" y1="224" x2="1022" y2="188" stroke="#1f2429" stroke-width="4.2" stroke-linecap="round"/>
+  <circle cx="1001" cy="224" r="3.5" fill="#1f2429"/>
+
+  <!-- q1 (x center = 1137) -->
+  <rect x="1091" y="306" width="92" height="92" rx="6" class="g-meas"/>
+  <path d="M 1110 366 A 27 27 0 0 1 1164 366" fill="none" stroke="#1f2429" stroke-width="4.2" stroke-linecap="round"/>
+  <line x1="1137" y1="368" x2="1158" y2="332" stroke="#1f2429" stroke-width="4.2" stroke-linecap="round"/>
+  <circle cx="1137" cy="368" r="3.5" fill="#1f2429"/>
+</svg>

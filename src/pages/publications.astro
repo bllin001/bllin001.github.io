@@ -50,6 +50,9 @@ const thumbModules = import.meta.glob<{ default: ImageMetadata }>('../assets/pub
 function getThumb(key: string): ImageMetadata | undefined {
 	return thumbModules[`../assets/pubs/${key}.png`]?.default;
 }
+function getThumbDark(key: string): ImageMetadata | undefined {
+	return thumbModules[`../assets/pubs/${key}-dark.png`]?.default;
+}
 
 const talkThumbModules = import.meta.glob<{ default: ImageMetadata }>('../assets/talks/*.png', {
 	eager: true,
@@ -234,6 +237,7 @@ const publicationsJsonLd = {
 								entry={entry}
 								meta={pubMeta[entry.id]}
 								thumb={getThumb(entry.id)}
+								thumbDark={getThumbDark(entry.id)}
 								showThumb={Boolean(getThumb(entry.id))}
 								eager={groupIdx === 0 && itemIdx < 2}
 								priority={groupIdx === 0 && itemIdx === 0}
@@ -257,6 +261,7 @@ const publicationsJsonLd = {
 								entry={entry}
 								meta={pubMeta[entry.id]}
 								thumb={getThumb(entry.id)}
+								thumbDark={getThumbDark(entry.id)}
 								showThumb={Boolean(getThumb(entry.id))}
 								showBadge={true}
 							/>
@@ -280,6 +285,7 @@ const publicationsJsonLd = {
 									entry={item.entry}
 									meta={pubMeta[item.entry.id]}
 									thumb={getThumb(item.entry.id)}
+									thumbDark={getThumbDark(item.entry.id)}
 									showThumb={Boolean(getThumb(item.entry.id))}
 									showBadge={true}
 								/>

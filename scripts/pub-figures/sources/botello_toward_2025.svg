@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1f2429"/>
+    </marker>
+    <marker id="arr-cobalt" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#00508c"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#57606a"/>
+    </marker>
+    <style>
+      text { font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+      .lbl { fill: #1f2429; font-weight: 600; font-size: 21px; }
+      .lbl-sm { fill: #1f2429; font-weight: 500; font-size: 16.5px; }
+      .lbl-muted { fill: #57606a; font-weight: 500; font-size: 15.5px; }
+      .lbl-cobalt { fill: #003a66; font-weight: 600; font-size: 21px; }
+      .lbl-white { fill: #fdfcfa; font-weight: 600; font-size: 21px; }
+      .lbl-white-sm { fill: #dce9f4; font-weight: 500; font-size: 15.5px; }
+      .cap { fill: #57606a; font-weight: 500; font-size: 16px; }
+      .box { fill: #f6f4ef; stroke: #1f2429; stroke-width: 2.6; }
+      .box-white { fill: #ffffff; stroke: #57606a; stroke-width: 2; }
+      .box-cobalt { fill: #e6eef5; stroke: #00508c; stroke-width: 2.8; }
+      .box-solid { fill: #00508c; stroke: #003a66; stroke-width: 2.6; }
+      .line { fill: none; stroke: #1f2429; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+      .line-cobalt { fill: none; stroke: #00508c; stroke-width: 2.8; stroke-linejoin: round; stroke-linecap: round; }
+      .line-muted { fill: none; stroke: #57606a; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+    </style>
+  </defs>
+
+  <!-- Subtle top prompt stack -->
+  <text x="300" y="60" text-anchor="middle" class="cap">Zero-shot &#x2192; CoT-i1 &#x2192; CoT-i2 &#x2026; CoT-at</text>
+  <rect x="206" y="76" width="188" height="122" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="2.2"/>
+  <path d="M 206 106 L 206 84 A 8 8 0 0 1 214 76 L 386 76 A 8 8 0 0 1 394 84 L 394 106 Z" fill="#e6eef5" stroke="#00508c" stroke-width="2.2"/>
+  <text x="300" y="98" text-anchor="middle" font-size="16.5" font-weight="600" fill="#003a66">Prompt Configs</text>
+  <text x="224" y="131" font-size="15.5" fill="#1f2429">Zero-shot &#x00B7; CoT-i1</text>
+  <text x="224" y="156" font-size="15.5" fill="#1f2429">CoT-i2 &#x00B7; CoT-i3</text>
+  <text x="224" y="181" font-size="15.5" fill="#00508c" font-weight="600">CoT-at (final)</text>
+
+  <!-- Arrow from Prompts to Iteration -->
+  <line x1="300" y1="198" x2="300" y2="256" class="line-cobalt" marker-end="url(#arr-cobalt)"/>
+
+  <!-- Main horizontal pipeline (Row 1) -->
+  <!-- 1. Narrative folded document -->
+  <path d="M 42 260 L 130 260 L 154 284 L 154 364 L 42 364 Z" class="box"/>
+  <path d="M 130 260 L 130 284 L 154 284" fill="none" stroke="#1f2429" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="98" y="320" text-anchor="middle" class="lbl">Narrative</text>
+
+  <line x1="154" y1="312" x2="210" y2="312" class="line" marker-end="url(#arr-ink)"/>
+
+  <!-- 2. Applying Prompting Iteration -->
+  <rect x="214" y="260" width="172" height="104" rx="8" class="box"/>
+  <line x1="230" y1="260" x2="230" y2="364" stroke="#57606a" stroke-width="1.6"/>
+  <line x1="370" y1="260" x2="370" y2="364" stroke="#57606a" stroke-width="1.6"/>
+  <text x="300" y="305" text-anchor="middle" class="lbl">Prompting</text>
+  <text x="300" y="331" text-anchor="middle" class="lbl">Iteration</text>
+
+  <line x1="386" y1="312" x2="438" y2="312" class="line" marker-end="url(#arr-ink)"/>
+
+  <!-- 3. LLM Focus Box -->
+  <rect x="442" y="256" width="164" height="112" rx="10" class="box-solid"/>
+  <!-- Minimal geometric node-spark mark -->
+  <circle cx="524" cy="285" r="9" fill="none" stroke="#dce9f4" stroke-width="2.2"/>
+  <circle cx="508" cy="291" r="3" fill="#dce9f4"/>
+  <circle cx="540" cy="291" r="3" fill="#dce9f4"/>
+  <line x1="511" y1="290" x2="515" y2="288" stroke="#dce9f4" stroke-width="1.8"/>
+  <line x1="533" y1="288" x2="537" y2="290" stroke="#dce9f4" stroke-width="1.8"/>
+  <text x="524" y="324" text-anchor="middle" class="lbl-white">LLM</text>
+  <text x="524" y="347" text-anchor="middle" class="lbl-white-sm">(e.g., GPT-4o)</text>
+
+  <line x1="606" y1="312" x2="656" y2="312" class="line" marker-end="url(#arr-ink)"/>
+
+  <!-- 4. Decision Diamond -->
+  <polygon points="750,238 842,312 750,386 658,312" class="box-cobalt"/>
+  <text x="750" y="306" text-anchor="middle" font-size="18.5" font-weight="600" fill="#003a66">Iteration</text>
+  <text x="750" y="329" text-anchor="middle" font-size="18.5" font-weight="600" fill="#003a66">finished?</text>
+
+  <!-- Loop back (No) -->
+  <path d="M 750 386 L 750 420 L 300 420 L 300 368" fill="none" stroke="#57606a" stroke-width="2.4" stroke-dasharray="10 7" stroke-linejoin="round" marker-end="url(#arr-muted)"/>
+  <rect x="498" y="406" width="52" height="26" rx="6" fill="#ffffff"/>
+  <text x="524" y="425" text-anchor="middle" class="lbl-muted" font-weight="600">No</text>
+
+  <!-- Forward arrow: Generated SD Models -->
+  <line x1="842" y1="312" x2="932" y2="312" class="line-cobalt" marker-end="url(#arr-cobalt)"/>
+  <text x="887" y="297" text-anchor="middle" font-size="14.5" font-weight="600" fill="#00508c">SD models</text>
+
+  <!-- 5. Store Results Cylinder -->
+  <path d="M 936 274 A 52 14 0 0 1 1040 274 L 1040 350 A 52 14 0 0 1 936 350 Z" class="box"/>
+  <ellipse cx="988" cy="274" rx="52" ry="14" fill="#e6eef5" stroke="#1f2429" stroke-width="2.6"/>
+  <text x="988" y="317" text-anchor="middle" font-size="18.5" font-weight="600" fill="#1f2429">Store</text>
+  <text x="988" y="339" text-anchor="middle" font-size="18.5" font-weight="600" fill="#1f2429">Results</text>
+
+  <line x1="1040" y1="312" x2="1084" y2="312" class="line" marker-end="url(#arr-ink)"/>
+
+  <!-- 6. Assessing Prompting Iteration -->
+  <rect x="1088" y="260" width="150" height="104" rx="8" class="box"/>
+  <text x="1163" y="305" text-anchor="middle" font-size="19.5" font-weight="600" fill="#1f2429">Assess</text>
+  <text x="1163" y="331" text-anchor="middle" font-size="19.5" font-weight="600" fill="#1f2429">Iteration</text>
+
+  <!-- Connector down to Quantitative Metrics -->
+  <path d="M 1163 364 L 1163 448 L 966 448 L 966 476" fill="none" stroke="#1f2429" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arr-ink)"/>
+
+  <!-- Row 2: Evaluation & Comparison -->
+  <!-- Quantitative Metrics Group -->
+  <rect x="692" y="480" width="546" height="252" rx="10" fill="#fdfcfa" stroke="#1f2429" stroke-width="2.4"/>
+  <path d="M 692 522 L 692 490 A 10 10 0 0 1 702 480 L 1228 480 A 10 10 0 0 1 1238 490 L 1238 522 Z" fill="#f0eee9" stroke="#1f2429" stroke-width="2.4"/>
+  <text x="965" y="508" text-anchor="middle" font-size="19.5" font-weight="600" fill="#1f2429">Quantitative Metrics</text>
+
+  <!-- 3 sub-pillars -->
+  <rect x="714" y="544" width="152" height="68" rx="6" class="box-white"/>
+  <text x="790" y="574" text-anchor="middle" class="lbl-sm">Archetype</text>
+  <text x="790" y="596" text-anchor="middle" class="lbl-sm">Identification</text>
+  <line x1="790" y1="612" x2="790" y2="646" class="line-muted"/>
+  <rect x="714" y="646" width="152" height="62" rx="6" fill="#e6eef5" stroke="#00508c" stroke-width="2"/>
+  <text x="790" y="684" text-anchor="middle" font-size="17" font-weight="600" fill="#003a66">Accuracy</text>
+
+  <rect x="884" y="544" width="166" height="68" rx="6" class="box-white"/>
+  <text x="967" y="574" text-anchor="middle" class="lbl-sm">Variable &amp; Link</text>
+  <text x="967" y="596" text-anchor="middle" class="lbl-sm">Extraction</text>
+  <line x1="967" y1="612" x2="967" y2="646" class="line-muted"/>
+  <rect x="884" y="646" width="166" height="62" rx="6" fill="#e6eef5" stroke="#00508c" stroke-width="2"/>
+  <text x="967" y="673" text-anchor="middle" font-size="16" font-weight="600" fill="#003a66">Precision &#x00B7; Recall</text>
+  <text x="967" y="696" text-anchor="middle" font-size="16" font-weight="600" fill="#003a66">F1 Score</text>
+
+  <rect x="1068" y="544" width="150" height="68" rx="6" class="box-white"/>
+  <text x="1143" y="574" text-anchor="middle" class="lbl-sm">Feedback Loop</text>
+  <text x="1143" y="596" text-anchor="middle" class="lbl-sm">Structure Match</text>
+  <line x1="1143" y1="612" x2="1143" y2="646" class="line-muted"/>
+  <rect x="1068" y="646" width="150" height="62" rx="6" fill="#e6eef5" stroke="#00508c" stroke-width="2"/>
+  <text x="1143" y="684" text-anchor="middle" font-size="17" font-weight="600" fill="#003a66">LSMS</text>
+
+  <!-- Arrow left to Qualitative Assessment -->
+  <line x1="692" y1="606" x2="648" y2="606" class="line" marker-end="url(#arr-ink)"/>
+
+  <!-- Qualitative Assessment Group -->
+  <rect x="256" y="480" width="388" height="252" rx="10" fill="#fdfcfa" stroke="#00508c" stroke-width="2.6"/>
+  <path d="M 256 522 L 256 490 A 10 10 0 0 1 266 480 L 634 480 A 10 10 0 0 1 644 490 L 644 522 Z" fill="#e6eef5" stroke="#00508c" stroke-width="2.6"/>
+  <text x="450" y="508" text-anchor="middle" font-size="19.5" font-weight="600" fill="#003a66">Qualitative Assessment</text>
+
+  <rect x="276" y="544" width="166" height="48" rx="6" class="box-white"/>
+  <text x="359" y="574" text-anchor="middle" class="lbl-sm">Variable Coherence</text>
+
+  <rect x="458" y="544" width="166" height="48" rx="6" class="box-white"/>
+  <text x="541" y="574" text-anchor="middle" class="lbl-sm">Causal Direction</text>
+
+  <rect x="276" y="604" width="166" height="48" rx="6" class="box-white"/>
+  <text x="359" y="634" text-anchor="middle" class="lbl-sm">Polarity Assignment</text>
+
+  <rect x="458" y="604" width="166" height="48" rx="6" class="box-white"/>
+  <text x="541" y="634" text-anchor="middle" class="lbl-sm">Loop Fidelity</text>
+
+  <rect x="276" y="664" width="348" height="46" rx="6" class="box-white"/>
+  <text x="450" y="693" text-anchor="middle" class="lbl-sm" font-weight="600">Overall Systemic Coherence</text>
+
+  <!-- Arrow left to Prompts Comparison -->
+  <line x1="256" y1="606" x2="210" y2="606" class="line-cobalt" marker-end="url(#arr-cobalt)"/>
+
+  <!-- Final Output: Prompts Comparison -->
+  <rect x="42" y="544" width="164" height="124" rx="10" class="box-cobalt"/>
+  <text x="124" y="600" text-anchor="middle" class="lbl-cobalt">Prompts</text>
+  <text x="124" y="628" text-anchor="middle" class="lbl-cobalt">Comparison</text>
+</svg>

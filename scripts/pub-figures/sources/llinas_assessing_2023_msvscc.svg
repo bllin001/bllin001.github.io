@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <marker id="arr-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#00508c"/>
+    </marker>
+    <marker id="arr-k" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1f2429"/>
+    </marker>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#57606a"/>
+    </marker>
+    <marker id="arr-m-start" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 9 1.5 L 1.5 5 L 9 8.5 z" fill="#57606a"/>
+    </marker>
+    <marker id="arr-c-start" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 9 1.5 L 1.5 5 L 9 8.5 z" fill="#00508c"/>
+    </marker>
+    <style>
+      text { font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; }
+      .node-cam { font-size: 32px; font-weight: 700; fill: #003a66; }
+      .node-lbl { font-size: 30px; font-weight: 600; fill: #1f2429; }
+      .coef-pos { font-size: 24px; font-weight: 600; fill: #003a66; }
+      .coef-neg { font-size: 24px; font-weight: 600; fill: #1f2429; }
+      .coef-res { font-size: 22px; font-weight: 500; fill: #57606a; }
+      .pill { fill: #ffffff; }
+    </style>
+  </defs>
+
+  <!-- Self-loop on CAM (variance 0.98, dashed cobalt) -->
+  <path d="M 612 126 C 602 44, 678 44, 668 126" fill="none" stroke="#00508c" stroke-width="3" stroke-dasharray="7 6" marker-start="url(#arr-c-start)" marker-end="url(#arr-c)"/>
+  <rect x="605" y="42" width="70" height="32" rx="6" class="pill"/>
+  <text x="640" y="66" text-anchor="middle" font-size="23" font-weight="600" fill="#00508c">0.98</text>
+
+  <!-- Directed paths from CAM to FI, FM, FGv, FG -->
+  <!-- CAM -> FI (0.35) -->
+  <line x1="600" y1="228" x2="274" y2="546" stroke="#00508c" stroke-width="3.2" marker-end="url(#arr-c)"/>
+  <rect x="404" y="370" width="68" height="34" rx="6" class="pill"/>
+  <text x="438" y="395" text-anchor="middle" class="coef-pos">0.35</text>
+
+  <!-- CAM -> FM (0.54) -->
+  <line x1="622" y1="228" x2="520" y2="544" stroke="#00508c" stroke-width="4.2" marker-end="url(#arr-c)"/>
+  <rect x="536" y="370" width="70" height="34" rx="6" class="pill"/>
+  <text x="571" y="395" text-anchor="middle" class="coef-pos">0.54</text>
+
+  <!-- CAM -> FGv (0.35) -->
+  <line x1="658" y1="228" x2="760" y2="544" stroke="#00508c" stroke-width="3.2" marker-end="url(#arr-c)"/>
+  <rect x="674" y="370" width="68" height="34" rx="6" class="pill"/>
+  <text x="708" y="395" text-anchor="middle" class="coef-pos">0.35</text>
+
+  <!-- CAM -> FG (-0.36, dashed charcoal to denote negative path without extra hue) -->
+  <line x1="680" y1="228" x2="1006" y2="546" stroke="#1f2429" stroke-width="3.2" stroke-dasharray="10 7" marker-end="url(#arr-k)"/>
+  <rect x="802" y="370" width="80" height="34" rx="6" class="pill"/>
+  <text x="842" y="395" text-anchor="middle" class="coef-neg">&#x2212;0.36</text>
+
+  <!-- Horizontal directed paths -->
+  <!-- FM -> FI (0.46) -->
+  <line x1="446" y1="604" x2="296" y2="604" stroke="#00508c" stroke-width="3.8" marker-end="url(#arr-c)"/>
+  <rect x="336" y="586" width="68" height="34" rx="6" class="pill"/>
+  <text x="370" y="611" text-anchor="middle" class="coef-pos">0.46</text>
+
+  <!-- FG -> FGv (0.60) -->
+  <line x1="984" y1="604" x2="834" y2="604" stroke="#00508c" stroke-width="4.5" marker-end="url(#arr-c)"/>
+  <rect x="875" y="586" width="68" height="34" rx="6" class="pill"/>
+  <text x="909" y="611" text-anchor="middle" class="coef-pos">0.60</text>
+
+  <!-- Curved covariance FI <-> FGv (0.13) -->
+  <path d="M 272 664 C 310 742, 340 744, 415 744 L 605 744 C 680 744, 710 742, 748 664" fill="none" stroke="#57606a" stroke-width="2.6" marker-start="url(#arr-m-start)" marker-end="url(#arr-m)"/>
+  <rect x="475" y="726" width="68" height="34" rx="6" class="pill"/>
+  <text x="509" y="751" text-anchor="middle" class="coef-res">0.13</text>
+
+  <!-- Residual variance loops below bottom nodes -->
+  <!-- FI (0.45) -->
+  <path d="M 204 662 C 186 716, 266 716, 248 662" fill="none" stroke="#57606a" stroke-width="2.4" marker-start="url(#arr-m-start)" marker-end="url(#arr-m)"/>
+  <rect x="195" y="692" width="62" height="28" rx="5" class="pill"/>
+  <text x="226" y="714" text-anchor="middle" class="coef-res">0.45</text>
+
+  <!-- FM (0.70) -->
+  <path d="M 480 662 C 462 716, 542 716, 524 662" fill="none" stroke="#57606a" stroke-width="2.4" marker-start="url(#arr-m-start)" marker-end="url(#arr-m)"/>
+  <rect x="471" y="692" width="62" height="28" rx="5" class="pill"/>
+  <text x="502" y="714" text-anchor="middle" class="coef-res">0.70</text>
+
+  <!-- FGv (0.67) -->
+  <path d="M 756 662 C 738 716, 818 716, 800 662" fill="none" stroke="#57606a" stroke-width="2.4" marker-start="url(#arr-m-start)" marker-end="url(#arr-m)"/>
+  <rect x="747" y="692" width="62" height="28" rx="5" class="pill"/>
+  <text x="778" y="714" text-anchor="middle" class="coef-res">0.67</text>
+
+  <!-- FG (0.86) -->
+  <path d="M 1032 662 C 1014 716, 1094 716, 1076 662" fill="none" stroke="#57606a" stroke-width="2.4" marker-start="url(#arr-m-start)" marker-end="url(#arr-m)"/>
+  <rect x="1023" y="692" width="62" height="28" rx="5" class="pill"/>
+  <text x="1054" y="714" text-anchor="middle" class="coef-res">0.86</text>
+
+  <!-- Nodes -->
+  <!-- CAM -->
+  <rect x="580" y="130" width="120" height="96" rx="10" fill="#e6eef5" stroke="#00508c" stroke-width="3.6"/>
+  <text x="640" y="190" text-anchor="middle" class="node-cam">CAM</text>
+
+  <!-- FI -->
+  <rect x="166" y="550" width="120" height="106" rx="10" fill="#f6f4ef" stroke="#1f2429" stroke-width="3.2"/>
+  <text x="226" y="614" text-anchor="middle" class="node-lbl">FI</text>
+
+  <!-- FM -->
+  <rect x="442" y="550" width="120" height="106" rx="10" fill="#f6f4ef" stroke="#1f2429" stroke-width="3.2"/>
+  <text x="502" y="614" text-anchor="middle" class="node-lbl">FM</text>
+
+  <!-- FGv -->
+  <rect x="718" y="550" width="120" height="106" rx="10" fill="#f6f4ef" stroke="#1f2429" stroke-width="3.2"/>
+  <text x="778" y="614" text-anchor="middle" class="node-lbl">FGv</text>
+
+  <!-- FG -->
+  <rect x="994" y="550" width="120" height="106" rx="10" fill="#f6f4ef" stroke="#1f2429" stroke-width="3.2"/>
+  <text x="1054" y="614" text-anchor="middle" class="node-lbl">FG</text>
+
+  <!-- Tiny inline legend matching line style -->
+  <line x1="946" y1="150" x2="988" y2="150" stroke="#00508c" stroke-width="3" marker-end="url(#arr-c)"/>
+  <text x="1002" y="157" font-size="18" font-weight="500" fill="#57606a">Positive path</text>
+  <line x1="946" y1="186" x2="988" y2="186" stroke="#1f2429" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#arr-k)"/>
+  <text x="1002" y="193" font-size="18" font-weight="500" fill="#57606a">Negative path</text>
+</svg>

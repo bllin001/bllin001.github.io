@@ -29,6 +29,7 @@ interface Props {
 	entry: ParsedBibEntry;
 	meta?: PubMeta;
 	thumb?: ImageMetadata;
+	thumbDark?: ImageMetadata;
 	showThumb?: boolean;
 	showBadge?: boolean;
 	eager?: boolean;
@@ -39,6 +40,7 @@ const {
 	entry,
 	meta = {},
 	thumb,
+	thumbDark,
 	showThumb = false,
 	showBadge = false,
 	eager = false,
@@ -46,6 +48,7 @@ const {
 } = Astro.props;
 
 const hasThumb = Boolean(showThumb && thumb);
+const hasAdaptiveThumb = Boolean(hasThumb && thumbDark);
 const doiUrl = entry.doi ? `https://doi.org/${entry.doi}` : '';
 const arxivUrl = entry.eprint ? `https://arxiv.org/abs/${entry.eprint}` : '';
 const titleUrl = doiUrl || arxivUrl || entry.url || '';
@@ -93,17 +96,44 @@ const searchBlob = normalizeForSearch(
 	data-search={searchBlob}
 >
 	{hasThumb && thumb && (
-		<div class="pub-thumb">
-			<Image
-				src={thumb}
-				alt={meta.thumbAlt ?? `Figure from ${entry.title}`}
-				width={336}
-				height={210}
-				widths={[220, 336, 520]}
-				sizes="(max-width: 46em) 16rem, 10.5rem"
-				loading={eager ? 'eager' : 'lazy'}
-				fetchpriority={priority ? 'high' : undefined}
-			/>
+		<div class:list={['pub-thumb', hasAdaptiveThumb && 'pub-thumb--adaptive']}>
+			{hasAdaptiveThumb && thumbDark ? (
+				<>
+					<Image
+						class="ink-art ink-light"
+						src={thumb}
+						alt={meta.thumbAlt ?? `Figure from ${entry.title}`}
+						width={336}
+						height={210}
+						widths={[220, 336, 520]}
+						sizes="(max-width: 46em) 16rem, 10.5rem"
+						loading={eager ? 'eager' : 'lazy'}
+						fetchpriority={priority ? 'high' : undefined}
+					/>
+					<Image
+						class="ink-art ink-dark"
+						src={thumbDark}
+						alt={meta.thumbAlt ?? `Figure from ${entry.title}`}
+						width={336}
+						height={210}
+						widths={[220, 336, 520]}
+						sizes="(max-width: 46em) 16rem, 10.5rem"
+						loading={eager ? 'eager' : 'lazy'}
+						fetchpriority={priority ? 'high' : undefined}
+					/>
+				</>
+			) : (
+				<Image
+					src={thumb}
+					alt={meta.thumbAlt ?? `Figure from ${entry.title}`}
+					width={336}
+					height={210}
+					widths={[220, 336, 520]}
+					sizes="(max-width: 46em) 16rem, 10.5rem"
+					loading={eager ? 'eager' : 'lazy'}
+					fetchpriority={priority ? 'high' : undefined}
+				/>
+			)}
 		</div>
 	)}
 
