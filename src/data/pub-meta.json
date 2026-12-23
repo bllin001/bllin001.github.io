@@ -28,7 +28,7 @@
 	"martinez_enhancing_2024": {
 		"featured": true,
 		"newsLabel": "NetLogo RAG prompting",
-		"thumbAlt": "Dual line chart comparing BLEU score, executability, and proportion of correct NetLogo elements across 0-shot, few-shot, and RAG 3-shot prompting."
+		"thumbAlt": "Dual line chart on a unified 0.0 to 1.0 scale comparing BLEU (solid cobalt, circles), average executability (dashed ink, squares), and proportion of correct NetLogo elements (dotted slate, diamonds) across 0-shot to 3-shot and RAG 3-shot prompting for Interface and Code tasks."
 	},
 	"llinas_assessing_2023_sbp": {
 		"featured": true,

@@ -271,63 +271,183 @@ def build_modeling() -> None:
 
 
 def build_martinez() -> None:
-    """Remap 3 matplotlib tab10 series onto cobalt, ink, and cool slate."""
-    img = np.array(Image.open(SRC_DIR / "martinez_enhancing_2024.png").convert("RGB"), dtype=np.float32)
-    h, w, _ = img.shape
-    sat = img.max(axis=2) - img.min(axis=2)
-    lum = img.mean(axis=2)
+    """Render NetLogo WSC 2024 Figure 6 as a crisp light/dark SVG from Table 3 (p. 9 / 674).
 
-    src = np.array([
-        [31.0,  119.0, 180.0],  # BLEU
-        [255.0, 127.0, 14.0],   # Average executability
-        [44.0,  160.0, 44.0],   # Average proportion of correct elements
-    ])
-    light_targets = np.array([
-        [0.0,   80.0,  140.0],  # BLEU -> deep cobalt #00508c
-        [31.0,  36.0,  41.0],   # executability -> charcoal #1f2429
-        [118.0, 134.0, 152.0],  # correct elements -> cool slate #768698
-    ])
-    dark_targets = np.array([
-        [110.0, 180.0, 240.0],  # BLEU -> bright cobalt #6eb4f0
-        [232.0, 234.0, 230.0],  # executability -> warm white ink #e8eae6
-        [140.0, 158.0, 178.0],  # correct elements -> cool slate #8c9eb2
-    ])
+    Verified verbatim against the published PDF (doi:10.1109/WSC63780.2024.10838967):
+    - Unified 0.0-1.0 y-axis across Interface and Code panels.
+    - Redundant CVD-safe encodings: color + marker shape + dash pattern.
+    """
+    if not shutil.which("rsvg-convert"):
+        raise SystemExit("Missing required tool: rsvg-convert (install librsvg)")
 
-    white = np.array([255.0, 255.0, 255.0])
-    best_d = np.full((h, w), 999.0, dtype=np.float32)
-    best_k = np.zeros((h, w), dtype=np.int16)
-    best_a = np.zeros((h, w), dtype=np.float32)
-    for k, ck in enumerate(src):
-        seg = ck - white
-        t = np.clip(np.sum((img - white) * seg, axis=2) / np.dot(seg, seg), 0.0, 1.0)
-        d = np.linalg.norm(img - (white + t[..., None] * seg), axis=2)
-        m = d < best_d
-        best_d[m] = d[m]
-        best_k[m] = k
-        best_a[m] = t[m]
+    interface_labels = ["0-shot", "1-shot", "2-shot", "3-shot"]
+    interface_data = {
+        "bleu":    [0.000, 0.804, 0.886, 0.928],
+        "exec":    [0.000, 0.142, 0.714, 0.714],
+        "correct": [0.000, 0.824, 0.905, 0.958],
+    }
+    code_labels = ["0-shot", "1-shot", "2-shot", "3-shot", "RAG\n3-shot"]
+    code_data = {
+        "bleu":    [0.406, 0.482, 0.469, 0.622, 0.437],
+        "exec":    [0.250, 0.438, 0.500, 0.625, 0.313],
+        "correct": [0.571, 0.791, 0.748, 0.826, 0.518],
+    }
 
-    is_series = (sat > 16) & (best_d < 55)
+    # Layout filling ~85% of 1280x800 canvas (eliminating the original ~40% vertical margin)
+    y_top, y_bot = 218.0, 672.0
+    plot_h = y_bot - y_top
+    p1_x0, p1_x1 = 148.0, 586.0
+    p2_x0, p2_x1 = 682.0, 1216.0
+    pad_x = 36.0
 
-    for mode, targets, ink_rgb in [
-        ("light", light_targets, np.array([31.0, 36.0, 41.0])),
-        ("dark", dark_targets, np.array([228.0, 232.0, 236.0])),
-    ]:
-        rgba = np.zeros((h, w, 4), dtype=np.float32)
-        neutral = ~is_series
-        neutral_a = np.clip((248.0 - lum) / 215.0, 0.0, 1.0)
-        rgba[neutral, :3] = ink_rgb
-        rgba[neutral, 3] = neutral_a[neutral] * 255.0
+    def map_y(val: float) -> float:
+        return y_bot - val * plot_h
 
-        for k, tk in enumerate(targets):
-            mk = is_series & (best_k == k)
-            rgba[mk, :3] = tk
-            rgba[mk, 3] = np.clip(best_a[mk] * 1.15, 0.0, 1.0) * 255.0
+    def map_xs(n: int, x0: float, x1: float) -> list[float]:
+        lo, hi = x0 + pad_x, x1 - pad_x
+        return [lo + i * (hi - lo) / (n - 1) for i in range(n)]
 
-        suffix = "" if mode == "light" else "-dark"
-        Image.fromarray(np.clip(rgba, 0, 255).astype(np.uint8), "RGBA").save(
-            OUT_DIR / f"martinez_enhancing_2024{suffix}.png"
-        )
-    print("LINE OK: martinez_enhancing_2024")
+    def marker(kind: str, cx: float, cy: float, color: str, stroke_bg: str) -> str:
+        if kind == "bleu":
+            return f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="9.5" fill="{color}" stroke="{stroke_bg}" stroke-width="2"/>'
+        if kind == "exec":
+            return f'<rect x="{cx - 8.5:.1f}" y="{cy - 8.5:.1f}" width="17" height="17" rx="2" fill="{color}" stroke="{stroke_bg}" stroke-width="2"/>'
+        # diamond for correct elements
+        pts = f"{cx:.1f},{cy - 11:.1f} {cx + 11:.1f},{cy:.1f} {cx:.1f},{cy + 11:.1f} {cx - 11:.1f},{cy:.1f}"
+        return f'<polygon points="{pts}" fill="{color}" stroke="{stroke_bg}" stroke-width="2"/>'
+
+    palettes = [
+        (
+            "light",
+            {
+                "bg": "#fdfcfa",
+                "ink": "#1f2429",
+                "muted": "#57606a",
+                "grid": "#e2ded5",
+                "panel_bg": "#f6f4ef",
+                "bleu": "#00508c",
+                "exec": "#1f2429",
+                "correct": "#6d8094",
+            },
+        ),
+        (
+            "dark",
+            {
+                "bg": "#111419",
+                "ink": "#e8eae6",
+                "muted": "#9ca5b0",
+                "grid": "#2a313b",
+                "panel_bg": "#161c24",
+                "bleu": "#6eb4f0",
+                "exec": "#e8eae6",
+                "correct": "#8ea2b6",
+            },
+        ),
+    ]
+
+    dash_for = {
+        "bleu": "",
+        "exec": ' stroke-dasharray="13 7"',
+        "correct": ' stroke-dasharray="4 6"',
+    }
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        for mode, p in palettes:
+            parts = [
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">',
+                "<defs><style>",
+                'text { font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; }',
+                f'.eyebrow {{ fill: {p["muted"]}; font-weight: 600; font-size: 20px; letter-spacing: 0.04em; }}',
+                f'.ptitle {{ fill: {p["ink"]}; font-weight: 700; font-size: 28px; }}',
+                f'.tick {{ fill: {p["muted"]}; font-weight: 500; font-size: 21px; }}',
+                f'.xtick {{ fill: {p["ink"]}; font-weight: 500; font-size: 21px; }}',
+                f'.axlbl {{ fill: {p["ink"]}; font-weight: 600; font-size: 23px; }}',
+                f'.leg {{ fill: {p["ink"]}; font-weight: 600; font-size: 22px; }}',
+                "</style></defs>",
+                f'<text x="640" y="54" text-anchor="middle" class="eyebrow">NETLOGO EVALUATION &#x00B7; TABLE 3 (0.0&#x2013;1.0 UNIFIED SCALE)</text>',
+                # Clean top legend bar (no drop shadow)
+                f'<rect x="148" y="76" width="1068" height="62" rx="10" fill="{p["panel_bg"]}" stroke="{p["grid"]}" stroke-width="2"/>',
+            ]
+
+            # Legend entries
+            legend_items = [
+                (218.0, "bleu", "BLEU"),
+                (418.0, "exec", "Avg. executability"),
+                (760.0, "correct", "Correct elements (proportion)"),
+            ]
+            for lx, key, text in legend_items:
+                parts.append(
+                    f'<line x1="{lx:.1f}" y1="107" x2="{lx + 58:.1f}" y2="107" stroke="{p[key]}" stroke-width="4.5" stroke-linecap="round"{dash_for[key]}/>'
+                )
+                parts.append(marker(key, lx + 29.0, 107.0, p[key], p["panel_bg"]))
+                parts.append(f'<text x="{lx + 72:.1f}" y="114.5" class="leg">{text}</text>')
+
+            # Render both panels
+            panels = [
+                ("Interface", p1_x0, p1_x1, interface_labels, interface_data, True),
+                ("Code", p2_x0, p2_x1, code_labels, code_data, False),
+            ]
+            for title, x0, x1, labels, data, show_ylabel in panels:
+                cx_mid = (x0 + x1) / 2.0
+                parts.append(f'<text x="{cx_mid:.1f}" y="192" text-anchor="middle" class="ptitle">{title}</text>')
+                # Horizontal gridlines & frame
+                for tv in [0.0, 0.25, 0.50, 0.75, 1.0]:
+                    gy = map_y(tv)
+                    if 0.0 < tv < 1.0:
+                        parts.append(
+                            f'<line x1="{x0:.1f}" y1="{gy:.1f}" x2="{x1:.1f}" y2="{gy:.1f}" stroke="{p["grid"]}" stroke-width="2" stroke-dasharray="6 6"/>'
+                        )
+                    if show_ylabel:
+                        parts.append(
+                            f'<line x1="{x0 - 8:.1f}" y1="{gy:.1f}" x2="{x0:.1f}" y2="{gy:.1f}" stroke="{p["ink"]}" stroke-width="2.4"/>'
+                        )
+                        parts.append(
+                            f'<text x="{x0 - 16:.1f}" y="{gy + 7:.1f}" text-anchor="end" class="tick">{tv:.2f}</text>'
+                        )
+                parts.append(
+                    f'<rect x="{x0:.1f}" y="{y_top:.1f}" width="{x1 - x0:.1f}" height="{plot_h:.1f}" fill="none" stroke="{p["ink"]}" stroke-width="2.6"/>'
+                )
+
+                xs = map_xs(len(labels), x0, x1)
+                for xv, lbl in zip(xs, labels):
+                    parts.append(
+                        f'<line x1="{xv:.1f}" y1="{y_bot:.1f}" x2="{xv:.1f}" y2="{y_bot + 8:.1f}" stroke="{p["ink"]}" stroke-width="2.2"/>'
+                    )
+                    lines = lbl.split("\n")
+                    for li, ln in enumerate(lines):
+                        parts.append(
+                            f'<text x="{xv:.1f}" y="{y_bot + 36 + li * 25:.1f}" text-anchor="middle" class="xtick">{ln}</text>'
+                        )
+
+                # Draw lines first (back to front: correct, exec, bleu — keeping diamonds/circles crisp on top)
+                for key in ["correct", "exec", "bleu"]:
+                    pts = " ".join(f"{xv:.1f},{map_y(v):.1f}" for xv, v in zip(xs, data[key]))
+                    parts.append(
+                        f'<polyline points="{pts}" fill="none" stroke="{p[key]}" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"{dash_for[key]}/>'
+                    )
+                for key in ["exec", "bleu", "correct"]:
+                    for xv, v in zip(xs, data[key]):
+                        parts.append(marker(key, xv, map_y(v), p[key], p["bg"]))
+
+            # Axis labels
+            y_mid = (y_top + y_bot) / 2.0
+            parts.append(
+                f'<text x="48" y="{y_mid:.1f}" text-anchor="middle" class="axlbl" transform="rotate(-90 48 {y_mid:.1f})">Score</text>'
+            )
+            parts.append(
+                f'<text x="{(p1_x0 + p2_x1) / 2.0:.1f}" y="766" text-anchor="middle" class="axlbl">Learning technique</text>'
+            )
+            parts.append("</svg>")
+
+            svg_path = tmp_dir / f"martinez_{mode}.svg"
+            svg_path.write_text("\n".join(parts), encoding="utf-8")
+            suffix = "" if mode == "light" else "-dark"
+            subprocess.run(
+                ["rsvg-convert", "-w", "1280", "-h", "800", str(svg_path), "-o", str(OUT_DIR / f"martinez_enhancing_2024{suffix}.png")],
+                check=True,
+            )
+    print("SVG  OK: martinez_enhancing_2024 (Table 3)")
 
 
 def build_exploring() -> None:
