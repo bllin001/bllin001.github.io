@@ -46,7 +46,7 @@ const essayJsonLd = {
 		buildPersonNode(),
 		buildBreadcrumbList(pageUrl, [
 			{ name: 'Home', path: '/' },
-			{ name: 'Writing', path: '/writing' },
+			{ name: 'Blog', path: '/writing' },
 			{ name: title, path: Astro.url.pathname },
 		]),
 		{
@@ -74,7 +74,7 @@ const essayJsonLd = {
 	jsonLd={essayJsonLd}
 >
 	<p class="section-lead" style="margin-block-end: 1rem;">
-		<a href="/writing">&larr; Back to Writing</a>
+		<a href="/writing">&larr; Back to Blog</a>
 	</p>
 
 	<article class="essay-wrap">

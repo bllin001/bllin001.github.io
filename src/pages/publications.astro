@@ -186,7 +186,12 @@ const publicationsJsonLd = {
 	jsonLd={publicationsJsonLd}
 >
 	<section class="section">
-		<h1 class="page-title">Publications</h1>
+		<div class="cv-header">
+			<h1 class="page-title">Publications</h1>
+			<span class="meta-year">
+				{citablePubs.length} publications &middot; {combinedTalks.length} talks &amp; presentations
+			</span>
+		</div>
 
 		<div class="pub-toolbar">
 			<div class="toggle-tabs" role="tablist" aria-label="Publication grouping">
@@ -296,13 +301,13 @@ const publicationsJsonLd = {
 						}
 						const { data } = item;
 						const talkThumb = getTalkThumb(data.id);
+						const talkThumbDark = getTalkThumbDark(data.id);
+						const hasAdaptiveTalkThumb = Boolean(talkThumb && talkThumbDark);
 						const searchBlob = normalizeForSearch(
 							[data.title, data.event, data.location, data.dateLabel, data.kind]
 								.filter(Boolean)
 								.join(' '),
 						);
-						const talkThumbDark = getTalkThumbDark(data.id);
-						const hasAdaptiveTalkThumb = Boolean(talkThumb && talkThumbDark);
 						return (
 							<li
 								class:list={['pub-row', !talkThumb && 'pub-row--textonly']}
