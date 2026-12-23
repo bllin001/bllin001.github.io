@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import type { ImageMetadata } from 'astro';
 import LinkIcon from '../components/LinkIcon.astro';
@@ -29,6 +30,13 @@ const thumbModules = import.meta.glob<{ default: ImageMetadata }>('../assets/pub
 });
 function getThumb(key: string): ImageMetadata | undefined {
 	return thumbModules[`../assets/pubs/${key}.png`]?.default;
+}
+
+const talkThumbModules = import.meta.glob<{ default: ImageMetadata }>('../assets/talks/*.png', {
+	eager: true,
+});
+function getTalkThumb(id: string): ImageMetadata | undefined {
+	return talkThumbModules[`../assets/talks/${id}.png`]?.default;
 }
 
 const byType = CATEGORY_ORDER.map((category) => ({
@@ -245,13 +253,31 @@ const publicationsJsonLd = {
 				</h2>
 				<ol class="pub-list talk-list" role="list">
 					{talks.map(({ data }) => {
+						const talkThumb = getTalkThumb(data.id);
 						const searchBlob = normalizeForSearch(
 							[data.title, data.event, data.location, data.dateLabel, data.kind]
 								.filter(Boolean)
 								.join(' '),
 						);
 						return (
-							<li class="pub-row pub-row--textonly" data-talk-item data-search={searchBlob}>
+							<li
+								class:list={['pub-row', !talkThumb && 'pub-row--textonly']}
+								data-talk-item
+								data-search={searchBlob}
+							>
+								{talkThumb && (
+									<div class="pub-thumb">
+										<Image
+											src={talkThumb}
+											alt={data.thumbAlt ?? `Slide figure from ${data.title}`}
+											width={336}
+											height={210}
+											widths={[220, 336, 520]}
+											sizes="(max-width: 46em) 16rem, 10.5rem"
+											loading="lazy"
+										/>
+									</div>
+								)}
 								<div>
 									<div class="pub-title">{data.title}</div>
 									<div class="pub-venue">

@@ -52,6 +52,7 @@ const talks = defineCollection({
 		blog: z.url().optional(),
 		url: z.union([z.url(), z.string().startsWith('/')]).optional(),
 		note: z.string().optional(),
+		thumbAlt: z.string().optional(),
 		newsText: z.string().optional(),
 		newsLinkText: z.string().optional(),
 	}),
