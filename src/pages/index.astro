@@ -394,13 +394,7 @@ const homeJsonLd = {
 								/>
 							</div>
 						)}
-						<strong class="focus-title">
-							{data.href ? (
-								<a class="focus-link" href={data.href}>{data.title}</a>
-							) : (
-								data.title
-							)}
-						</strong>
+						<strong class="focus-title">{data.title}</strong>
 						<div class="focus-tag">{data.context}</div>
 						<p>{data.summary}</p>
 					</li>

@@ -573,43 +573,12 @@
 	}
 
 	.focus-item {
-		position: relative;
 		min-inline-size: 0;
 		display: grid;
 		grid-template-rows: subgrid;
 		grid-row: span 4;
 		padding-block-start: 0.75rem;
 		border-block-start: 2px solid color-mix(in oklab, var(--accent) 55%, var(--rule));
-	}
-
-	.focus-item:has(.focus-link:hover) .focus-art {
-		border-color: var(--accent);
-	}
-
-	.focus-link {
-		color: var(--ink);
-		text-decoration-color: color-mix(in oklab, var(--ink) 40%, transparent);
-	}
-
-	.focus-link::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-	}
-
-	.focus-link:hover {
-		color: var(--accent);
-		text-decoration-color: var(--accent);
-	}
-
-	.focus-item:has(.focus-link:focus-visible) {
-		outline: 2px solid var(--accent);
-		outline-offset: 4px;
-		border-radius: 3px;
-	}
-
-	.focus-link:focus-visible {
-		outline: none;
 	}
 
 	.focus-art {
@@ -707,6 +676,11 @@
 		inline-size: 100%;
 		block-size: 100%;
 		object-fit: contain;
+	}
+
+	.pub-row:has(.pub-title a:hover) .pub-thumb,
+	.pub-row:has(.pub-title a:focus-visible) .pub-thumb {
+		border-color: var(--accent);
 	}
 
 	.pub-title {
@@ -1284,6 +1258,11 @@
 		inline-size: 100%;
 		block-size: 100%;
 		object-fit: cover;
+	}
+
+	.writing-card:has(.pub-title a:hover) .writing-cover,
+	.writing-card:has(.pub-title a:focus-visible) .writing-cover {
+		border-color: var(--accent);
 	}
 
 	/* Explicit paired light/dark transparent ink illustrations (specificity beats container img rules) */

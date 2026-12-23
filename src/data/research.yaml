@@ -1,21 +1,18 @@
 - id: dissertation
   title: Multimedia Storytelling
   context: Dissertation · WS-DL
-  href: /publications#talks
   icon: archive
   artAlt: Minimal ink illustration of an archival folder unfolding into three visual story frames connected by a cobalt timeline thread.
   summary: Multimodal and generative AI for web archives, preservation, and evidence-grounded storytelling.
 - id: emse-irl
   title: Autonomous Decision-Making
   context: Current GRA · EMSE, Dr. Hyoshin Park
-  href: /cv#experience
   icon: autonomous
   artAlt: Minimal ink illustration of a small quadrotor UAV tracing a curved dashed path across topographic contours with cobalt waypoints.
   summary: Adaptive AI for UAV path planning under uncertainty and multimodal inverse reinforcement learning.
 - id: storymodelers
   title: Modeling & Simulation
   context: Prior GRA · Storymodelers, VMASC
-  href: /publications
   icon: simulation
   artAlt: Minimal ink illustration of a narrative page flowing via a cobalt arrow into an interconnected system-dynamics feedback loop.
   summary: Generative AI for translating narratives into simulation models and studying social resilience.
