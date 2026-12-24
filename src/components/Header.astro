@@ -10,7 +10,7 @@ const pathname = Astro.url.pathname;
 
 const navItems = [
 	{ label: 'Publications', href: '/publications' },
-	{ label: 'Blog', href: '/writing' },
+	{ label: 'Blog', href: '/blog' },
 	{ label: 'CV', href: '/cv' },
 ];
 
@@ -80,9 +80,27 @@ function isCurrent(href: string): boolean {
 	const header = document.querySelector<HTMLElement>('[data-site-header]');
 	const mql = window.matchMedia('(prefers-color-scheme: dark)');
 
+	function syncAdaptivePictures(value: string | null) {
+		const darkMedia =
+			value === 'dark'
+				? '(forced-colors: none)'
+				: value === 'light'
+					? 'not all'
+					: '(prefers-color-scheme: dark) and (forced-colors: none)';
+		const lightMedia = value === 'light' ? 'all' : 'not all';
+
+		for (const pic of document.querySelectorAll('picture[data-adaptive-picture]')) {
+			const darkSource = pic.querySelector<HTMLSourceElement>('source[data-scheme="dark"]');
+			const lightSource = pic.querySelector<HTMLSourceElement>('source[data-scheme="light"]');
+			if (darkSource) darkSource.media = darkMedia;
+			if (lightSource) lightSource.media = lightMedia;
+		}
+	}
+
 	function applyScheme(value: string | null) {
 		if (!meta) return;
 		meta.content = value === 'light' || value === 'dark' ? value : 'light dark';
+		syncAdaptivePictures(value);
 		syncTitle();
 	}
 

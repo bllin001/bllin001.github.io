@@ -1,8 +1,10 @@
 ---
 import '@fontsource-variable/alegreya';
 import '@fontsource-variable/alegreya/wght-italic.css';
+import alegreyaLatinUrl from '@fontsource-variable/alegreya/files/alegreya-latin-wght-normal.woff2?url';
 import '@fontsource-variable/source-sans-3';
 import '@fontsource-variable/source-sans-3/wght-italic.css';
+import sourceSansLatinUrl from '@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import '../styles/global.css';
@@ -57,6 +59,8 @@ const jsonLdScript = jsonLd ? serializeJsonLd(jsonLd) : '';
 				}
 			} catch {}
 		</script>
+		<link rel="preload" as="font" type="font/woff2" href={alegreyaLatinUrl} crossorigin />
+		<link rel="preload" as="font" type="font/woff2" href={sourceSansLatinUrl} crossorigin />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="author" content={SITE.name} />
 		<meta
@@ -112,6 +116,21 @@ const jsonLdScript = jsonLd ? serializeJsonLd(jsonLd) : '';
 			</main>
 			<Footer />
 		</div>
+		<script is:inline>
+			{
+				const scheme = document.querySelector('meta[name="color-scheme"]')?.content;
+				if (scheme === 'light' || scheme === 'dark') {
+					const darkMedia = scheme === 'dark' ? '(forced-colors: none)' : 'not all';
+					const lightMedia = scheme === 'light' ? 'all' : 'not all';
+					for (const pic of document.querySelectorAll('picture[data-adaptive-picture]')) {
+						const d = pic.querySelector('source[data-scheme="dark"]');
+						const l = pic.querySelector('source[data-scheme="light"]');
+						if (d) d.media = darkMedia;
+						if (l) l.media = lightMedia;
+					}
+				}
+			}
+		</script>
 		{hasBibDialog && (
 			<dialog id="bib-dialog" class="bib-dialog" closedby="any" aria-labelledby="bib-dialog-title">
 				<div class="bib-dialog-head">

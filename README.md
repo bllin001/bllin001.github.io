@@ -13,7 +13,7 @@ Calm, single-column academic website built with **Astro 7** and deployed to GitH
 │   ├── content/writing/    Markdown entries for external posts & native essays
 │   ├── data/               Sanitized publications.bib, pub-meta.json, *.yaml, cv.json
 │   ├── layouts/            Layout.astro & Distill-style EssayLayout.astro
-│   ├── pages/              /, /publications, /writing, /writing/[slug], /cv (/media -> /writing)
+│   ├── pages/              /, /publications, /blog, /blog/[slug], /cv (/media, /writing -> /blog)
 │   ├── styles/             global.css (60-30-10 Cobalt Blue tokens, @layer, light/dark)
 │   └── utils/              BibTeX parser & site constants
 ├── STYLE_GUIDE.md          Design tokens, imagery rules, and content workflow

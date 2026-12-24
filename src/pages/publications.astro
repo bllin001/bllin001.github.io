@@ -2,6 +2,7 @@
 import { Image, getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import type { ImageMetadata } from 'astro';
+import AdaptiveImage from '../components/AdaptiveImage.astro';
 import LinkIcon from '../components/LinkIcon.astro';
 import PublicationRow, { type PubMeta } from '../components/PublicationRow.astro';
 import pubMetaJson from '../data/pub-meta.json';
@@ -352,28 +353,16 @@ const publicationsJsonLd = {
 											aria-label={`Enlarge diagram for ${data.title}`}
 										>
 											{hasAdaptiveTalkThumb && talkThumbDark ? (
-												<>
-													<Image
-														class="ink-art ink-light"
-														src={talkThumb}
-														alt={data.thumbAlt ?? `Slide figure from ${data.title}`}
-														width={848}
-														height={530}
-														widths={[420, 640, 848, 1280]}
-														sizes="(max-width: 56em) min(92vw, 36rem), 26.5rem"
-														loading="lazy"
-													/>
-													<Image
-														class="ink-art ink-dark"
-														src={talkThumbDark}
-														alt={data.thumbAlt ?? `Slide figure from ${data.title}`}
-														width={848}
-														height={530}
-														widths={[420, 640, 848, 1280]}
-														sizes="(max-width: 56em) min(92vw, 36rem), 26.5rem"
-														loading="lazy"
-													/>
-												</>
+												<AdaptiveImage
+													light={talkThumb}
+													dark={talkThumbDark}
+													alt={data.thumbAlt ?? `Slide figure from ${data.title}`}
+													width={848}
+													height={530}
+													widths={[420, 640, 848, 1280]}
+													sizes="(max-width: 56em) min(92vw, 36rem), 26.5rem"
+													loading="lazy"
+												/>
 											) : (
 												<Image
 													src={talkThumb}
@@ -383,6 +372,7 @@ const publicationsJsonLd = {
 													widths={[420, 640, 848, 1280]}
 													sizes="(max-width: 56em) min(92vw, 36rem), 26.5rem"
 													loading="lazy"
+													decoding="auto"
 												/>
 											)}
 											<span class="pub-thumb-zoom" aria-hidden="true">

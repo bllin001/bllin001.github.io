@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import AdaptiveImage from '../components/AdaptiveImage.astro';
 import Layout from './Layout.astro';
 import {
 	SITE,
@@ -46,7 +47,7 @@ const essayJsonLd = {
 		buildPersonNode(),
 		buildBreadcrumbList(pageUrl, [
 			{ name: 'Home', path: '/' },
-			{ name: 'Blog', path: '/writing' },
+			{ name: 'Blog', path: '/blog' },
 			{ name: title, path: Astro.url.pathname },
 		]),
 		{
@@ -76,7 +77,7 @@ const essayJsonLd = {
 	<section class="band band--page-head">
 		<div class="container">
 			<p class="essay-back">
-				<a href="/writing">&larr; Back to Blog</a>
+				<a href="/blog">&larr; Back to Blog</a>
 			</p>
 			<div class="essay-header">
 				<h1>{title}</h1>
@@ -93,13 +94,34 @@ const essayJsonLd = {
 			<article class="essay-wrap">
 				{cover && coverDark ? (
 					<figure class="essay-figure">
-						<Image class="ink-art ink-light" src={cover} alt="" width={760} height={428} />
-						<Image class="ink-art ink-dark" src={coverDark} alt="" width={760} height={428} />
+						<AdaptiveImage
+							light={cover}
+							dark={coverDark}
+							alt=""
+							width={760}
+							height={428}
+							widths={[360, 560, 760, 960]}
+							sizes="(max-width: 56em) min(92vw, 48rem), 47.5rem"
+							loading="eager"
+							decoding="sync"
+							fetchpriority="high"
+						/>
 						{coverAlt && <figcaption>{coverAlt}</figcaption>}
 					</figure>
 				) : cover ? (
 					<figure class="essay-figure">
-						<Image class="writing-photo" src={cover} alt="" width={760} height={428} />
+						<Image
+							class="writing-photo"
+							src={cover}
+							alt=""
+							width={760}
+							height={428}
+							widths={[360, 560, 760, 960]}
+							sizes="(max-width: 56em) min(92vw, 48rem), 47.5rem"
+							loading="eager"
+							decoding="sync"
+							fetchpriority="high"
+						/>
 						{coverAlt && <figcaption>{coverAlt}</figcaption>}
 					</figure>
 				) : null}

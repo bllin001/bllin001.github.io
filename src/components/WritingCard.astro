@@ -1,18 +1,20 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import AdaptiveImage from './AdaptiveImage.astro';
 import LinkIcon from './LinkIcon.astro';
 import { formatShortDate } from '../utils/site';
 
 interface Props {
 	entry: CollectionEntry<'writing'>;
 	eager?: boolean;
+	priority?: boolean;
 	variant?: 'bento' | 'lead' | 'compact';
 }
 
-const { entry, eager = false, variant = 'bento' } = Astro.props;
+const { entry, eager = false, priority = false, variant = 'bento' } = Astro.props;
 const { data } = entry;
-const href = data.externalUrl ?? `/writing/${entry.id}`;
+const href = data.externalUrl ?? `/blog/${entry.id}`;
 const isExternal = Boolean(data.externalUrl);
 const hasArt = Boolean(data.cover && data.coverDark);
 const hasPhoto = Boolean(data.cover && !data.coverDark);
@@ -28,28 +30,18 @@ const venueText = data.venue.replace('WS-DL', 'WS\u2011DL');
 <article class:list={['bento-card', `bento-card--${variant}`]}>
 	<div class:list={['bento-media', hasArt && 'bento-media--art', hasPhoto && 'bento-media--photo']}>
 		{hasArt && data.cover && data.coverDark ? (
-			<>
-				<Image
-					class="ink-art ink-light"
-					src={data.cover}
-					alt={data.coverAlt ?? ''}
-					width={640}
-					height={360}
-					widths={[320, 480, 640, 860]}
-					sizes={imgSizes}
-					loading={eager ? 'eager' : 'lazy'}
-				/>
-				<Image
-					class="ink-art ink-dark"
-					src={data.coverDark}
-					alt={data.coverAlt ?? ''}
-					width={640}
-					height={360}
-					widths={[320, 480, 640, 860]}
-					sizes={imgSizes}
-					loading={eager ? 'eager' : 'lazy'}
-				/>
-			</>
+			<AdaptiveImage
+				light={data.cover}
+				dark={data.coverDark}
+				alt={data.coverAlt ?? ''}
+				width={640}
+				height={360}
+				widths={[320, 480, 640, 860]}
+				sizes={imgSizes}
+				loading={eager ? 'eager' : 'lazy'}
+				decoding={priority ? 'sync' : 'auto'}
+				fetchpriority={priority ? 'high' : undefined}
+			/>
 		) : hasPhoto && data.cover ? (
 			<Image
 				class="writing-photo"
@@ -60,7 +52,8 @@ const venueText = data.venue.replace('WS-DL', 'WS\u2011DL');
 				widths={[320, 480, 640, 860]}
 				sizes={imgSizes}
 				loading={eager ? 'eager' : 'lazy'}
-				fetchpriority={eager ? 'high' : undefined}
+				decoding={priority ? 'sync' : 'auto'}
+				fetchpriority={priority ? 'high' : undefined}
 			/>
 		) : (
 			<div class="cover-typo">

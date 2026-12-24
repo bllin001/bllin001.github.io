@@ -506,11 +506,17 @@
 	.opening-grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1.9fr) minmax(13.5rem, 16.5rem);
-		gap: 1.75rem clamp(2rem, 4vw, 4rem);
+		grid-template-rows: auto 1fr;
+		grid-template-areas:
+			'hero rail'
+			'bio rail';
+		column-gap: clamp(2rem, 4vw, 4rem);
+		row-gap: 0;
 		align-items: start;
 	}
 
-	.opening-main {
+	.opening-hero {
+		grid-area: hero;
 		min-inline-size: 0;
 	}
 
@@ -549,6 +555,7 @@
 	}
 
 	.opening-bio {
+		grid-area: bio;
 		min-inline-size: 0;
 		padding-block-start: 1.2rem;
 		border-block-start: 1px solid var(--rule);
@@ -561,6 +568,7 @@
 	}
 
 	.opening-rail {
+		grid-area: rail;
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
@@ -1078,7 +1086,7 @@
 		opacity: 1;
 	}
 
-	/* Blog Bento grids: balanced 3-post home spread & symmetric 1 + 3 + 3 /writing editorial grid */
+	/* Blog Bento grids: balanced 3-post home spread & symmetric 1 + 3 + 3 /blog editorial grid */
 	.writing-bento {
 		margin: 0;
 		padding: 0;
@@ -1555,42 +1563,27 @@
 		font-variant-numeric: tabular-nums;
 	}
 
-	/* Paired light/dark transparent images & adaptive figures */
-	.focus-art img.ink-dark,
-	.bento-media img.ink-dark,
-	.pub-thumb img.ink-dark,
-	.essay-figure img.ink-dark,
+	/* Adaptive <picture> passes its single <img> directly into grid/block parents */
+	.ink-picture {
+		display: contents;
+	}
+
+	/* Paired light/dark transparent images inside figure lightbox dialog */
 	.fig-dialog-stage img.ink-dark {
 		display: none;
 	}
 
-	:root:has(> head > meta[name='color-scheme'][content='dark']) .focus-art img.ink-light,
-	:root:has(> head > meta[name='color-scheme'][content='dark']) .bento-media img.ink-light,
-	:root:has(> head > meta[name='color-scheme'][content='dark']) .pub-thumb img.ink-light,
-	:root:has(> head > meta[name='color-scheme'][content='dark']) .essay-figure img.ink-light,
 	:root:has(> head > meta[name='color-scheme'][content='dark']) .fig-dialog-stage--adaptive img.ink-light {
 		display: none;
 	}
-	:root:has(> head > meta[name='color-scheme'][content='dark']) .focus-art img.ink-dark,
-	:root:has(> head > meta[name='color-scheme'][content='dark']) .bento-media img.ink-dark,
-	:root:has(> head > meta[name='color-scheme'][content='dark']) .pub-thumb img.ink-dark,
-	:root:has(> head > meta[name='color-scheme'][content='dark']) .essay-figure img.ink-dark,
 	:root:has(> head > meta[name='color-scheme'][content='dark']) .fig-dialog-stage--adaptive img.ink-dark {
 		display: block;
 	}
 
 	@media (prefers-color-scheme: dark) {
-		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .focus-art img.ink-light,
-		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .bento-media img.ink-light,
-		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .pub-thumb img.ink-light,
-		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .essay-figure img.ink-light,
 		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .fig-dialog-stage--adaptive img.ink-light {
 			display: none;
 		}
-		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .focus-art img.ink-dark,
-		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .bento-media img.ink-dark,
-		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .pub-thumb img.ink-dark,
-		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .essay-figure img.ink-dark,
 		:root:not(:has(> head > meta[name='color-scheme'][content='light'])) .fig-dialog-stage--adaptive img.ink-dark {
 			display: block;
 		}
@@ -1609,17 +1602,9 @@
 		.essay-figure:has(.ink-art) figcaption {
 			color: #141920;
 		}
-		.focus-art img.ink-light,
-		.bento-media img.ink-light,
-		.pub-thumb img.ink-light,
-		.essay-figure img.ink-light,
 		.fig-dialog-stage--adaptive img.ink-light {
 			display: block !important;
 		}
-		.focus-art img.ink-dark,
-		.bento-media img.ink-dark,
-		.pub-thumb img.ink-dark,
-		.essay-figure img.ink-dark,
 		.fig-dialog-stage--adaptive img.ink-dark {
 			display: none !important;
 		}
@@ -2152,7 +2137,7 @@
 
 	/* Grid children never overflow */
 	.opening-grid > *,
-	.opening-main > *,
+	.opening-hero > *,
 	.focus-lead > *,
 	.focus-pair > *,
 	.pub-row > *,
@@ -2168,19 +2153,28 @@
 	@media (max-width: 56em) {
 		.opening-grid {
 			grid-template-columns: 1fr;
-			gap: 1.5rem;
+			grid-template-rows: auto auto auto;
+			grid-template-areas:
+				'hero'
+				'rail'
+				'bio';
+			gap: 1.25rem;
 		}
 
 		.opening-title {
 			max-inline-size: none;
 		}
 
+		.opening-role {
+			margin-block-end: 0;
+		}
+
 		.opening-rail {
 			padding-inline-start: 0;
 			border-inline-start: 0;
-			padding-block-start: 1.25rem;
+			padding-block-start: 1.15rem;
 			border-block-start: 1px solid var(--rule);
-			gap: 1rem;
+			gap: 0.9rem;
 		}
 
 		.opening-identity {

@@ -1,0 +1,66 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	light: ImageMetadata;
+	dark: ImageMetadata;
+	alt: string;
+	width: number;
+	height: number;
+	widths: number[];
+	sizes: string;
+	class?: string;
+	loading?: 'eager' | 'lazy';
+	decoding?: 'sync' | 'async' | 'auto';
+	fetchpriority?: 'high' | 'low' | 'auto';
+}
+
+const {
+	light,
+	dark,
+	alt,
+	width,
+	height,
+	widths,
+	sizes,
+	class: className = 'ink-art',
+	loading = 'lazy',
+	decoding = 'auto',
+	fetchpriority,
+} = Astro.props;
+
+const [lightImg, darkImg] = await Promise.all([
+	getImage({ src: light, width, height, widths, format: 'webp' }),
+	getImage({ src: dark, width, height, widths, format: 'webp' }),
+]);
+---
+
+<picture class="ink-picture" data-adaptive-picture>
+	<source
+		data-scheme="dark"
+		media="(prefers-color-scheme: dark) and (forced-colors: none)"
+		srcset={darkImg.srcSet.attribute}
+		sizes={sizes}
+		type="image/webp"
+	/>
+	<source
+		data-scheme="light"
+		media="not all"
+		srcset={lightImg.srcSet.attribute}
+		sizes={sizes}
+		type="image/webp"
+	/>
+	<img
+		class={className}
+		src={lightImg.src}
+		srcset={lightImg.srcSet.attribute}
+		sizes={sizes}
+		alt={alt}
+		width={width}
+		height={height}
+		loading={loading}
+		decoding={decoding}
+		fetchpriority={fetchpriority}
+	/>
+</picture>

@@ -25,14 +25,14 @@ export const GET: APIRoute = async () => {
 	const staticPages: Array<{ path: string; lastmod?: string }> = [
 		{ path: '/', lastmod: latestDate([...pubDates, ...talkDates, ...milestoneDates, ...writingDates]) },
 		{ path: '/publications', lastmod: latestDate([...pubDates, ...talkDates]) },
-		{ path: '/writing', lastmod: latestDate(writingDates) },
+		{ path: '/blog', lastmod: latestDate(writingDates) },
 		{ path: '/cv', lastmod: latestDate([...pubDates, ...talkDates, ...milestoneDates]) },
 	];
 
 	const essayPages = writingEntries
 		.filter((entry) => !entry.data.externalUrl)
 		.map((entry) => ({
-			path: `/writing/${entry.id}`,
+			path: `/blog/${entry.id}`,
 			lastmod: entry.data.date,
 		}));
 

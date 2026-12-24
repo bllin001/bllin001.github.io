@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { getCollection } from 'astro:content';
 import profileImg from '../assets/profile.png';
+import AdaptiveImage from '../components/AdaptiveImage.astro';
 import LinkIcon, { type LinkIconName } from '../components/LinkIcon.astro';
 import PublicationRow, { type PubMeta } from '../components/PublicationRow.astro';
 import WritingCard from '../components/WritingCard.astro';
@@ -255,33 +256,9 @@ const homeJsonLd = {
 	<section class="band band--opening">
 		<div class="container">
 			<div class="opening-grid">
-				<div class="opening-main">
+				<div class="opening-hero">
 					<h1 class="opening-title">Applying AI across science, engineering, and society</h1>
 					<p class="opening-role">{SITE.role} &middot; Old&nbsp;Dominion&nbsp;University &middot; {SITE.location}</p>
-					<div class="opening-bio">
-						<p>
-							I am a Computer Science Ph.D. student in the{' '}
-							<a href={SITE.advisors.wsdl} target="_blank" rel="noopener noreferrer">
-								Web Science and Digital Libraries (WS-DL)
-							</a>{' '}
-							group at Old Dominion University, advised by{' '}
-							<a href={SITE.advisors.nelson} target="_blank" rel="noopener noreferrer">
-								Dr.&nbsp;Michael Nelson
-							</a>
-							. My dissertation explores how multimodal AI turns web archives and digital collections into evidence-grounded multimedia stories.
-						</p>
-						<p>
-							I also work as a Graduate Research Assistant (GRA) with{' '}
-							<a href={SITE.advisors.park} target="_blank" rel="noopener noreferrer">
-								Dr.&nbsp;Hyoshin Park
-							</a>{' '}
-							in Engineering Management &amp; Systems Engineering (EMSE) on adaptive AI for autonomous decision-making, and previously collaborated with{' '}
-							<a href={SITE.advisors.storymodelers} target="_blank" rel="noopener noreferrer">
-								Storymodelers
-							</a>{' '}
-							at the Virginia Modeling, Analysis &amp; Simulation Center (VMASC) on generative AI for simulation. Originally from Barranquilla, Colombia (B.S., Universidad del Norte).
-						</p>
-					</div>
 				</div>
 
 				<aside class="opening-rail" aria-label="Portrait and academic profiles">
@@ -294,9 +271,10 @@ const homeJsonLd = {
 								width={376}
 								height={470}
 								widths={[188, 376, 564]}
-								sizes="(max-width: 42em) 6.5rem, (max-width: 56em) 9.5rem, 13.5rem"
+								sizes="(max-width: 42em) 6.25rem, (max-width: 56em) 7.5rem, 14rem"
 								fetchpriority="high"
 								loading="eager"
+								decoding="sync"
 							/>
 						</div>
 						<a
@@ -327,6 +305,31 @@ const homeJsonLd = {
 						))}
 					</ul>
 				</aside>
+
+				<div class="opening-bio">
+					<p>
+						I am a Computer Science Ph.D. student in the{' '}
+						<a href={SITE.advisors.wsdl} target="_blank" rel="noopener noreferrer">
+							Web Science and Digital Libraries (WS-DL)
+						</a>{' '}
+						group at Old Dominion University, advised by{' '}
+						<a href={SITE.advisors.nelson} target="_blank" rel="noopener noreferrer">
+							Dr.&nbsp;Michael Nelson
+						</a>
+						. My dissertation explores how multimodal AI turns web archives and digital collections into evidence-grounded multimedia stories.
+					</p>
+					<p>
+						I also work as a Graduate Research Assistant (GRA) with{' '}
+						<a href={SITE.advisors.park} target="_blank" rel="noopener noreferrer">
+							Dr.&nbsp;Hyoshin Park
+						</a>{' '}
+						in Engineering Management &amp; Systems Engineering (EMSE) on adaptive AI for autonomous decision-making, and previously collaborated with{' '}
+						<a href={SITE.advisors.storymodelers} target="_blank" rel="noopener noreferrer">
+							Storymodelers
+						</a>{' '}
+						at the Virginia Modeling, Analysis &amp; Simulation Center (VMASC) on generative AI for simulation. Originally from Barranquilla, Colombia (B.S., Universidad del Norte).
+					</p>
+				</div>
 			</div>
 		</div>
 	</section>
@@ -426,25 +429,15 @@ const homeJsonLd = {
 						<article class="focus-lead">
 							{art.light && art.dark && (
 								<div class="focus-art">
-									<Image
-										class="ink-art ink-light"
-										src={art.light}
+									<AdaptiveImage
+										light={art.light}
+										dark={art.dark}
 										alt={leadResearch.data.artAlt ?? ''}
 										width={760}
 										height={428}
 										widths={[360, 560, 760, 960]}
 										sizes="(max-width: 56em) min(92vw, 34rem), 28rem"
-										loading="lazy"
-									/>
-									<Image
-										class="ink-art ink-dark"
-										src={art.dark}
-										alt={leadResearch.data.artAlt ?? ''}
-										width={760}
-										height={428}
-										widths={[360, 560, 760, 960]}
-										sizes="(max-width: 56em) min(92vw, 34rem), 28rem"
-										loading="lazy"
+										loading="eager"
 									/>
 								</div>
 							)}
@@ -465,25 +458,15 @@ const homeJsonLd = {
 								<li class="focus-item">
 									{art.light && art.dark && (
 										<div class="focus-art">
-											<Image
-												class="ink-art ink-light"
-												src={art.light}
+											<AdaptiveImage
+												light={art.light}
+												dark={art.dark}
 												alt={data.artAlt ?? ''}
 												width={640}
 												height={360}
 												widths={[320, 480, 640, 840]}
 												sizes="(max-width: 52em) min(92vw, 34rem), 31rem"
-												loading="lazy"
-											/>
-											<Image
-												class="ink-art ink-dark"
-												src={art.dark}
-												alt={data.artAlt ?? ''}
-												width={640}
-												height={360}
-												widths={[320, 480, 640, 840]}
-												sizes="(max-width: 52em) min(92vw, 34rem), 31rem"
-												loading="lazy"
+												loading="eager"
 											/>
 										</div>
 									)}
@@ -562,7 +545,7 @@ const homeJsonLd = {
 		<div class="container">
 			<div class="section-head">
 				<h2>Recent Blog Posts</h2>
-				<a class="section-more" href="/writing">All posts ({writingPosts.length}) &rarr;</a>
+				<a class="section-more" href="/blog">All posts ({writingPosts.length}) &rarr;</a>
 			</div>
 			<ul class="writing-bento writing-bento--home" role="list">
 				{recentWriting.map((entry, idx) => (
